@@ -1,5 +1,5 @@
 "use client";
-import {Fragment,useEffect,useState} from "react";
+import {useEffect,useState} from "react";
 import {supabase,supabaseConfigError} from "@/lib/supabase";
 
 const primaryLinks=[
@@ -19,12 +19,9 @@ const primaryLinks=[
 export default function AdminDashboard(){
  const [ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[signedIn,setSignedIn]=useState(false),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[showPassword,setShowPassword]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
 
- const [sidebarCollapsed,setSidebarCollapsed]=useState(false);
  const [greeting,setGreeting]=useState("Good morning");
  const [activePeople,setActivePeople]=useState<{user_id:string;email:string;display_name:string;avatar_url:string|null;avatar_shape:string;last_seen_at:string}[]>([]);
  useEffect(()=>{const updateGreeting=()=>{const hour=Number(new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",hour:"2-digit",hourCycle:"h23"}).format(new Date()));setGreeting(hour>=5&&hour<12?"Good morning":hour>=12&&hour<18?"Good afternoon":"Good evening");};updateGreeting();const timer=window.setInterval(updateGreeting,60000);return()=>window.clearInterval(timer);},[]);
- useEffect(()=>{try{setSidebarCollapsed(localStorage.getItem("ff-admin-sidebar-collapsed")==="true");}catch{}},[]);
- function toggleSidebar(){setSidebarCollapsed(value=>{const next=!value;try{localStorage.setItem("ff-admin-sidebar-collapsed",String(next));}catch{}return next;});}
  async function loadActivePeople(){const client=supabase;if(!client)return;const cutoff=Date.now()-120000;const [{data:logins,error},{data:members},{data:profiles}] = await Promise.all([client.from("admin_login_history").select("user_id,email,last_seen_at").not("last_seen_at","is",null).order("last_seen_at",{ascending:false}).limit(50),client.from("team_members").select("email,display_name,auth_user_id"),client.from("team_member_profiles").select("user_id,display_name,avatar_path,avatar_shape")]);if(error)return;const names=new Map((members||[]).map(m=>[m.auth_user_id,{name:m.display_name,email:m.email}]));const profileMap=new Map((profiles||[]).map(p=>[p.user_id,p]));const latest=new Map<string,any>();for(const row of logins||[]){if(row.last_seen_at&&new Date(row.last_seen_at).getTime()>cutoff&&!latest.has(row.user_id))latest.set(row.user_id,row);}const people=await Promise.all(Array.from(latest.values()).map(async row=>{const profile=profileMap.get(row.user_id);let avatar_url:string|null=null;if(profile?.avatar_path){const signed=await client.storage.from("team-avatars").createSignedUrl(profile.avatar_path,3600);avatar_url=signed.data?.signedUrl||null;}return {user_id:row.user_id,email:row.email,display_name:profile?.display_name||names.get(row.user_id)?.name||row.email,avatar_url,avatar_shape:profile?.avatar_shape||"circle",last_seen_at:row.last_seen_at};}));setActivePeople(people); }
  async function checkAdmin(){if(!supabase)return false;const {data,error}=await supabase.rpc("is_fate_found_admin");if(error)throw error;setAllowed(data===true);if(data===true){await loadActivePeople();}else setMessage("This account is signed in but is not authorised to manage Fate & Found.");return data===true;}
  useEffect(()=>{let live=true;(async()=>{if(!supabase){setMessage(supabaseConfigError||"Supabase is not configured.");setReady(true);return;}try{const {data}=await supabase.auth.getSession();if(data.session){setSignedIn(true);await checkAdmin();}}catch(e){setMessage(e instanceof Error?e.message:"Could not load dashboard.");}finally{if(live)setReady(true);}})();return()=>{live=false;};},[]);
