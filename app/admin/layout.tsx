@@ -3,7 +3,8 @@ import {useEffect,useState} from "react";
 import {usePathname} from "next/navigation";
 import type {ReactNode} from "react";
 import {supabase} from "@/lib/supabase";
-import KhatterBubble from "./KhatterBubble";\nimport MelissaAssistant from "./MelissaAssistant";
+import KhatterBubble from "./KhatterBubble";
+import MelissaAssistant from "./MelissaAssistant";
 
 const workspaceLinks=[
  {label:"Quick Access",href:"/admin/",icon:"⌂"},
