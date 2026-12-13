@@ -29,6 +29,7 @@ export default function AdminPage() {
   const [password,setPassword] = useState("");
   const [recoverySent,setRecoverySent] = useState(false);
   const [products,setProducts] = useState<Product[]>([]);
+  const [showSoldOnly,setShowSoldOnly] = useState(false);
   const [form,setForm] = useState(emptyForm);
   const [editingId,setEditingId] = useState<string|null>(null);
   const [files,setFiles] = useState<File[]>([]);
@@ -191,8 +192,8 @@ export default function AdminPage() {
           <div className="admin-buttons"><button className="button dark-button" disabled={busy}>{busy ? "Saving…" : editingId ? "Save changes" : "Add product"}</button><button type="button" className="button outline-button" onClick={resetForm}>Clear form</button></div>
         </form>
       </section>
-      <section className="admin-inventory"><div className="admin-heading"><div><p className="eyebrow">INVENTORY</p><h2>Your products ({products.length})</h2></div><button className="text-button" onClick={loadProducts}>Refresh ↻</button></div>
-        {products.length===0 ? <p className="admin-hint">No products yet. Add your first piece above.</p> : <div className="admin-product-list">{products.map(p=><article className="admin-product" key={p.id}><div className="admin-product-image">{p.images?.[0]&&<img src={p.images[0]} alt=""/>}</div><div className="admin-product-info"><strong>{p.name}</strong><span>${Number(p.price).toFixed(2)} · {p.size || "No size"} · {p.weight_grams || 500}g · {p.stock_status}</span><small>{p.is_published ? "Published" : "Draft"}</small></div><button onClick={()=>editProduct(p)}>Edit</button><button onClick={()=>void deleteProduct(p.id)}>Delete</button></article>)}</div>}
+      <section className="admin-inventory"><div className="admin-heading"><div><p className="eyebrow">INVENTORY</p><h2>{showSoldOnly ? "Sold products" : "Your products"} ({(showSoldOnly ? products.filter(p=>p.stock_status==="sold") : products).length})</h2></div><div className="admin-buttons"><button type="button" className="button outline-button" onClick={()=>setShowSoldOnly(value=>!value)}>{showSoldOnly ? "All products" : `Sold products (${products.filter(p=>p.stock_status==="sold").length})`}</button><button className="text-button" onClick={loadProducts}>Refresh ↻</button></div></div>
+        {products.length===0 ? <p className="admin-hint">No products yet. Add your first piece above.</p> : (showSoldOnly ? products.filter(p=>p.stock_status==="sold") : products).length===0 ? <p className="admin-hint">No sold products yet.</p> : <div className="admin-product-list">{(showSoldOnly ? products.filter(p=>p.stock_status==="sold") : products).map(p=><article className="admin-product" key={p.id}><div className="admin-product-image">{p.images?.[0]&&<img src={p.images[0]} alt=""/>}</div><div className="admin-product-info"><strong>{p.name}</strong><span>${Number(p.price).toFixed(2)} · {p.size || "No size"} · {p.weight_grams || 500}g · {p.stock_status}</span><small>{p.is_published ? "Published" : "Draft"}</small></div><button onClick={()=>editProduct(p)}>Edit</button><button onClick={()=>void deleteProduct(p.id)}>Delete</button></article>)}</div>}
       </section>
     </div>}
   </main>;
