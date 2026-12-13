@@ -2923,3 +2923,37 @@
  .admin-shared-content .admin-dashboard-wide .admin-shortcut-grid{grid-template-columns:minmax(0,1fr);gap:10px}
  .admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a{min-height:145px;padding:17px}
 }
+
+
+/* Melissa dashboard-wide assistant */
+.melissa-assistant-widget{position:fixed;right:22px;bottom:22px;z-index:10020;font-family:Arial,sans-serif}
+.melissa-assistant-bubble{display:flex;align-items:center;gap:8px;border:0;border-radius:30px;background:#342d29;color:#fff;padding:12px 17px;box-shadow:0 5px 22px rgba(0,0,0,.2);cursor:pointer}
+.melissa-assistant-bubble span{font-size:19px}.melissa-assistant-bubble b{font-size:12px}
+.melissa-assistant-panel{position:absolute;right:0;bottom:58px;width:min(370px,calc(100vw - 28px));height:min(540px,calc(100vh - 115px));background:#fff;border:1px solid #e8ded8;box-shadow:0 12px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;color:#302925}
+.melissa-assistant-panel>header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#342d29;color:#fff}
+.melissa-assistant-panel>header strong,.melissa-assistant-panel>header small{display:block}.melissa-assistant-panel>header small{font-size:10px;opacity:.75;margin-top:3px}
+.melissa-assistant-panel>header button{border:0;background:transparent;color:white;font-size:24px;cursor:pointer}
+.melissa-assistant-messages{padding:14px;display:flex;flex-direction:column;gap:12px;overflow:auto;flex:1;min-height:0;max-height:62vh}
+.melissa-assistant-messages article{max-width:88%;padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.55}
+.melissa-assistant-messages article p{margin:0}.melissa-bot-message{align-self:flex-start;background:#f7f1ed;color:#382f2a}.melissa-user-message{align-self:flex-end;background:#342d29;color:#fff}
+.melissa-assistant-messages nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.melissa-assistant-messages nav a{font-size:10px;color:#76574c;background:#fff;border:1px solid #e6d9d1;padding:6px 8px;text-decoration:none;border-radius:5px}
+.melissa-assistant-suggestions{padding:0 12px 10px;display:flex;gap:6px;flex-wrap:wrap}
+.melissa-assistant-suggestions button{border:1px solid #e6d9d1;background:#fff;border-radius:18px;padding:7px 9px;font-size:10px;color:#59483f;cursor:pointer}
+.melissa-assistant-form{display:flex;gap:7px;padding:10px;border-top:1px solid #eee5e0}
+.melissa-assistant-form input{min-width:0;flex:1;border:1px solid #dfd4ce;padding:10px;border-radius:5px;font:inherit;font-size:12px}
+.melissa-assistant-form button{border:0;background:#342d29;color:#fff;padding:0 14px;border-radius:5px;cursor:pointer}
+.melissa-assistant-form button:disabled{opacity:.5;cursor:not-allowed}
+.melissa-assistant-panel footer,.melissa-assistant-full footer{padding:9px 12px;color:#8b7c74;font-size:9px;border-top:1px solid #f0e9e5}
+.melissa-assistant-page{min-height:100vh;background:#f8f5f2;padding:32px 16px 60px;color:#302925}
+.melissa-assistant-full{max-width:850px;min-height:650px;margin:0 auto;background:#fff;border:1px solid #e8ded8;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(45,34,28,.05)}
+.melissa-assistant-full-heading{padding:28px 30px;border-bottom:1px solid #eee5e0}
+.melissa-assistant-full-heading p{font-size:10px;letter-spacing:2px;color:#9a7469}
+.melissa-assistant-full-heading h1{font:400 42px 'Playfair Display',Georgia,serif;margin:8px 0}
+.melissa-assistant-full-heading span{font-size:13px;color:#796d67}
+.melissa-assistant-full .melissa-assistant-messages{max-height:none;min-height:300px}
+.melissa-assistant-full .melissa-assistant-messages article{font-size:13px}
+.melissa-assistant-full .melissa-assistant-form{padding:16px 20px}
+.melissa-assistant-full .melissa-assistant-form input{font-size:14px;padding:12px}
+.melissa-assistant-full .melissa-assistant-form button{padding:0 18px}
+@media(max-width:600px){.melissa-assistant-widget{right:12px;bottom:12px}.melissa-assistant-page{padding:10px}.melissa-assistant-full{min-height:calc(100vh - 20px)}.melissa-assistant-full-heading{padding:22px 18px}.melissa-assistant-full .melissa-assistant-messages{padding:15px}.melissa-assistant-messages article{max-width:94%}}
