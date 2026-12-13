@@ -51,8 +51,9 @@ function AdminSidebar(){
 }
 export default function AdminLayout({children}:{children:ReactNode}){
  const pathname=usePathname()||"/admin/";
- const standaloneWorkspace=pathname==="/admin/access/"||pathname==="/admin/easy-mode/";
- useEffect(()=>{const path=pathname||"/admin/";if(path==="/admin/access/"||path==="/admin/account/"||sessionStorage.getItem("ff_workspace_pin_verified")==="1")return;const client=supabase;if(path==="/admin/"&&client){let active=true;const check=async(session:any)=>{if(active&&session)window.location.replace("/admin/access/");};void client.auth.getSession().then(({data})=>check(data.session));const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{void check(session);});return()=>{active=false;subscription.unsubscribe();};}window.location.replace("/admin/access/");},[pathname]);
+ const normalizedPath=pathname.endsWith("/")?pathname:pathname+"/";
+ const standaloneWorkspace=normalizedPath==="/admin/access/"||normalizedPath==="/admin/easy-mode/";
+ useEffect(()=>{const path=normalizedPath;if(path==="/admin/access/"||path==="/admin/account/"||sessionStorage.getItem("ff_workspace_pin_verified")==="1")return;const client=supabase;if(path==="/admin/"&&client){let active=true;const check=async(session:any)=>{if(active&&session)window.location.replace("/admin/access/");};void client.auth.getSession().then(({data})=>check(data.session));const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{void check(session);});return()=>{active=false;subscription.unsubscribe();};}window.location.replace("/admin/access/");},[normalizedPath]);
 
  const [adminAllowed,setAdminAllowed]=useState(false);
  useEffect(()=>{
