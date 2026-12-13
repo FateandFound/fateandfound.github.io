@@ -5,6 +5,7 @@ import type {ReactNode} from "react";
 import {supabase} from "@/lib/supabase";
 import KhatterBubble from "./KhatterBubble";
 import MelissaAssistant from "./MelissaAssistant";
+import "./easy-mode.css";
 
 const workspaceLinks=[
  {label:"Quick Access",href:"/admin/",icon:"⌂"},
@@ -87,5 +88,5 @@ export default function AdminLayout({children}:{children:ReactNode}){
   void client.auth.getSession().then(({data})=>{if(data.session?.user)start(data.session.user.id,data.session.user.email||"");});
   return()=>{alive=false;stop();subscription.unsubscribe();heartbeatSubscription.unsubscribe();};
  },[]);
- return <>{standaloneWorkspace?(<>{children}{easyWorkspace&&normalizedPath==="/admin/easy-mode/"&&<KhatterBubble />}</>):easyWorkspace&&(normalizedPath==="/admin/easy-mode/"||normalizedPath==="/admin/products/")?<div className="admin-shared-shell"><aside className="admin-shared-sidebar"><a className="admin-shared-brand" href="/admin/easy-mode/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a><p className="admin-shared-label">EASY MODE</p><nav aria-label="Easy Mode"><a className={normalizedPath==="/admin/easy-mode/"?"active":""} href="/admin/easy-mode/">Product Upload</a><a className={normalizedPath==="/admin/products/"?"active":""} href="/admin/products/">Product Inventory</a></nav><a className="admin-shared-store-link" href="/admin/access/" onClick={()=>sessionStorage.removeItem("ff_workspace_mode")}>Switch workspace</a></aside><div className="admin-shared-content">{children}</div></div>:<>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}<KhatterBubble /><MelissaAssistant /></>}</>;
+ return <>{standaloneWorkspace?(<>{children}{easyWorkspace&&normalizedPath==="/admin/easy-mode/"&&<KhatterBubble />}</>):easyWorkspace&&(normalizedPath==="/admin/easy-mode/"||normalizedPath==="/admin/products/")?<div className="admin-easy-shell"><header className="admin-easy-header"><a className="admin-shared-brand" href="/admin/easy-mode/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a><a className="admin-easy-switch" href="/admin/access/" onClick={()=>sessionStorage.removeItem("ff_workspace_mode")}>Switch workspace</a></header><nav className="admin-easy-nav" aria-label="Easy Mode tools"><a className={normalizedPath==="/admin/easy-mode/"?"active":""} href="/admin/easy-mode/"><span>01</span><strong>Product Upload</strong><small>Add new products and photos</small></a><a className={normalizedPath==="/admin/products/"?"active":""} href="/admin/products/"><span>02</span><strong>Product Inventory</strong><small>View and manage online products</small></a></nav><div className="admin-easy-content">{children}</div></div>:<>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}<KhatterBubble /><MelissaAssistant /></>}</>;
 }
