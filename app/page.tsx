@@ -93,6 +93,29 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(
+      ".site-shell > section, .site-shell > footer, .site-shell > .marquee"
+    ));
+    if (!targets.length) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((target) => target.classList.add("ff-in-view"));
+      return;
+    }
+    targets.forEach((target) => target.classList.add("ff-reveal"));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("ff-in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     try {
       const storedSaved = JSON.parse(localStorage.getItem("ff-saved") || "[]");
       const storedViewed = JSON.parse(localStorage.getItem("ff-recently-viewed") || "[]");
