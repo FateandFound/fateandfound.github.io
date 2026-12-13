@@ -2957,3 +2957,47 @@
 .melissa-assistant-full .melissa-assistant-form input{font-size:14px;padding:12px}
 .melissa-assistant-full .melissa-assistant-form button{padding:0 18px}
 @media(max-width:600px){.melissa-assistant-widget{right:12px;bottom:12px}.melissa-assistant-page{padding:10px}.melissa-assistant-full{min-height:calc(100vh - 20px)}.melissa-assistant-full-heading{padding:22px 18px}.melissa-assistant-full .melissa-assistant-messages{padding:15px}.melissa-assistant-messages article{max-width:94%}}
+
+
+/* Melissa management centre */
+.melissa-management-page{min-height:100vh;padding:0 clamp(18px,4vw,64px) 60px;color:#3d322e;background:transparent}
+.melissa-management-top{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9e2de;font-size:10px}
+.melissa-management-top a{color:#8c6d70;text-decoration:none}
+.melissa-management-hero{padding:42px 0 34px;border-bottom:1px solid #e8dfdb}
+.melissa-management-hero>p,.melissa-management-section-heading small{font-size:9px;letter-spacing:.18em;color:#a17b80}
+.melissa-management-hero h1{margin:10px 0;font:400 clamp(36px,4vw,54px)/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.04em}
+.melissa-management-hero>span{font-size:12px;color:#82756f}
+.melissa-management-hero>div{margin-top:19px}
+.melissa-management-hero>div a{display:inline-block;padding:10px 14px;border:1px solid #dfcfcb;border-radius:7px;color:#76575d;text-decoration:none;font-size:10px;background:#fffaf8}
+.melissa-management-section{padding:30px 0;border-bottom:1px solid #e8dfdb}
+.melissa-management-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}
+.melissa-management-section-heading h2{margin:6px 0 0;font:400 26px 'Playfair Display',Georgia,serif}
+.melissa-management-section-heading button{padding:9px 12px;border:1px solid #e0d3ce;border-radius:6px;background:#fff;color:#76575d;font-size:10px;cursor:pointer}
+.melissa-management-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.melissa-management-stat{display:flex;flex-direction:column;gap:7px;padding:17px;border:1px solid #e8dfdb;border-radius:10px;background:rgba(255,253,251,.88)}
+.melissa-management-stat small{font-size:9px;color:#8c7c75;letter-spacing:.08em}
+.melissa-management-stat strong{font:400 29px 'Playfair Display',Georgia,serif}
+.melissa-management-stat span{font-size:10px;color:#8b7c75}
+.melissa-management-note{font-size:10px;line-height:1.7;color:#8b7c75}
+.melissa-settings-list{border:1px solid #e8dfdb;border-radius:10px;background:rgba(255,253,251,.88);padding:0 16px}
+.melissa-setting-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;border-bottom:1px solid #eee7e3;cursor:pointer}
+.melissa-setting-row:last-child{border-bottom:0}
+.melissa-setting-row strong,.melissa-setting-row small{display:block}
+.melissa-setting-row strong{font-size:11px;font-weight:600}
+.melissa-setting-row small{margin-top:4px;font-size:10px;color:#8b7c75;line-height:1.5}
+.melissa-setting-row input{width:17px;height:17px;accent-color:#87666d;flex:0 0 auto}
+.melissa-welcome-label{display:block;margin-top:18px;font-size:10px;color:#776761}
+.melissa-welcome-label textarea{display:block;width:100%;min-height:76px;margin-top:8px;padding:11px;border:1px solid #e2d8d3;border-radius:7px;background:#fff;font:12px/1.5 Arial,sans-serif;resize:vertical}
+.melissa-save-button{margin-top:13px;padding:11px 16px;border:0;border-radius:7px;background:#342d29;color:white;font-size:10px;cursor:pointer}
+.melissa-save-button:disabled{opacity:.55;cursor:wait}
+.melissa-management-notice{font-size:10px;color:#76575d}
+.melissa-activity-list{border:1px solid #e8dfdb;border-radius:10px;background:#fff}
+.melissa-activity-list article{display:grid;grid-template-columns:130px 1fr auto;gap:14px;align-items:center;padding:13px 15px;border-bottom:1px solid #f0e9e5;font-size:10px}
+.melissa-activity-list article:last-child{border-bottom:0}
+.melissa-activity-list article>span{color:#9a7479;text-transform:capitalize}
+.melissa-activity-list article>strong{font-weight:500}
+.melissa-activity-list article>time{color:#92847e;font-size:9px}
+.melissa-management-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.melissa-management-links a{padding:13px;border:1px solid #e8dfdb;border-radius:8px;background:#fff;color:#76575d;text-decoration:none;font-size:10px}
+.melissa-management-links a:hover{border-color:#d7b8bd;background:#fffaf8}
+@media(max-width:760px){.melissa-management-top{height:54px}.melissa-management-hero{padding:30px 0}.melissa-management-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.melissa-management-links{grid-template-columns:repeat(2,minmax(0,1fr))}.melissa-activity-list article{grid-template-columns:1fr;gap:5px}.melissa-management-section-heading h2{font-size:23px}}
