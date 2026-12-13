@@ -2812,3 +2812,13 @@
   .admin-dashboard-page.khatter-messages-view .khatter-settings-page{padding:14px!important}
   .admin-dashboard-page.khatter-messages-view .khatter-settings-grid{grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+.admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-density-compact .team-chat-messages{gap:6px!important;padding-top:14px!important;padding-bottom:14px!important}
+.admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-density-compact .team-chat-messages>article{padding:7px 10px!important}
+.admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-density-spacious .team-chat-messages{gap:18px!important;padding-top:30px!important;padding-bottom:30px!important}
+.admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-density-spacious .team-chat-messages>article{padding:15px 18px!important}
+.admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-accent-plum .team-chat-messages>article.khatter-message-own{background:#eee7f1!important;border-color:#ded1e5!important}
+.admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-accent-sage .team-chat-messages>article.khatter-message-own{background:#eaf0e8!important;border-color:#d9e4d5!important}
+.admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-accent-blue .team-chat-messages>article.khatter-message-own{background:#e9eef4!important;border-color:#d8e1eb!important}
+.admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-accent-amber .team-chat-messages>article.khatter-message-own{background:#f4eee1!important;border-color:#e9dfc9!important}
