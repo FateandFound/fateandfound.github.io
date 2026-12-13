@@ -1,0 +1,36 @@
+.breezia-page{min-height:100vh;padding:34px clamp(16px,3vw,44px) 76px;background:#eaf5ff;color:#34485c;background-image:radial-gradient(ellipse at 8% 8%,#d5eaff 0,transparent 32%),radial-gradient(ellipse at 92% 88%,#dceeff 0,transparent 30%);font-family:Arial,sans-serif}
+.breezia-page .admin-login{width:min(440px,100%);margin:9vh auto;background:#f8fcff;border:1px solid #d5e8f7;border-radius:34px;padding:36px;box-shadow:0 22px 65px #8bb8d322}
+.breezia-page .admin-login h1{font:400 42px/1.1 Georgia,serif;color:#304b65;margin:12px 0}
+.breezia-page .admin-login h1 em{color:#78a9d4;font-style:italic}
+.breezia-page .admin-login form{display:grid;gap:16px;margin-top:24px}
+.breezia-page label{color:#526b82}
+.breezia-page input,.breezia-page select,.breezia-page textarea{border:1px solid #c8dff1!important;border-radius:14px!important;background:#fff!important;color:#34485c!important;padding:12px!important;max-width:100%}
+.breezia-page .button{border-radius:999px!important}
+.breezia-page .dark-button{background:#6f9fc8!important;color:#fff!important;border:0!important}
+.breezia-page .outline-button{background:#fff!important;border:1px solid #bdd7eb!important;color:#456783!important}
+.breezia-page .admin-content{display:grid;grid-template-columns:minmax(320px,.88fr) minmax(420px,1.12fr);gap:24px;align-items:start;max-width:1600px;margin:0 auto}
+.breezia-page .admin-editor,.breezia-page .admin-inventory{min-width:0;background:#f8fcff;border:1px solid #d3e6f5;border-radius:30px;padding:clamp(18px,2.4vw,32px);box-shadow:0 16px 48px #8bb8d31c}
+.breezia-page .admin-heading{border-bottom:1px solid #dcebf7;padding-bottom:18px;margin-bottom:20px}
+.breezia-page .admin-heading h1,.breezia-page .admin-heading h2{font:400 30px Georgia,serif;color:#35536f;margin:5px 0}
+.breezia-page .eyebrow{color:#7da6c9;letter-spacing:.16em;font-size:10px}
+.breezia-page .admin-form{display:grid;gap:15px}
+.breezia-page .admin-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.breezia-page .admin-form label{display:grid;gap:7px;font-size:13px}
+.breezia-page .admin-product-list{display:grid;gap:10px}
+.breezia-page .admin-product{display:grid;grid-template-columns:76px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px;border:1px solid #deebf5;border-radius:20px;background:#fff}
+.breezia-page .admin-product-image{width:76px;height:86px;border-radius:14px;overflow:hidden;background:#eaf4fc}
+.breezia-page .admin-product-image img{width:100%;height:100%;object-fit:cover}
+.breezia-page .admin-product-info{display:grid;gap:5px;min-width:0}
+.breezia-page .admin-product-info strong{color:#385570}
+.breezia-page .admin-product-info span,.breezia-page .admin-product-info small,.breezia-page .admin-hint{color:#7890a5;font-size:12px}
+.breezia-page .admin-product button{border:1px solid #c9deef;border-radius:999px;background:#f5faff;color:#52799b;padding:8px 11px;cursor:pointer}
+.breezia-page .admin-thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.breezia-page .admin-thumbs img{width:76px;height:82px;object-fit:cover;border-radius:13px}
+.breezia-page .admin-thumbs button{display:block;border:0;background:transparent;color:#6c8dab;font-size:11px}
+.breezia-page .admin-message{border-radius:14px;background:#e4f2fd;color:#41698c;padding:12px}
+.breezia-page .admin-check{display:flex!important;align-items:center;gap:9px}
+.breezia-page .admin-check input{width:auto}
+.breezia-page .admin-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.breezia-page .text-button{color:#628caf}
+@media(max-width:900px){.breezia-page .admin-content{grid-template-columns:1fr}.breezia-page .admin-editor{order:1}.breezia-page .admin-inventory{order:2}}
+@media(max-width:520px){.breezia-page{padding:18px 12px 90px}.breezia-page .admin-login{padding:25px 20px}.breezia-page .admin-product{grid-template-columns:58px minmax(0,1fr);}.breezia-page .admin-product-image{width:58px;height:70px}.breezia-page .admin-product button{grid-row:2}.breezia-page .admin-form-row{grid-template-columns:1fr}}
