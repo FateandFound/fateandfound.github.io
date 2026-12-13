@@ -29,7 +29,7 @@ export default function KhatterBubble(){
  const moved=useRef(false);
  const panelEnd=useRef<HTMLDivElement|null>(null);
 
- useEffect(()=>{try{const raw=localStorage.getItem("ff-khatter-bubble-position");if(raw)setPosition(JSON.parse(raw));else setPosition({x:Math.max(8,window.innerWidth-84),y:Math.max(8,window.innerHeight-84)});}catch{setPosition({x:Math.max(8,window.innerWidth-84),y:Math.max(8,window.innerHeight-84)});}},[]);
+ useEffect(()=>{try{const raw=localStorage.getItem("ff-khatter-bubble-position-v2");if(raw)setPosition(JSON.parse(raw));else setPosition({x:Math.max(8,window.innerWidth-76),y:Math.max(8,window.innerHeight-76)});}catch{setPosition({x:Math.max(8,window.innerWidth-76),y:Math.max(8,window.innerHeight-76)});}},[]);
  useEffect(()=>{if(!supabase)return;let live=true;void supabase.auth.getSession().then(({data})=>{if(live)setUid(data.session?.user.id||"");});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUid(s?.user.id||""));return()=>{live=false;subscription.unsubscribe();};},[]);
  useEffect(()=>{if(!supabase||!uid)return;let live=true;void supabase.from("team_members").select("auth_user_id,email,display_name,is_active").eq("is_active",true).not("auth_user_id","is",null).then(({data,error})=>{if(live&&!error)setMembers((data||[]) as TeamPerson[]);});return()=>{live=false;};},[uid]);
  useEffect(()=>{const handler=(event:Event)=>{const detail=(event as CustomEvent<{targetId:string;kind:"voice"|"video"}>).detail;if(detail?.targetId&&detail?.kind)setCallRequest({targetId:detail.targetId,kind:detail.kind,nonce:Date.now()});};window.addEventListener("khatter:start-call",handler);return()=>window.removeEventListener("khatter:start-call",handler);},[]);
@@ -77,7 +77,7 @@ export default function KhatterBubble(){
  useEffect(()=>{panelEnd.current?.scrollIntoView({behavior:"smooth"});},[messages]);
  function startDrag(e:React.PointerEvent<HTMLButtonElement>){if(!position)return;drag.current={startX:e.clientX,startY:e.clientY,originX:position.x,originY:position.y};moved.current=false;e.currentTarget.setPointerCapture(e.pointerId);}
  function moveDrag(e:React.PointerEvent<HTMLButtonElement>){if(!drag.current)return;const dx=e.clientX-drag.current.startX,dy=e.clientY-drag.current.startY;if(Math.abs(dx)+Math.abs(dy)>5)moved.current=true;const x=Math.max(8,Math.min(window.innerWidth-68,drag.current.originX+dx));const y=Math.max(8,Math.min(window.innerHeight-68,drag.current.originY+dy));setPosition({x,y});}
- function endDrag(){if(drag.current&&position)try{localStorage.setItem("ff-khatter-bubble-position",JSON.stringify(position));}catch{}drag.current=null;}
+ function endDrag(){if(drag.current&&position)try{localStorage.setItem("ff-khatter-bubble-position-v2",JSON.stringify(position));}catch{}drag.current=null;}
  async function send(e:React.FormEvent){e.preventDefault();if(!supabase||!selected||!uid||!draft.trim())return;const body=draft.trim();setDraft("");const r=await supabase.from("team_messages").insert({conversation_id:selected,sender_id:uid,body});if(r.error){setDraft(body);return;}await refreshMessages(selected);}
  if(!uid)return null;
  const bubbleStyle:React.CSSProperties=position?{position:"fixed",left:position.x,top:position.y,right:"auto",bottom:"auto"}:{};
