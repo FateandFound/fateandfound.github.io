@@ -27,10 +27,10 @@ export default function OnlineProductInventory(){
  const [selected,setSelected]=useState<string[]>([]),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
  const [history,setHistory]=useState<Event[]|null>(null),[taxonomyType,setTaxonomyType]=useState<"category"|"brand">("category"),[taxonomyLabel,setTaxonomyLabel]=useState("");
  const [showForm,setShowForm]=useState(false);
- useEffect(()=>{if(!supabase){setMessage(supabaseConfigError||"Supabase is not configured.");setSessionReady(true);return;}
-  let active=true;const verify=async(session:any)=>{if(!session){if(active)setSignedIn(false);return;}const {data,error}=await supabase.rpc("is_fate_found_admin");if(active)setSignedIn(!error&&data===true);};
-  supabase.auth.getSession().then(({data})=>{void verify(data.session);setSessionReady(true);});
-  const {data:listener}=supabase.auth.onAuthStateChange((_e,s)=>{window.setTimeout(()=>{void verify(s);if(!s){setProducts([]);setTaxonomy([]);}},0);});
+ useEffect(()=>{const client=supabase;if(!client){setMessage(supabaseConfigError||"Supabase is not configured.");setSessionReady(true);return;}
+  let active=true;const verify=async(session:any)=>{if(!session){if(active)setSignedIn(false);return;}const {data,error}=await client.rpc("is_fate_found_admin");if(active)setSignedIn(!error&&data===true);};
+  client.auth.getSession().then(({data})=>{void verify(data.session);setSessionReady(true);});
+  const {data:listener}=client.auth.onAuthStateChange((_e,s)=>{window.setTimeout(()=>{void verify(s);if(!s){setProducts([]);setTaxonomy([]);}},0);});
   return()=>{active=false;listener.subscription.unsubscribe();};
  },[]);
  useEffect(()=>{if(signedIn)void loadAll();},[signedIn]);
