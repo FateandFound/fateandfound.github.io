@@ -20,13 +20,13 @@ const workspaceLinks=[
 ];
 const routeGroups:Record<string,string[]>={
  "/admin/website-management/":["/admin/products/","/admin/orders/","/admin/customers/","/admin/returns/","/admin/reviews/","/admin/guides/","/admin/experience/","/admin/newsletter/","/admin/style-archive/","/admin/enquiries/"],
- "/admin/in-store-management/":["/admin/intake/","/admin/products/","/admin/returns/","/admin/customers/","/admin/shipping/"],
+ "/admin/in-store-management/":["/admin/intake/","/admin/products/","/admin/swap-shop-inventory/","/admin/returns/","/admin/customers/","/admin/shipping/"],
  "/admin/finance-tax/":["/admin/finance/","/admin/finance/reconciliation/","/admin/analytics/"],
  "/admin/business-systems/":["/admin/documents/","/admin/persistence-audit/","/admin/team/","/admin/account/","/admin/login-history/"],
  "/admin/shipping-fulfilment/":["/admin/shipping/","/admin/orders/","/admin/returns/"],
- "/admin/sellers-swaps-hub/":["/admin/sellers-swaps/","/admin/intake/","/admin/products/"],
+ "/admin/sellers-swaps-hub/":["/admin/sellers-swaps/","/admin/intake/","/admin/swap-shop-inventory/"],
  "/admin/marketing-hub/":["/admin/newsletter/","/admin/style-archive/","/admin/notifications/","/admin/analytics/"],
- "/admin/reports-hub/":["/admin/analytics/","/admin/finance/","/admin/finance/reconciliation/","/admin/orders/","/admin/products/"],
+ "/admin/reports-hub/":["/admin/analytics/","/admin/finance/","/admin/finance/reconciliation/","/admin/orders/","/admin/products/","/admin/swap-shop-inventory/"],
  "/admin/team-hub/":["/admin/team/","/admin/account/","/admin/login-history/","/admin/notifications/","/admin/persistence-audit/"],
  "/admin/support-hub/":["/admin/enquiries/","/admin/customers/","/admin/notifications/"]
 };
