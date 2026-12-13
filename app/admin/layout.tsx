@@ -51,7 +51,7 @@ function AdminSidebar(){
 }
 export default function AdminLayout({children}:{children:ReactNode}){
  const pathname=usePathname()||"/admin/";
- useEffect(()=>{const path=pathname||"/admin/";if(path==="/admin/access/"||path==="/admin/account/")return;if(sessionStorage.getItem("ff_workspace_pin_verified")!=="1")window.location.replace("/admin/access/");},[pathname]);
+ useEffect(()=>{const path=pathname||"/admin/";if(path==="/admin/access/"||path==="/admin/account/"||sessionStorage.getItem("ff_workspace_pin_verified")==="1")return;const client=supabase;if(path==="/admin/"&&client){let active=true;const check=async(session:any)=>{if(active&&session)window.location.replace("/admin/access/");};void client.auth.getSession().then(({data})=>check(data.session));const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{void check(session);});return()=>{active=false;subscription.unsubscribe();};}window.location.replace("/admin/access/");},[pathname]);
 
  const [adminAllowed,setAdminAllowed]=useState(false);
  useEffect(()=>{
