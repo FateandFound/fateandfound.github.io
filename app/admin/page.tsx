@@ -2,20 +2,6 @@
 import {useEffect,useState} from "react";
 import {supabase,supabaseConfigError} from "@/lib/supabase";
 
-const primaryLinks=[
- {label:"Quick Access",href:"/admin/",icon:"⌂"},
- {label:"Daily Operations",href:"/admin/daily-operations/",icon:"◷"},
- {label:"Website Management",href:"/admin/website-management/",icon:"◎"},
- {label:"In-store Management",href:"/admin/in-store-management/",icon:"▣"},
- {label:"Finance & Tax",href:"/admin/finance-tax/",icon:"＄"},
- {label:"Shipping & Fulfilment",href:"/admin/shipping-fulfilment/",icon:"↗"},
- {label:"Sellers & Swaps",href:"/admin/sellers-swaps-hub/",icon:"⇄"},
- {label:"Marketing",href:"/admin/marketing-hub/",icon:"✳"},
- {label:"Documents & Workspace",href:"/admin/documents/",icon:"▤"},
- {label:"Reports & Analytics",href:"/admin/reports-hub/",icon:"▥"},
- {label:"Team & Administration",href:"/admin/team-hub/",icon:"♙"},
- {label:"Enquiries & Support",href:"/admin/support-hub/",icon:"✉"}
-];
 export default function AdminDashboard(){
  const [ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[signedIn,setSignedIn]=useState(false),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[showPassword,setShowPassword]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
 
@@ -31,16 +17,7 @@ export default function AdminDashboard(){
  if(!ready)return <main className="admin-page"><p>Loading dashboard…</p></main>;
  if(!supabase)return <main className="admin-page"><section className="admin-login"><h1>Admin setup</h1><p>{message}</p></section></main>;
  if(!signedIn||!allowed)return <main className="admin-page"><div className="admin-top"><a href="/">← Back to shop</a><span>FATE &amp; FOUND · ADMIN</span></div><section className="admin-login"><p className="eyebrow">PRIVATE STORE MANAGEMENT</p><h1>Fate &amp; Found <em>admin.</em></h1><p>Sign in to manage your store.</p>{!signedIn?<form onSubmit={signIn}><label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<div className="admin-password-field"><input type={showPassword?"text":"password"} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password"/><button type="button" className="admin-password-toggle" onClick={()=>setShowPassword(value=>!value)} aria-label={showPassword?"Hide password":"Show password"} aria-pressed={showPassword}>{showPassword?"Hide":"Show"}</button></div></label><button className="button dark-button" disabled={busy}>{busy?"Signing in…":"Sign in"}</button></form>:<button className="button outline-button" onClick={signOut}>Sign out</button>}{message&&<p className="admin-message" role="status">{message}</p>}</section></main>;
- return <main className={`admin-page admin-dashboard-page admin-dashboard-wide ${sidebarCollapsed?"admin-sidebar-collapsed":""}`}>
-  <aside className="admin-sidebar">
-   <details className="admin-sidebar-account"><summary className="admin-sidebar-brand"><span className="admin-sidebar-monogram">F&amp;F</span><span className="admin-sidebar-brand-copy"><strong>Fate &amp; Found</strong><small>PRIVATE ADMINISTRATION</small></span><span className="admin-sidebar-chevron">⌄</span></summary><nav aria-label="Private administration account"><a href="/admin/account/">My account &amp; profile</a><a href="/admin/founder-story/">Founder &amp; Our Story</a><a href="/admin/account/#password">Password &amp; security</a></nav></details>
-   <div className="admin-sidebar-caption">WORKSPACE</div>
-   <nav className="admin-sidebar-nav" aria-label="Main administration">
-    {primaryLinks.map(link=><Fragment key={link.label}>{link.label==="Team & Administration"&&<div className="admin-sidebar-divider" aria-hidden="true"/>}<a href={link.href} className={link.label==="Quick Access"?"is-current":""} title={sidebarCollapsed?link.label:undefined}><span className="admin-sidebar-icon" aria-hidden="true">{link.icon}</span><span className="admin-sidebar-label">{link.label}</span></a></Fragment>)}
-   </nav>
-   <div className="admin-sidebar-divider"/>
-   <div className="admin-sidebar-bottom"><a href="/admin/login-history/"><span className="admin-sidebar-icon">◷</span><span className="admin-sidebar-label">Login history</span></a><a href="/" title={sidebarCollapsed?"View storefront":undefined}><span className="admin-sidebar-icon">↗</span><span className="admin-sidebar-label">View storefront</span></a><button type="button" onClick={toggleSidebar}><span className="admin-sidebar-icon">{sidebarCollapsed?"»":"«"}</span><span className="admin-sidebar-label">Collapse sidebar</span></button></div>
-  </aside>
+ return <main className="admin-page admin-dashboard-page admin-dashboard-wide">
   <section className="admin-dashboard-main">
    <header className="admin-dashboard-top"><div><span className="admin-top-kicker">FATE &amp; FOUND</span><span className="admin-top-divider">/</span><span>QUICK ACCESS</span></div><button className="text-button" onClick={signOut}>Sign out</button></header>
    <div className="admin-dashboard-content">
