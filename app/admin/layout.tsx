@@ -56,6 +56,8 @@ export default function AdminLayout({children}:{children:ReactNode}){
  useEffect(()=>{const path=normalizedPath;if(path==="/admin/access/"||path==="/admin/account/"||sessionStorage.getItem("ff_workspace_pin_verified")==="1")return;const client=supabase;if(path==="/admin/"&&client){let active=true;const check=async(session:any)=>{if(active&&session)window.location.replace("/admin/access/");};void client.auth.getSession().then(({data})=>check(data.session));const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{void check(session);});return()=>{active=false;subscription.unsubscribe();};}window.location.replace("/admin/access/");},[normalizedPath]);
 
  const [adminAllowed,setAdminAllowed]=useState(false);
+ const [easyWorkspace,setEasyWorkspace]=useState(false);
+ useEffect(()=>{const sync=()=>setEasyWorkspace(sessionStorage.getItem("ff_workspace_mode")==="easy");sync();window.addEventListener("storage",sync);return()=>window.removeEventListener("storage",sync);},[normalizedPath]);
  useEffect(()=>{
   const client=supabase;if(!client)return;
   let alive=true;
@@ -85,5 +87,5 @@ export default function AdminLayout({children}:{children:ReactNode}){
   void client.auth.getSession().then(({data})=>{if(data.session?.user)start(data.session.user.id,data.session.user.email||"");});
   return()=>{alive=false;stop();subscription.unsubscribe();heartbeatSubscription.unsubscribe();};
  },[]);
- return <>{standaloneWorkspace?children:<>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}<KhatterBubble /><MelissaAssistant /></>}</>;
+ return <>{standaloneWorkspace?children:easyWorkspace&&(normalizedPath==="/admin/easy-mode/"||normalizedPath==="/admin/products/")?<div className="admin-shared-shell"><aside className="admin-shared-sidebar"><a className="admin-shared-brand" href="/admin/easy-mode/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a><p className="admin-shared-label">EASY MODE</p><nav aria-label="Easy Mode"><a className={normalizedPath==="/admin/easy-mode/"?"active":""} href="/admin/easy-mode/">Product Upload</a><a className={normalizedPath==="/admin/products/"?"active":""} href="/admin/products/">Product Inventory</a></nav><a className="admin-shared-store-link" href="/admin/access/" onClick={()=>sessionStorage.removeItem("ff_workspace_mode")}>Switch workspace</a></aside><div className="admin-shared-content">{children}</div></div>:<>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}<KhatterBubble /><MelissaAssistant /></>}</>;
 }
