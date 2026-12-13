@@ -3542,3 +3542,34 @@
    animation:none!important;transition:none!important;transform:none!important;opacity:1!important;
  }
 }
+
+/* Streamlined storefront navigation and Discover dropdown */
+.site-shell .site-header .store-nav{display:flex;align-items:center;justify-content:center;flex:1;gap:clamp(13px,2vw,28px)}
+.site-shell .store-nav>a,.site-shell .store-nav .discover-menu>summary{
+  color:#624b59;font-size:9px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  cursor:pointer;list-style:none;white-space:nowrap;transition:color .2s ease;
+}
+.site-shell .store-nav .discover-menu{position:relative}
+.site-shell .store-nav .discover-menu>summary::-webkit-details-marker{display:none}
+.site-shell .store-nav .discover-menu>summary span{display:inline-block;margin-left:4px;font-size:13px;transition:transform .2s ease}
+.site-shell .store-nav .discover-menu[open]>summary span{transform:rotate(180deg)}
+.site-shell .store-nav>a:hover,.site-shell .store-nav .discover-menu>summary:hover{color:var(--ff-rose)}
+.site-shell .discover-dropdown{
+  position:absolute;top:calc(100% + 18px);left:50%;z-index:40;min-width:205px;padding:9px;
+  display:grid;gap:2px;background:rgba(255,250,247,.98);border:1px solid var(--ff-line);
+  border-radius:15px;box-shadow:0 16px 42px rgba(72,43,59,.14);transform:translateX(-50%);
+  animation:ff-dropdown-in .18s ease both;
+}
+.site-shell .discover-dropdown a{display:block;padding:12px 13px;border-radius:9px;color:#624b59;font-size:9px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.site-shell .discover-dropdown a:hover{background:#f8e7ed;color:#a95778}
+@keyframes ff-dropdown-in{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:1050px){
+ .site-shell .site-header .store-nav{order:3;flex:1 0 100%;justify-content:center;flex-wrap:wrap;padding:8px 0 3px}
+}
+@media(max-width:760px){
+ .site-shell .site-header .store-nav{gap:13px 19px}
+}
+@media(max-width:480px){
+ .site-shell .site-header .store-nav{justify-content:center;overflow:visible;flex-wrap:wrap;gap:13px 18px;padding:5px 0 8px}
+ .site-shell .discover-dropdown{left:auto;right:0;transform:none}
+}
