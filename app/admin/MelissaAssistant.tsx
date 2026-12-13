@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {usePathname} from "next/navigation";
+import {supabase} from "@/lib/supabase";
 type Message={id:number;role:"assistant"|"user";text:string;links?:{label:string;href:string}[]};
 const pages=[
  {label:"Dashboard overview",href:"/admin/",terms:["dashboard","overview","quick access","home"]},
@@ -18,16 +19,15 @@ const pages=[
  {label:"Team & Administration",href:"/admin/team-hub/",terms:["team","staff","permissions","admin","account","login"]},
  {label:"Khatter team messages",href:"/admin/team/",terms:["khatter","message","messages","chat","call"]},
  {label:"Documents & Workspace",href:"/admin/documents/",terms:["document","workspace","file","policy"]},
- {label:"Enquiries & Support",href:"/admin/support-hub/",terms:["enquiry","enquiries","support","help customer"]},
- {label:"Melissa assistant",href:"/admin/melissa/",terms:["melissa","assistant"]}
+ {label:"Enquiries & Support",href:"/admin/support-hub/",terms:["enquiry","enquiries","support","help customer"]}
 ];
 function answerFor(question:string,path:string){
  const q=question.toLowerCase();
  const matches=pages.filter(p=>p.terms.some(t=>q.includes(t)));
- const link=matches.length?matches.slice(0,3).map(p=>({label:p.label,href:p.href})):[];
- if(/where|find|open|go to|take me|navigate/.test(q)&&link.length)return {text:"These dashboard areas match your request. Open the relevant section below.",links:link};
+ const links=matches.slice(0,3).map(p=>({label:p.label,href:p.href}));
+ if(/where|find|open|go to|take me|navigate/.test(q)&&links.length)return {text:"These dashboard areas match your request. Open the relevant section below.",links};
  if(/swap shop/.test(q))return {text:"Swap Shop stock is managed separately from the online product inventory. Use the Swap Shop inventory page for physical swap stock; use Online product inventory for website products. Melissa will not merge or move stock between them.",links:[{label:"Swap Shop inventory",href:"/admin/swap-shop-inventory/"},{label:"Online product inventory",href:"/admin/products/"}]};
- if(/product|inventory|stock|sku|barcode/.test(q))return {text:"The online product inventory is where website listings and their stock details are managed. Keep Swap Shop stock separate. Check product details, images, price and quantity before publishing. Drafts should be reviewed before they go live.",links:[{label:"Online product inventory",href:"/admin/products/"},{label:"Swap Shop inventory",href:"/admin/swap-shop-inventory/"}]};
+ if(/product|inventory|stock|sku|barcode/.test(q))return {text:"The online product inventory is where website listings and stock details are managed. Keep Swap Shop stock separate. Check product details, images, price and quantity before publishing. Review drafts before they go live.",links:[{label:"Online product inventory",href:"/admin/products/"},{label:"Swap Shop inventory",href:"/admin/swap-shop-inventory/"}]};
  if(/order|checkout|payment|stripe|refund/.test(q))return {text:"For customer purchases, start in Orders. Refund and payment reconciliation records may also appear in Finance & Tax. Do not change live Stripe settings unless you intend to change real payment processing.",links:[{label:"Orders",href:"/admin/orders/"},{label:"Finance & Tax",href:"/admin/finance-tax/"}]};
  if(/shipping|postage|dispatch|delivery/.test(q))return {text:"Shipping & Fulfilment is the dashboard area for dispatch and delivery workflows. Check the order address, shipping method and parcel details before marking an order as fulfilled.",links:[{label:"Shipping & Fulfilment",href:"/admin/shipping-fulfilment/"},{label:"Orders",href:"/admin/orders/"}]};
  if(/finance|tax|expense|receipt|income|payout/.test(q))return {text:"Use Finance & Tax for business income, expenses, receipts and reconciliation. Keep source receipts and transaction references with each record, and verify totals against the relevant bank or payment statement.",links:[{label:"Finance & Tax",href:"/admin/finance-tax/"},{label:"Reports & Analytics",href:"/admin/reports-hub/"}]};
@@ -39,10 +39,11 @@ function answerFor(question:string,path:string){
 }
 export default function MelissaAssistant({fullPage=false}:{fullPage?:boolean}){
  const pathname=usePathname()||"/admin/";
- const [open,setOpen]=useState(fullPage),[draft,setDraft]=useState(""),[messages,setMessages]=useState<Message[]>([{id:1,role:"assistant",text:"Hi, I'm Melissa. I can help you navigate the Fate & Found dashboard, explain where things are and guide you through common workflows. What do you need help with?"}]);
+ const [authorized,setAuthorized]=useState(fullPage),[open,setOpen]=useState(fullPage),[draft,setDraft]=useState("");
+ const [messages,setMessages]=useState<Message[]>([{id:1,role:"assistant",text:"Hi, I'm Melissa. I can help you navigate the Fate & Found dashboard, explain where things are and guide you through common workflows. What do you need help with?"}]);
  const endRef=useRef<HTMLDivElement|null>(null);
+ useEffect(()=>{if(fullPage||!supabase)return;let live=true;const verify=async(hasSession:boolean)=>{if(!hasSession){if(live)setAuthorized(false);return;}const {data,error}=await supabase.rpc("is_fate_found_admin");if(live)setAuthorized(!error&&data===true);};void supabase.auth.getSession().then(({data})=>verify(!!data.session));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>void verify(!!session));return()=>{live=false;subscription.unsubscribe();};},[fullPage]);
  useEffect(()=>{endRef.current?.scrollIntoView({behavior:"smooth"});},[messages,open]);
- useEffect(()=>{if(fullPage)setOpen(true);},[fullPage]);
  function send(text=draft){const value=text.trim();if(!value)return;const response=answerFor(value,pathname);setMessages(old=>[...old,{id:Date.now(),role:"user",text:value},{id:Date.now()+1,role:"assistant",text:response.text,links:response.links}]);setDraft("");}
  const suggestions=["Where do I manage products?","How is Swap Shop stock kept separate?","Where can I find orders and refunds?","How do I record an expense?"];
  const panel=<section className={fullPage?"melissa-assistant-full":"melissa-assistant-panel"} aria-label="Melissa dashboard assistant">
@@ -53,6 +54,7 @@ export default function MelissaAssistant({fullPage=false}:{fullPage?:boolean}){
   <form className="melissa-assistant-form" onSubmit={e=>{e.preventDefault();send();}}><input value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Ask Melissa for dashboard help…" aria-label="Ask Melissa"/><button type="submit" disabled={!draft.trim()}>Send</button></form>
   <footer>Dashboard guide · No paid AI service · Answers use built-in help guidance</footer>
  </section>;
+ if(!authorized)return null;
  if(fullPage)return <main className="melissa-assistant-page">{panel}</main>;
  return <div className="melissa-assistant-widget">{open&&panel}<button className="melissa-assistant-bubble" type="button" onClick={()=>setOpen(v=>!v)} aria-label={open?"Close Melissa assistant":"Open Melissa assistant"}><span>✧</span><b>Melissa</b></button></div>;
 }
