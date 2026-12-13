@@ -1,4 +1,5 @@
 "use client";
+import {useState} from "react";
 const sections=[
  {title:"Quick Access and the dashboard home",intro:"This is the starting point after signing in. Use the main cards to enter each business area. The left sidebar remains available as you move around the full dashboard.",steps:["Use Quick Access to return to the dashboard home.","Choose the business area that matches the job you need to do.","Use the Dashboard tutorial link whenever you need a reminder."],links:[["Quick Access","/admin/"]]},
  {title:"Website Management",intro:"This area is for the online shop and its customer-facing activity.",steps:["Open Products to create and maintain online product listings, photos, prices and stock details.","Review product information before publishing. Check the listing on the storefront after publishing.","Use Orders to review customer purchases and their status.","Use Customers, Returns, Reviews, Guides and the other website tools when those tasks arise."],links:[["Website Management","/admin/website-management/"],["Online product inventory","/admin/products/"],["Orders","/admin/orders/"],["Customers","/admin/customers/"]]},
