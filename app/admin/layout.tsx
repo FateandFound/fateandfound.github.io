@@ -8,7 +8,7 @@ import KhatterBubble from "./KhatterBubble";\nimport MelissaAssistant from "./Me
 const workspaceLinks=[
  {label:"Quick Access",href:"/admin/",icon:"⌂"},
  {label:"Website Management",href:"/admin/website-management/",icon:"◎"},
- {label:"Melissa · AI Product Upload",href:"/admin/melissa/",icon:"✧"},
+ {label:"Melissa · Dashboard Assistant",href:"/admin/melissa/",icon:"✧"},
  {label:"In-store Management",href:"/admin/in-store-management/",icon:"▣"},
  {label:"Finance & Tax",href:"/admin/finance-tax/",icon:"＄"},
  {label:"Business Systems",href:"/admin/business-systems/",icon:"◇"},
