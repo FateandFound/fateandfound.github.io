@@ -1,200 +1,113 @@
 "use client";
-
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { supabase, supabaseConfigError } from "@/lib/supabase";
 
 type Product = {
-  id: string; name: string; description: string | null; price: number;
-  category: string; brand: string | null; size: string | null; condition: string;
-  images: string[]; weight_grams: number; stock_status: "available" | "reserved" | "sold"; is_published: boolean;
+ id:string; sku:string; barcode:string|null; name:string; description:string|null; price:number; sale_price:number|null;
+ category:string; brand:string|null; size:string|null; condition:string; images:string[]; weight_grams:number;
+ stock_status:"available"|"reserved"|"sold"; stock_quantity:number; low_stock_threshold:number; is_published:boolean;
+ colour:string|null; material:string|null; fit:string|null; style:string|null; acquisition_cost:number|null;
+ tags:string[]; search_keywords:string[]; seo_title:string|null; seo_description:string|null; is_featured:boolean;
+ scheduled_publish_at:string|null; archived_at:string|null; created_at:string; updated_at:string; view_count:number;
 };
-const categories = ["Tops", "Bottoms", "Dresses", "Knitwear", "Outerwear", "Shoes", "Accessories"];
-const conditions = ["New", "Excellent", "Very Good", "Good", "Fair"];
-const emptyForm = { name:"", description:"", price:"", category:"Tops", brand:"", size:"", weight_grams:"500", condition:"Good", stock_status:"available" as Product["stock_status"], is_published:false };
-
-function getImageMimeType(file:File):string|null {
-  // Use the extension because Safari can report an empty MIME type for WebP.
-  const extension = file.name.toLowerCase().split(".").pop();
-  if (extension === "jpg" || extension === "jpeg") return "image/jpeg";
-  if (extension === "png") return "image/png";
-  if (extension === "webp") return "image/webp";
-  if (["image/jpeg","image/png","image/webp"].includes(file.type)) return file.type;
-  return null;
-}
-
-export default function AdminPage() {
-  const [sessionReady,setSessionReady] = useState(false);
-  const [signedIn,setSignedIn] = useState(false);
-  const [email,setEmail] = useState("");
-  const [password,setPassword] = useState("");
-  const [recoverySent,setRecoverySent] = useState(false);
-  const [products,setProducts] = useState<Product[]>([]);
-  const [showSoldOnly,setShowSoldOnly] = useState(false);
-  const [form,setForm] = useState(emptyForm);
-  const [editingId,setEditingId] = useState<string|null>(null);
-  const [files,setFiles] = useState<File[]>([]);
-  const [existingImages,setExistingImages] = useState<string[]>([]);
-  const [busy,setBusy] = useState(false);
-  const [message,setMessage] = useState("");
-
-  useEffect(() => {
-    if (!supabase) { setMessage(supabaseConfigError || "Supabase is not configured. Check the website connection settings."); setSessionReady(true); return; }
-    supabase.auth.getSession().then(async ({data}) => {
-      if (data.session) await verifyAdminAccess();
-      else setSignedIn(false);
-      setSessionReady(true);
-    }).catch((error: unknown) => {
-      setMessage(error instanceof Error ? error.message : "Could not restore your admin session. Refresh and try again.");
-      setSessionReady(true);
-    });
-    const {data: listener} = supabase.auth.onAuthStateChange((_event,session) => {
-      // Defer Supabase RPC work until after the auth callback releases its internal lock.
-      window.setTimeout(() => {
-        if (session) void verifyAdminAccess();
-        else { setSignedIn(false); setProducts([]); }
-      }, 0);
-    });
-    return () => listener.subscription.unsubscribe();
-  }, []);
-
-  async function verifyAdminAccess() {
-    if (!supabase) return false;
-    try {
-      const {data, error} = await supabase.rpc("is_fate_found_admin");
-      if (error) throw error;
-      const allowed = data === true;
-      setSignedIn(allowed);
-      if (allowed) {
-        setMessage("");
-        await loadProducts();
-      } else {
-        setProducts([]);
-        setMessage("This account is signed in but is not authorised to manage Fate & Found.");
-      }
-      return allowed;
-    } catch (error) {
-      setSignedIn(false);
-      setProducts([]);
-      const detail = error instanceof Error ? error.message : "Unknown permission-check error";
-      setMessage(`Admin permission check failed: ${detail}`);
-      return false;
-    }
-  }
-
-  async function loadProducts() {
-    if (!supabase) return;
-    const {data,error} = await supabase.from("products").select("*").order("created_at",{ascending:false});
-    if (error) setMessage(error.message); else setProducts((data || []) as Product[]);
-  }
-
-  async function signIn(event:FormEvent) {
-    event.preventDefault(); if (!supabase) return;
-    setBusy(true); setMessage("");
-    const {error} = await supabase.auth.signInWithPassword({email,password});
-    if (error) {
-      setMessage(error.message);
-    } else {
-      setPassword("");
-      await verifyAdminAccess();
-    }
-    setBusy(false);
-  }
-
-  async function sendRecovery() {
-    if (!supabase) return;
-    const recoveryEmail = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recoveryEmail)) {
-      setMessage("Enter your full admin email address first.");
-      return;
-    }
-    setBusy(true);
-    setMessage("");
-    const redirectTo = `${window.location.origin}/reset-password/`;
-    try {
-      const {error} = await supabase.auth.resetPasswordForEmail(recoveryEmail,{redirectTo});
-      if (error) setMessage(error.message);
-      else {
-        setRecoverySent(true);
-        setMessage("Password reset email requested. Check your inbox and spam folder.");
-      }
-    } catch {
-      setMessage("Could not request a reset email. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  function resetForm() {
-    setEditingId(null); setForm(emptyForm); setFiles([]); setExistingImages([]);
-  }
-
-  function editProduct(p:Product) {
-    setEditingId(p.id);
-    setForm({name:p.name,description:p.description || "",price:String(p.price),category:p.category,brand:p.brand || "",size:p.size || "",weight_grams:String(p.weight_grams || 500),condition:p.condition === "Like New" ? "Excellent" : p.condition,stock_status:p.stock_status,is_published:p.is_published});
-    setExistingImages(p.images || []); setFiles([]);
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
-
-  async function saveProduct(event:FormEvent) {
-    event.preventDefault(); if (!supabase) return;
-    setBusy(true); setMessage("");
-    try {
-      const imageUrls = [...existingImages];
-      for (const file of files) {
-        const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,"-");
-        const path = crypto.randomUUID() + "-" + safeName;
-        const contentType = getImageMimeType(file);
-        if (!contentType) throw new Error("Unsupported image format. Use JPG, PNG or WebP.");
-        const {error:uploadError} = await supabase.storage.from("product-images").upload(path,file,{contentType,upsert:false});
-        if (uploadError) throw new Error("Photo upload failed (" + file.name + "): " + uploadError.message);
-        imageUrls.push(supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl);
-      }
-      const payload = {name:form.name.trim(),description:form.description.trim(),price:Number(form.price),category:form.category,brand:form.brand.trim() || null,size:form.size.trim() || null,weight_grams:Math.max(1,Math.round(Number(form.weight_grams)||500)),condition:form.condition,images:imageUrls,stock_status:form.stock_status,is_published:form.is_published};
-      const result = editingId ? await supabase.from("products").update(payload).eq("id",editingId) : await supabase.from("products").insert(payload);
-      if (result.error) throw result.error;
-      setMessage(editingId ? "Product updated." : "Product added.");
-      resetForm(); await loadProducts();
-    } catch (error) {
-      const detail = error instanceof Error ? error.message : (typeof error === "object" && error !== null && "message" in error ? String((error as {message:unknown}).message) : String(error));
-      setMessage("Could not save this product: " + detail);
-    } finally { setBusy(false); }
-  }
-
-  async function deleteProduct(id:string) {
-    if (!supabase || !window.confirm("Delete this product?")) return;
-    const {error} = await supabase.from("products").delete().eq("id",id);
-    setMessage(error ? error.message : "Product deleted.");
-    if (!error) await loadProducts();
-  }
-
-  if (!sessionReady) return <main className="admin-page"><p>Loading admin…</p></main>;
-  if (!supabase) return <main className="admin-page"><section className="admin-login"><h1>Admin setup</h1><p>{supabaseConfigError || message}</p></section></main>;
-
-  return <main className="admin-page">
-    {!signedIn ? <section className="admin-login">
-      <p className="eyebrow">PRIVATE STORE MANAGEMENT</p><h1>Fate &amp; Found <em>admin.</em></h1><p>Sign in to manage products and photos.</p>
-      {!recoverySent ? <><form onSubmit={signIn}><label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} /></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} /></label><button type="submit" className="button dark-button" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button></form><button type="button" className="text-button" onClick={(event) => { event.preventDefault(); event.stopPropagation(); void sendRecovery(); }} disabled={busy}>{busy ? "Please wait…" : "Forgot password? Send reset email"}</button></> : <p className="admin-hint">A reset email has been requested for {email}. Use the newest email you receive.</p>}
-      {message && <p className="admin-message">{message}</p>}
-    </section> : <div className="admin-content">
-      <section className="admin-editor">
-        <div className="admin-heading"><div><p className="eyebrow">YOUR STORE, YOUR COLLECTION</p><h1>{editingId ? "Edit a piece" : "Add a new piece"}</h1></div></div>
-        {message && <p className="admin-message" role="status">{message}</p>}
-        <form className="admin-form" onSubmit={saveProduct}>
-          <label>Product name<input required maxLength={120} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label>
-          <div className="admin-form-row"><label>Price (NZD)<input type="number" min="0" step="0.01" required value={form.price} onChange={e=>setForm({...form,price:e.target.value})}/></label><label>Category<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}>{categories.map(x=><option key={x}>{x}</option>)}</select></label></div>
-          <div className="admin-form-row"><label>Size<input value={form.size} onChange={e=>setForm({...form,size:e.target.value})} placeholder="e.g. 10 / M"/></label><label>Brand<input value={form.brand} onChange={e=>setForm({...form,brand:e.target.value})}/></label></div><label>Shipping weight (grams)<input type="number" min="1" max="20000" step="1" required value={form.weight_grams} onChange={e=>setForm({...form,weight_grams:e.target.value})}/><small>Enter the approximate weight of this item. A 150g packaging allowance is added to each parcel.</small></label>
-          <div className="admin-form-row"><label>Condition<select value={form.condition} onChange={e=>setForm({...form,condition:e.target.value})}>{conditions.map(x=><option key={x}>{x}</option>)}</select></label><label>Stock status<select value={form.stock_status} onChange={e=>setForm({...form,stock_status:e.target.value as Product["stock_status"]})}><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></label></div>
-          <label>Description<textarea rows={4} value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
-          <label>Product photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>{const selected=Array.from(e.target.files || []);if(selected.some(f=>!getImageMimeType(f)||f.size>10*1024*1024)){setMessage("Use JPG, PNG or WebP images, up to 10 MB each.");e.target.value="";return;}setFiles(selected);}}/><small>JPG, PNG or WebP · up to 10 MB each. Select multiple photos.</small></label>
-          {existingImages.length>0 && <div className="admin-thumbs">{existingImages.map((url,i)=><div key={url}><img src={url} alt={"Product photo "+(i+1)}/><button type="button" onClick={()=>setExistingImages(v=>v.filter(x=>x!==url))}>Remove</button></div>)}</div>}
-          {files.length>0 && <p className="admin-hint">{files.length} new photo(s) selected.</p>}
-          <label className="admin-check"><input type="checkbox" checked={form.is_published} onChange={e=>setForm({...form,is_published:e.target.checked})}/> Publish this product on the public shop</label>
-          <div className="admin-buttons"><button className="button dark-button" disabled={busy}>{busy ? "Saving…" : editingId ? "Save changes" : "Add product"}</button><button type="button" className="button outline-button" onClick={resetForm}>Clear form</button></div>
-        </form>
-      </section>
-      <section className="admin-inventory"><div className="admin-heading"><div><p className="eyebrow">INVENTORY</p><h2>{showSoldOnly ? "Sold products" : "Your products"} ({(showSoldOnly ? products.filter(p=>p.stock_status==="sold") : products).length})</h2></div><div className="admin-buttons"><button type="button" className="button outline-button" onClick={()=>setShowSoldOnly(value=>!value)}>{showSoldOnly ? "All products" : `Sold products (${products.filter(p=>p.stock_status==="sold").length})`}</button><button className="text-button" onClick={loadProducts}>Refresh ↻</button></div></div>
-        {products.length===0 ? <p className="admin-hint">No products yet. Add your first piece above.</p> : (showSoldOnly ? products.filter(p=>p.stock_status==="sold") : products).length===0 ? <p className="admin-hint">No sold products yet.</p> : <div className="admin-product-list">{(showSoldOnly ? products.filter(p=>p.stock_status==="sold") : products).map(p=><article className="admin-product" key={p.id}><div className="admin-product-image">{p.images?.[0]&&<img src={p.images[0]} alt=""/>}</div><div className="admin-product-info"><strong>{p.name}</strong><span>${Number(p.price).toFixed(2)} · {p.size || "No size"} · {p.weight_grams || 500}g · {p.stock_status}</span><small>{p.is_published ? "Published" : "Draft"}</small></div><button onClick={()=>editProduct(p)}>Edit</button><button onClick={()=>void deleteProduct(p.id)}>Delete</button></article>)}</div>}
-      </section>
-    </div>}
-  </main>;
+type Taxonomy={id:string;taxonomy_type:"category"|"brand";label:string;is_active:boolean;display_order:number};
+type Event={id:string;product_sku:string|null;product_name:string;event_type:string;previous_values:any;new_values:any;note:string|null;changed_at:string};
+type Tab="overview"|"all"|"drafts"|"published"|"sold"|"reserved"|"low-stock"|"archived"|"taxonomy";
+const categoriesFallback=["Tops","Bottoms","Dresses","Knitwear","Outerwear","Shoes","Accessories"];
+const conditions=["New","Excellent","Very Good","Good","Fair"];
+const blank={sku:"",barcode:"",name:"",description:"",price:"",sale_price:"",category:"Tops",brand:"",size:"",condition:"Good",weight_grams:"500",stock_quantity:"1",low_stock_threshold:"1",stock_status:"available" as Product["stock_status"],colour:"",material:"",fit:"",style:"",acquisition_cost:"",tags:"",search_keywords:"",seo_title:"",seo_description:"",is_featured:false,is_published:false,scheduled_publish_at:""};
+function csvCell(v:unknown){const s=Array.isArray(v)?v.join("|"):String(v??"");return '"'+s.replace(/"/g,'""')+'"';}
+function parseCsv(text:string):string[][]{const rows:string[][]=[];let row:string[]=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"'){quoted=!quoted;}else if(c===","&&!quoted){row.push(cell);cell="";}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell="";}else cell+=c;}row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;}
+const money=(n:number|null|undefined)=>n==null?"—":new Intl.NumberFormat("en-NZ",{style:"currency",currency:"NZD"}).format(Number(n));
+export default function OnlineProductInventory(){
+ const [sessionReady,setSessionReady]=useState(false),[signedIn,setSignedIn]=useState(false),[email,setEmail]=useState(""),[password,setPassword]=useState("");
+ const [products,setProducts]=useState<Product[]>([]),[taxonomy,setTaxonomy]=useState<Taxonomy[]>([]);
+ const [tab,setTab]=useState<Tab>("overview"),[query,setQuery]=useState(""),[categoryFilter,setCategoryFilter]=useState("all"),[brandFilter,setBrandFilter]=useState("all"),[conditionFilter,setConditionFilter]=useState("all"),[publishedFilter,setPublishedFilter]=useState("all");
+ const [form,setForm]=useState(blank),[editingId,setEditingId]=useState<string|null>(null),[files,setFiles]=useState<File[]>([]),[images,setImages]=useState<string[]>([]);
+ const [selected,setSelected]=useState<string[]>([]),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
+ const [history,setHistory]=useState<Event[]|null>(null),[taxonomyType,setTaxonomyType]=useState<"category"|"brand">("category"),[taxonomyLabel,setTaxonomyLabel]=useState("");
+ const [showForm,setShowForm]=useState(false);
+ useEffect(()=>{if(!supabase){setMessage(supabaseConfigError||"Supabase is not configured.");setSessionReady(true);return;}
+  let active=true;const verify=async(session:any)=>{if(!session){if(active)setSignedIn(false);return;}const {data,error}=await supabase.rpc("is_fate_found_admin");if(active)setSignedIn(!error&&data===true);};
+  supabase.auth.getSession().then(({data})=>{void verify(data.session);setSessionReady(true);});
+  const {data:listener}=supabase.auth.onAuthStateChange((_e,s)=>{window.setTimeout(()=>{void verify(s);if(!s){setProducts([]);setTaxonomy([]);}},0);});
+  return()=>{active=false;listener.subscription.unsubscribe();};
+ },[]);
+ useEffect(()=>{if(signedIn)void loadAll();},[signedIn]);
+ async function loadAll(){if(!supabase)return;setBusy(true);const [p,t]=await Promise.all([
+  supabase.from("products").select("*").order("created_at",{ascending:false}),
+  supabase.from("product_taxonomy").select("*").order("taxonomy_type").order("display_order").order("label")
+ ]);if(p.error)setMessage("Could not load products: "+p.error.message);else setProducts((p.data||[]) as Product[]);if(t.error)setMessage("Could not load product categories and brands: "+t.error.message);else setTaxonomy((t.data||[]) as Taxonomy[]);setBusy(false);}
+ async function signIn(e:FormEvent){e.preventDefault();if(!supabase)return;setBusy(true);const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setMessage(error.message);else setPassword("");setBusy(false);}
+ const activeProducts=products.filter(p=>!p.archived_at);
+ const visible=useMemo(()=>{let rows=products.filter(p=>{
+  if(tab==="drafts"&&(p.is_published||p.archived_at))return false;
+  if(tab==="published"&&(!p.is_published||p.archived_at))return false;
+  if(tab==="sold"&&(p.stock_status!=="sold"||p.archived_at))return false;
+  if(tab==="reserved"&&(p.stock_status!=="reserved"||p.archived_at))return false;
+  if(tab==="low-stock"&&(p.stock_quantity>p.low_stock_threshold||p.archived_at))return false;
+  if(tab==="archived"&&!p.archived_at)return false;
+  if(["overview","all","taxonomy"].includes(tab)&&p.archived_at)return false;
+  if(categoryFilter!=="all"&&p.category!==categoryFilter)return false;
+  if(brandFilter!=="all"&&(p.brand||"")!==brandFilter)return false;
+  if(conditionFilter!=="all"&&p.condition!==conditionFilter)return false;
+  if(publishedFilter==="published"&&!p.is_published)return false;
+  if(publishedFilter==="draft"&&p.is_published)return false;
+  const hay=[p.name,p.sku,p.barcode,p.brand,p.category,p.size,p.colour,p.material,p.style,...(p.tags||[]),...(p.search_keywords||[])].join(" ").toLowerCase();
+  return hay.includes(query.toLowerCase());
+ });return rows;},[products,tab,categoryFilter,brandFilter,conditionFilter,publishedFilter,query]);
+ const categories=Array.from(new Set([...categoriesFallback,...taxonomy.filter(x=>x.taxonomy_type==="category"&&x.is_active).map(x=>x.label)]));
+ const brands=Array.from(new Set([...taxonomy.filter(x=>x.taxonomy_type==="brand"&&x.is_active).map(x=>x.label),...products.map(x=>x.brand||"").filter(Boolean)])).sort();
+ const stats={total:activeProducts.length,available:activeProducts.filter(p=>p.stock_status==="available").length,reserved:activeProducts.filter(p=>p.stock_status==="reserved").length,sold:activeProducts.filter(p=>p.stock_status==="sold").length,drafts:activeProducts.filter(p=>!p.is_published).length,published:activeProducts.filter(p=>p.is_published).length,low:activeProducts.filter(p=>p.stock_quantity<=p.low_stock_threshold&&p.stock_status==="available").length,stockValue:activeProducts.filter(p=>p.stock_status==="available").reduce((s,p)=>s+Number(p.acquisition_cost||0),0),retailValue:activeProducts.filter(p=>p.stock_status==="available").reduce((s,p)=>s+Number(p.sale_price??p.price),0)};
+ function startNew(){setEditingId(null);setForm({...blank,category:categories[0]||"Tops"});setImages([]);setFiles([]);setShowForm(true);setMessage("");}
+ function edit(p:Product){setEditingId(p.id);setForm({sku:p.sku||"",barcode:p.barcode||"",name:p.name,description:p.description||"",price:String(p.price),sale_price:p.sale_price==null?"":String(p.sale_price),category:p.category,brand:p.brand||"",size:p.size||"",condition:p.condition,weight_grams:String(p.weight_grams||500),stock_quantity:String(p.stock_quantity??1),low_stock_threshold:String(p.low_stock_threshold??1),stock_status:p.stock_status,colour:p.colour||"",material:p.material||"",fit:p.fit||"",style:p.style||"",acquisition_cost:p.acquisition_cost==null?"":String(p.acquisition_cost),tags:(p.tags||[]).join(", "),search_keywords:(p.search_keywords||[]).join(", "),seo_title:p.seo_title||"",seo_description:p.seo_description||"",is_featured:!!p.is_featured,is_published:!!p.is_published,scheduled_publish_at:p.scheduled_publish_at?new Date(p.scheduled_publish_at).toISOString().slice(0,16):""});setImages(p.images||[]);setFiles([]);setShowForm(true);setMessage("");window.scrollTo({top:0,behavior:"smooth"});}
+ async function save(e:FormEvent){e.preventDefault();if(!supabase)return;setBusy(true);setMessage("");try{
+  const photoUrls=[...images];for(const file of files){const ext=file.name.toLowerCase().split(".").pop();if(!["jpg","jpeg","png","webp","avif"].includes(ext||"")||file.size>10*1024*1024)throw new Error("Use JPG, PNG, WebP or AVIF images up to 10 MB each.");const path=crypto.randomUUID()+"-"+file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,"-");const type=ext==="jpg"||ext==="jpeg"?"image/jpeg":ext==="png"?"image/png":ext==="avif"?"image/avif":"image/webp";const {error}=await supabase.storage.from("product-images").upload(path,file,{contentType:type,upsert:false});if(error)throw error;photoUrls.push(supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl);}
+  const payload:any={name:form.name.trim(),description:form.description.trim()||null,price:Number(form.price),sale_price:form.sale_price===""?null:Number(form.sale_price),category:form.category,brand:form.brand.trim()||null,size:form.size.trim()||null,condition:form.condition,weight_grams:Math.max(1,Math.round(Number(form.weight_grams)||500)),images:photoUrls,sku:form.sku.trim()||undefined,barcode:form.barcode.trim()||null,colour:form.colour.trim()||null,material:form.material.trim()||null,fit:form.fit.trim()||null,style:form.style.trim()||null,acquisition_cost:form.acquisition_cost===""?null:Number(form.acquisition_cost),stock_quantity:Math.max(0,Math.floor(Number(form.stock_quantity)||0)),low_stock_threshold:Math.max(0,Math.floor(Number(form.low_stock_threshold)||0)),stock_status:form.stock_status,tags:form.tags.split(",").map(x=>x.trim()).filter(Boolean),search_keywords:form.search_keywords.split(",").map(x=>x.trim()).filter(Boolean),seo_title:form.seo_title.trim()||null,seo_description:form.seo_description.trim()||null,is_featured:form.is_featured,is_published:form.is_published,scheduled_publish_at:form.scheduled_publish_at?new Date(form.scheduled_publish_at).toISOString():null};
+  if(!payload.sku)delete payload.sku;
+  const result=editingId?await supabase.from("products").update(payload).eq("id",editingId):await supabase.from("products").insert(payload);
+  if(result.error)throw result.error;
+  setMessage(editingId?"Product updated successfully.":"Product created successfully.");setShowForm(false);setEditingId(null);await loadAll();
+ }catch(err){setMessage("Could not save product: "+(err instanceof Error?err.message:String(err)));}finally{setBusy(false);}}
+ async function changeProduct(id:string,patch:Partial<Product>,confirmText?:string){if(!supabase)return;if(confirmText&&!window.confirm(confirmText))return;const {error}=await supabase.from("products").update(patch).eq("id",id);if(error)setMessage(error.message);else await loadAll();}
+ async function bulk(patch:Record<string,unknown>,label:string){if(!supabase||!selected.length)return;if(!window.confirm(label+" "+selected.length+" selected products?"))return;setBusy(true);const {error}=await supabase.from("products").update(patch).in("id",selected);setMessage(error?error.message:label+" complete.");setSelected([]);await loadAll();setBusy(false);}
+ async function showHistory(p:Product){if(!supabase)return;const {data,error}=await supabase.from("product_inventory_events").select("*").eq("product_id",p.id).order("changed_at",{ascending:false}).limit(100);if(error)setMessage(error.message);else setHistory((data||[]) as Event[]);}
+ function downloadCsv(){const cols=["sku","barcode","name","category","brand","size","condition","colour","material","fit","style","price","sale_price","acquisition_cost","stock_quantity","low_stock_threshold","stock_status","weight_grams","is_published","is_featured","tags","search_keywords","seo_title","seo_description"];const lines=[cols.join(","),...visible.map(p=>cols.map(k=>csvCell((p as any)[k])).join(","))];const blob=new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="fate-and-found-online-inventory.csv";a.click();URL.revokeObjectURL(url);}
+ async function importCsv(file:File){if(!supabase)return;setBusy(true);try{const rows=parseCsv(await file.text());const headers=rows.shift()?.map(x=>x.trim().toLowerCase())||[];const items=rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h,row[i]||""]))).filter(x=>x.name&&x.category&&x.price).map(x=>({name:x.name,category:x.category,price:Number(x.price),sale_price:x.sale_price?Number(x.sale_price):null,sku:x.sku||undefined,barcode:x.barcode||null,brand:x.brand||null,size:x.size||null,condition:x.condition||"Good",description:x.description||null,weight_grams:Number(x.weight_grams)||500,stock_quantity:Number(x.stock_quantity)||1,stock_status:x.stock_status||"available",is_published:["true","yes","1"].includes(String(x.is_published).toLowerCase()),tags:x.tags?String(x.tags).split("|"):[],search_keywords:x.search_keywords?String(x.search_keywords).split("|"):[]}));if(!items.length)throw new Error("No valid product rows found. Include name, category and price columns.");const {error}=await supabase.from("products").insert(items);if(error)throw error;setMessage(items.length+" products imported.");await loadAll();}catch(err){setMessage("CSV import failed: "+(err instanceof Error?err.message:String(err)));}finally{setBusy(false);}}
+ async function addTaxonomy(e:FormEvent){e.preventDefault();if(!supabase||!taxonomyLabel.trim())return;const {error}=await supabase.from("product_taxonomy").insert({taxonomy_type:taxonomyType,label:taxonomyLabel.trim()});setMessage(error?error.message:"Added "+taxonomyType+".");setTaxonomyLabel("");await loadAll();}
+ async function toggleTaxonomy(item:Taxonomy){if(!supabase)return;const {error}=await supabase.from("product_taxonomy").update({is_active:!item.is_active}).eq("id",item.id);if(error)setMessage(error.message);await loadAll();}
+ if(!sessionReady)return <main className="admin-page"><p>Loading online inventory…</p></main>;
+ if(!supabase)return <main className="admin-page"><section className="admin-login"><h1>Inventory setup</h1><p>{message}</p></section></main>;
+ if(!signedIn)return <main className="admin-page"><section className="admin-login"><p className="eyebrow">ONLINE STORE MANAGEMENT</p><h1>Product <em>inventory.</em></h1><p>Sign in with an authorised Fate &amp; Found admin account.</p><form onSubmit={signIn}><label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="button dark-button" disabled={busy}>{busy?"Signing in…":"Sign in"}</button></form>{message&&<p className="admin-message">{message}</p>}</section></main>;
+ const field=(label:string,key:keyof typeof blank,type="text",required=false,help?:string)=><label style={{display:"grid",gap:6}}>{label}<input type={type} required={required} value={String(form[key]??"")} onChange={e=>setForm({...form,[key]:e.target.value})}/>{help&&<small>{help}</small>}</label>;
+ const buttonStyle={border:"1px solid #ddcfca",background:"#fffaf7",padding:"9px 13px",cursor:"pointer",fontSize:11} as const;
+ return <main className="admin-page" style={{padding:"24px clamp(14px,3vw,42px) 70px"}}>
+  <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:16,flexWrap:"wrap",borderBottom:"1px solid #eadfdb",paddingBottom:18,marginBottom:20}}><div><p className="eyebrow">WEBSITE MANAGEMENT · ONLINE SHOP ONLY</p><h1 style={{font:"400 38px 'Playfair Display',serif",margin:0}}>Product inventory</h1><p style={{color:"#817572",margin:"8px 0 0"}}>One-off online garments, listings, stock, pricing and performance.</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button style={buttonStyle} onClick={()=>void loadAll()}>Refresh ↻</button><button style={buttonStyle} onClick={downloadCsv}>Export CSV ↓</button><label style={{...buttonStyle,display:"inline-flex",alignItems:"center",gap:6}}>Import CSV ↑<input type="file" accept=".csv,text/csv" hidden onChange={e=>{const f=e.target.files?.[0];if(f)void importCsv(f);e.currentTarget.value="";}}/></label><button className="button dark-button" onClick={startNew}>＋ Add product</button></div></header>
+  {message&&<p className="admin-message" role="status">{message}</p>}
+  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(135px,1fr))",gap:10,marginBottom:20}}>
+   {[[ "Active products",stats.total],[ "Available",stats.available],[ "Reserved",stats.reserved],[ "Sold",stats.sold],[ "Drafts",stats.drafts],[ "Low stock",stats.low],[ "Stock cost",money(stats.stockValue)],[ "Potential retail",money(stats.retailValue)]].map(([label,value])=><article key={String(label)} style={{background:"#fffaf7",border:"1px solid #eadfdb",padding:15}}><small style={{color:"#8b7772"}}>{label}</small><strong style={{display:"block",fontSize:21,marginTop:8}}>{value}</strong></article>)}
+  </div>
+  <nav style={{display:"flex",gap:6,overflowX:"auto",padding:"5px 0 15px",borderBottom:"1px solid #eadfdb"}}>{(["overview","all","drafts","published","sold","reserved","low-stock","archived","taxonomy"] as Tab[]).map(x=><button key={x} onClick={()=>setTab(x)} style={{...buttonStyle,whiteSpace:"nowrap",background:tab===x?"#302725":"#fffaf7",color:tab===x?"white":"#302725"}}>{({overview:"Overview",all:"All products",drafts:"Drafts",published:"Published",sold:"Sold",reserved:"Reserved", "low-stock":"Low stock",archived:"Archive",taxonomy:"Categories & brands"} as any)[x]}</button>)}</nav>
+  {tab==="taxonomy"?<section style={{background:"#fffaf7",padding:20,marginTop:20}}><h2 style={{font:"26px 'Playfair Display',serif",marginTop:0}}>Categories &amp; brands</h2><form onSubmit={addTaxonomy} style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:20}}><select value={taxonomyType} onChange={e=>setTaxonomyType(e.target.value as any)}><option value="category">Category</option><option value="brand">Brand</option></select><input value={taxonomyLabel} onChange={e=>setTaxonomyLabel(e.target.value)} placeholder="Add a category or brand" required/><button className="button dark-button">Add</button></form><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:20}}>{(["category","brand"] as const).map(type=><div key={type}><h3>{type==="category"?"Categories":"Brands"}</h3>{taxonomy.filter(x=>x.taxonomy_type===type).map(item=><div key={item.id} style={{display:"flex",justifyContent:"space-between",padding:"9px 0",borderBottom:"1px solid #eadfdb"}}>{item.label}<button style={buttonStyle} onClick={()=>void toggleTaxonomy(item)}>{item.is_active?"Deactivate":"Activate"}</button></div>)}</div>)}</div></section>:<>
+   <div style={{display:"flex",gap:10,flexWrap:"wrap",padding:"16px 0"}}><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search name, SKU, barcode, brand, tag…" style={{flex:"2 1 240px",padding:12,border:"1px solid #ddcfca",background:"#fffaf7"}}/><select value={categoryFilter} onChange={e=>setCategoryFilter(e.target.value)} style={{padding:10}}><option value="all">All categories</option>{categories.map(x=><option key={x}>{x}</option>)}</select><select value={brandFilter} onChange={e=>setBrandFilter(e.target.value)} style={{padding:10}}><option value="all">All brands</option>{brands.map(x=><option key={x}>{x}</option>)}</select><select value={conditionFilter} onChange={e=>setConditionFilter(e.target.value)} style={{padding:10}}><option value="all">All conditions</option>{conditions.map(x=><option key={x}>{x}</option>)}</select><select value={publishedFilter} onChange={e=>setPublishedFilter(e.target.value)} style={{padding:10}}><option value="all">All listing states</option><option value="published">Published</option><option value="draft">Draft</option></select></div>
+   {selected.length>0&&<div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center",padding:12,background:"#f3e8e5"}}><strong>{selected.length} selected</strong><button style={buttonStyle} onClick={()=>void bulk({is_published:true},"Publish")}>Publish</button><button style={buttonStyle} onClick={()=>void bulk({is_published:false},"Unpublish")}>Unpublish</button><button style={buttonStyle} onClick={()=>void bulk({stock_status:"available"},"Mark available")}>Mark available</button><button style={buttonStyle} onClick={()=>void bulk({archived_at:new Date().toISOString(),is_published:false},"Archive")}>Archive</button><button style={buttonStyle} onClick={()=>setSelected([])}>Clear</button></div>}
+   {showForm&&<section style={{background:"#fffaf7",padding:20,margin:"15px 0",border:"1px solid #eadfdb"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h2 style={{font:"28px 'Playfair Display',serif",margin:"0 0 18px"}}>{editingId?"Edit product":"Create product listing"}</h2><button style={buttonStyle} type="button" onClick={()=>setShowForm(false)}>Close ×</button></div>
+    <form onSubmit={save} style={{display:"grid",gap:14}}>
+     <h3 style={{margin:"5px 0"}}>Product identity</h3><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12}}>{field("Product name","name","text",true)}{field("SKU (auto-generated if blank)","sku")}{field("Barcode","barcode")}{field("Brand","brand")}{field("Size","size")}{field("Category","category")}</div>
+     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12}}><label>Condition<select value={form.condition} onChange={e=>setForm({...form,condition:e.target.value})}>{conditions.map(x=><option key={x}>{x}</option>)}</select></label>{field("Colour","colour")}{field("Material / fabric","material")}{field("Fit","fit")}{field("Style","style")}</div>
+     <label>Description<textarea rows={4} value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
+     <h3 style={{margin:"5px 0"}}>Photography</h3><label>Upload product photos<input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>{const chosen=Array.from(e.target.files||[]);if(chosen.some(f=>f.size>10*1024*1024)){setMessage("Each image must be 10 MB or smaller.");return;}setFiles(chosen);}}/><small>JPG, PNG, WebP or AVIF · up to 10 MB each. First image is the main image.</small></label><div style={{display:"flex",gap:10,flexWrap:"wrap"}}>{images.map((url,i)=><div key={url} style={{width:100}}><img src={url} alt={"Product "+(i+1)} style={{width:90,height:110,objectFit:"cover"}}/><button type="button" style={buttonStyle} onClick={()=>setImages(v=>v.filter(x=>x!==url))}>Remove</button></div>)}</div>{files.length>0&&<small>{files.length} new photo(s) selected.</small>}
+     <h3 style={{margin:"5px 0"}}>Pricing &amp; stock</h3><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:12}}>{field("Regular price (NZD)","price","number",true)}{field("Sale price (optional)","sale_price","number")}{field("Acquisition cost (NZD)","acquisition_cost","number")}{field("Shipping weight (grams)","weight_grams","number",true)}{field("Stock quantity","stock_quantity","number",true)}{field("Low-stock alert threshold","low_stock_threshold","number")}</div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:12}}><label>Stock status<select value={form.stock_status} onChange={e=>setForm({...form,stock_status:e.target.value as Product["stock_status"]})}><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></label><label>Product tags<input value={form.tags} onChange={e=>setForm({...form,tags:e.target.value})} placeholder="vintage, summer, casual"/></label><label>Search keywords<input value={form.search_keywords} onChange={e=>setForm({...form,search_keywords:e.target.value})} placeholder="linen, floral, mini"/></label></div>
+     <h3 style={{margin:"5px 0"}}>Search engine &amp; publishing</h3><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12}}>{field("SEO title","seo_title")}{field("Scheduled publish date","scheduled_publish_at","datetime-local")}</div><label>SEO description<textarea rows={2} value={form.seo_description} onChange={e=>setForm({...form,seo_description:e.target.value})}/></label><div style={{display:"flex",gap:20,flexWrap:"wrap"}}><label><input type="checkbox" checked={form.is_featured} onChange={e=>setForm({...form,is_featured:e.target.checked})}/> Featured product</label><label><input type="checkbox" checked={form.is_published} onChange={e=>setForm({...form,is_published:e.target.checked})}/> Publish on website</label></div>
+     <div style={{display:"flex",gap:10,flexWrap:"wrap"}}><button className="button dark-button" disabled={busy}>{busy?"Saving…":editingId?"Save product":"Create product"}</button><button type="button" style={buttonStyle} onClick={()=>setShowForm(false)}>Cancel</button></div>
+    </form>
+   </section>}
+   {tab==="overview"&&<section style={{background:"#fffaf7",padding:18,margin:"12px 0"}}><h2 style={{font:"25px 'Playfair Display',serif",marginTop:0}}>Inventory health</h2><p>Published listings: {stats.published} · Drafts awaiting listing: {stats.drafts} · Low-stock warnings: {stats.low}.</p><p>Retail value uses the active selling price. Stock cost is calculated only where an acquisition cost has been entered.</p><p>Individual pre-loved garments are set up as one-off items by default. Orders continue to reserve and sell through the existing checkout workflow.</p></section>}
+   <section style={{background:"#fffaf7",padding:16,marginTop:12}}><div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"center",flexWrap:"wrap"}}><h2 style={{font:"25px 'Playfair Display',serif",margin:0}}>{tab==="overview"?"Recent products":tab==="all"?"All products":tab==="low-stock"?"Low stock":tab==="archived"?"Archived products":tab[0].toUpperCase()+tab.slice(1)} ({visible.length})</h2><label style={{fontSize:11}}><input type="checkbox" checked={visible.length>0&&visible.every(p=>selected.includes(p.id))} onChange={e=>setSelected(e.target.checked?visible.map(p=>p.id):[])}/> Select all shown</label></div>
+    <div style={{overflowX:"auto",marginTop:12}}><table style={{width:"100%",borderCollapse:"collapse",minWidth:780,fontSize:12}}><thead><tr>{["","Item / SKU","Brand · size","Price","Stock","Listing","Actions"].map(x=><th key={x} style={{textAlign:"left",padding:10,borderBottom:"1px solid #eadfdb",color:"#887772"}}>{x}</th>)}</tr></thead><tbody>{visible.slice(0,tab==="overview"?10:visible.length).map(p=><tr key={p.id} style={{borderBottom:"1px solid #f0e7e3"}}><td style={{padding:8}}><input type="checkbox" checked={selected.includes(p.id)} onChange={e=>setSelected(v=>e.target.checked?[...v,p.id]:v.filter(x=>x!==p.id))}/></td><td style={{padding:8}}><div style={{display:"flex",gap:10,alignItems:"center"}}>{p.images?.[0]&&<img src={p.images[0]} alt="" style={{width:48,height:58,objectFit:"cover"}}/>}<span><strong>{p.name}</strong><small style={{display:"block",color:"#8a7772"}}>{p.sku}{p.barcode?" · "+p.barcode:""}</small><small style={{display:"block",color:"#8a7772"}}>{p.category} · {p.condition}</small></span></div></td><td style={{padding:8}}>{p.brand||"—"} · {p.size||"—"}</td><td style={{padding:8}}>{p.sale_price!=null&&p.sale_price<p.price?<><strong>{money(p.sale_price)}</strong><small style={{display:"block",textDecoration:"line-through"}}>{money(p.price)}</small></>:money(p.price)}<small style={{display:"block",color:"#8a7772"}}>Cost {money(p.acquisition_cost)}</small></td><td style={{padding:8}}>{p.stock_status} · {p.stock_quantity}<small style={{display:"block",color:p.stock_quantity<=p.low_stock_threshold?"#a14b42":"#8a7772"}}>{p.stock_quantity<=p.low_stock_threshold?"Low stock":"Threshold "+p.low_stock_threshold}</small></td><td style={{padding:8}}>{p.archived_at?"Archived":p.is_published?"Published":"Draft"}{p.is_featured?" · Featured":""}</td><td style={{padding:8}}><div style={{display:"flex",gap:6,flexWrap:"wrap"}}><button style={buttonStyle} onClick={()=>edit(p)}>Edit</button><button style={buttonStyle} onClick={()=>void showHistory(p)}>History</button>{p.archived_at?<button style={buttonStyle} onClick={()=>void changeProduct(p.id,{archived_at:null})}>Restore</button>:<button style={buttonStyle} onClick={()=>void changeProduct(p.id,{archived_at:new Date().toISOString(),is_published:false},"Archive this product?")}>Archive</button>}</div></td></tr>)}</tbody></table></div>
+    {visible.length===0&&<p style={{padding:25,color:"#817572"}}>No products match this view.</p>}
+   </section>
+  </>}
+  {history&&<div role="dialog" aria-modal="true" style={{position:"fixed",inset:0,background:"#211a19aa",zIndex:50,display:"grid",placeItems:"center",padding:15}}><section style={{background:"#fffaf7",width:"min(700px,100%)",maxHeight:"85vh",overflow:"auto",padding:22}}><div style={{display:"flex",justifyContent:"space-between"}}><h2 style={{font:"26px 'Playfair Display',serif",marginTop:0}}>Product history</h2><button style={buttonStyle} onClick={()=>setHistory(null)}>Close ×</button></div>{history.length===0?<p>No changes recorded yet.</p>:history.map(ev=><article key={ev.id} style={{borderTop:"1px solid #eadfdb",padding:"12px 0"}}><strong>{ev.event_type.replaceAll("_"," ")}</strong><small style={{display:"block",color:"#817572"}}>{new Date(ev.changed_at).toLocaleString("en-NZ")} · {ev.product_sku||"SKU not available"}</small><pre style={{whiteSpace:"pre-wrap",fontSize:10,overflowWrap:"anywhere"}}>{JSON.stringify({before:ev.previous_values,after:ev.new_values},null,2)}</pre></article>)}</section></div>}
+ </main>;
 }
