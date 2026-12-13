@@ -172,7 +172,7 @@ export default function BreeziaPage() {
   if (!sessionReady) return <main className="breezia-page"><p>Loading admin…</p></main>;
   if (!supabase) return <main className="breezia-page"><section className="admin-login"><h1>Admin setup</h1><p>{supabaseConfigError || message}</p></section></main>;
 
-  return <main className="breezia-page">
+  return <><main className="breezia-page">
     {!signedIn ? <section className="admin-login">
       <p className="eyebrow">FATE &amp; FOUND · PRODUCT STUDIO</p><h1>Breezia <em>product space.</em></h1><p>Sign in to upload products and view the online inventory.</p>
       {!recoverySent ? <><form onSubmit={signIn}><label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} /></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} /></label><button type="submit" className="button dark-button" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button></form><button type="button" className="text-button" onClick={(event) => { event.preventDefault(); event.stopPropagation(); void sendRecovery(); }} disabled={busy}>{busy ? "Please wait…" : "Forgot password? Send reset email"}</button></> : <p className="admin-hint">A reset email has been requested for {email}. Use the newest email you receive.</p>}
