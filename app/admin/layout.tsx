@@ -14,7 +14,6 @@ const workspaceLinks=[
  {label:"Shipping & Fulfilment",href:"/admin/shipping-fulfilment/",icon:"↗"},
  {label:"Sellers & Swaps",href:"/admin/sellers-swaps-hub/",icon:"⇄"},
  {label:"Marketing",href:"/admin/marketing-hub/",icon:"✳"},
- {label:"Documents & Workspace",href:"/admin/documents/",icon:"▤"},
  {label:"Reports & Analytics",href:"/admin/reports-hub/",icon:"▥"},
  {label:"Team & Administration",href:"/admin/team-hub/",icon:"♙"},
  {label:"Enquiries & Support",href:"/admin/support-hub/",icon:"✉"}
