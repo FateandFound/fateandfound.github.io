@@ -2892,3 +2892,34 @@
  .admin-sector-group h2{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){.admin-shared-content>.admin-sector-page,.admin-shared-content>.admin-page{animation:none!important}.admin-shared-sidebar nav a,.admin-sector-redesign .admin-sector-card,.admin-sector-redesign .admin-sector-card *{transition:none!important}}
+
+
+/* Quick Access dashboard refinement. */
+.admin-shared-content .admin-dashboard-wide{background:transparent}
+.admin-shared-content .admin-dashboard-wide .admin-dashboard-top{height:66px;display:flex;align-items:center;border-bottom:1px solid #e9e2de;background:rgba(255,253,251,.78);backdrop-filter:blur(12px)}
+.admin-shared-content .admin-dashboard-wide .admin-dashboard-content{max-width:1500px;padding:0 clamp(24px,4.3vw,70px) 48px}
+.admin-shared-content .admin-dashboard-wide .admin-welcome{min-height:260px;padding:55px 0 43px}
+.admin-shared-content .admin-dashboard-wide .admin-welcome h1{font-size:clamp(44px,5vw,68px)}
+.admin-shared-content .admin-dashboard-wide .admin-welcome-mark{width:126px;height:126px;border-color:#d9bdc0;background:linear-gradient(145deg,#fcf3f1,#f0e1e1);box-shadow:0 15px 40px rgba(113,75,82,.07)}
+.admin-shared-content .admin-dashboard-wide .admin-active-now{margin-top:24px;padding:17px 20px;border:1px solid #e9e0dc;border-radius:13px;background:rgba(255,253,251,.82)}
+.admin-shared-content .admin-dashboard-wide .admin-active-heading h2{font:400 21px 'Playfair Display',serif}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a{min-height:170px;padding:21px;border-radius:13px;background:rgba(255,253,251,.9);box-shadow:0 3px 14px rgba(67,48,42,.025);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a:hover{transform:translateY(-4px);border-color:#d7b8bd;box-shadow:0 13px 30px rgba(67,48,42,.07)}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a>strong{font-size:21px;line-height:1.25}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a>small{font-size:10px;line-height:1.7}
+.admin-shared-content .admin-dashboard-wide .admin-dashboard-shortcuts{margin-top:28px;padding-top:32px}
+.admin-shared-content .admin-dashboard-wide .admin-section-heading h2{font-size:30px}
+.admin-shared-content .admin-dashboard-wide .admin-dashboard-operations-entry{margin-top:25px}
+.admin-shared-content .admin-dashboard-wide .admin-operations-button{min-height:56px;border:1px solid #e4d7d3;border-radius:11px;background:#f4e9e7;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.admin-shared-content .admin-dashboard-wide .admin-operations-button:hover{background:#f0e0df;border-color:#d4b4b9;transform:translateY(-2px)}
+@media(max-width:1050px){.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .admin-shared-content .admin-dashboard-wide .admin-dashboard-top{height:54px;padding-left:18px;padding-right:18px}
+ .admin-shared-content .admin-dashboard-wide .admin-dashboard-content{padding:0 18px 34px}
+ .admin-shared-content .admin-dashboard-wide .admin-welcome{min-height:0;padding:36px 0 28px}
+ .admin-shared-content .admin-dashboard-wide .admin-welcome h1{font-size:42px}
+ .admin-shared-content .admin-dashboard-wide .admin-welcome-mark{width:72px;height:72px;font-size:22px}
+ .admin-shared-content .admin-dashboard-wide .admin-shortcut-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a{min-height:145px;padding:17px}
+}
