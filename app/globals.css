@@ -3573,3 +3573,36 @@
  .site-shell .site-header .store-nav{justify-content:center;overflow:visible;flex-wrap:wrap;gap:13px 18px;padding:5px 0 8px}
  .site-shell .discover-dropdown{left:auto;right:0;transform:none}
 }
+
+
+/* Product details overlay: reliable scrolling and always-accessible close control */
+.site-shell .product-modal-backdrop{
+  position:fixed;inset:0;z-index:10030;display:flex;align-items:flex-start;justify-content:center;
+  padding:clamp(12px,3vh,28px) 16px;overflow-x:hidden;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+}
+.site-shell .product-modal{
+  position:relative;flex:0 0 auto;width:min(900px,100%);max-height:calc(100dvh - 40px);
+  min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable;
+  border-radius:20px;
+}
+.site-shell .product-modal .drawer-close{
+  position:fixed;z-index:10040;top:14px;right:14px;width:44px;height:44px;
+  display:grid;place-items:center;border:1px solid rgba(91,61,75,.18);border-radius:50%;
+  background:rgba(255,250,247,.96);color:#493542;font-size:27px;line-height:1;
+  box-shadow:0 5px 20px rgba(48,35,43,.14);cursor:pointer;
+}
+.site-shell .product-modal-gallery,.site-shell .product-modal-copy{min-width:0}
+.site-shell .product-modal-copy{align-self:start;padding-bottom:48px}
+.site-shell .product-modal-image{min-height:clamp(280px,58vh,620px)}
+@media(max-width:650px){
+ .site-shell .product-modal-backdrop{padding:8px;align-items:flex-start}
+ .site-shell .product-modal{width:100%;max-height:calc(100dvh - 16px);border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr)}
+ .site-shell .product-modal-image{min-height:260px;max-height:38dvh}
+ .site-shell .product-modal-copy{padding:30px 22px 42px;overflow:visible}
+ .site-shell .product-modal .drawer-close{top:12px;right:12px;width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-shell .product-modal-backdrop,.site-shell .product-modal{scroll-behavior:auto}
+}
