@@ -25,7 +25,7 @@ export default function EasyModeProductUpload(){
  const label={display:"grid",gap:7,fontSize:12,color:"#725f5b"} as const;
  return <main className="admin-page" style={{minHeight:"100vh",padding:"28px 18px 70px",background:"#faf7f5"}}>
   <div style={{maxWidth:760,margin:"0 auto"}}>
-   <header style={{marginBottom:24}}><p className="eyebrow" style={{margin:0}}>FATE &amp; FOUND · EASY MODE</p></header>
+   <header style={{marginBottom:24,display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}><p className="eyebrow" style={{margin:0}}>FATE &amp; FOUND · EASY MODE</p><a href="/admin/access/" onClick={()=>{sessionStorage.removeItem("ff_workspace_mode");sessionStorage.removeItem("ff_workspace_pin_verified");}} style={{fontSize:12,color:"#80636b",textDecoration:"none",border:"1px solid #e5d8d4",borderRadius:8,padding:"10px 13px"}}>Switch workspace</a></header>
    <section style={{background:"#fffdfc",border:"1px solid #eee2de",borderRadius:18,padding:"clamp(20px,5vw,38px)",boxShadow:"0 14px 45px #4b30300a"}}>
     <p className="eyebrow">EASY MODE · ONLINE STORE</p><h1 style={{font:"400 clamp(34px,6vw,48px) 'Playfair Display',serif",margin:"8px 0"}}>Add a <em>product.</em></h1><p style={{color:"#887976",fontSize:13,marginBottom:26}}>A simple product upload. Your item is added to the existing online shop inventory.</p>
     <form onSubmit={save} style={{display:"grid",gap:17}}>
