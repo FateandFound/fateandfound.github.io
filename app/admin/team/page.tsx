@@ -30,19 +30,20 @@ export default function TeamAccessPage(){
  function restoreConversation(id:string){setChatId(id);setChatWindowOpen(true);setMinimizedChatIds(rows=>{const next=rows.filter(x=>x!==id);try{localStorage.setItem("ff-khatter-minimized",JSON.stringify(next));}catch{}return next;});}
  const own=members.find(m=>m.auth_user_id===uid);
  const load=useCallback(async()=>{
-  if(!supabase||!uid)return;
+  const client=supabase;
+  if(!client||!uid)return;
   const [m,a,t,c,p,inv]=await Promise.all([
-   supabase.from("team_members").select("email,display_name,role,is_active,invited_at,auth_user_id").order("role").order("email"),
-   supabase.from("team_activity_log").select("id,actor_name,actor_email,action,details,location_label,created_at").order("created_at",{ascending:false}).limit(100),
-   supabase.from("team_tasks").select("id,title,description,is_shared,created_by,due_at,completed_at").order("created_at",{ascending:false}),
-   supabase.from("team_conversations").select("id,title,is_group,created_at,avatar_path").order("created_at",{ascending:false}),
-   supabase.from("team_location_preferences").select("share_location,location_precision").eq("user_id",uid).maybeSingle(),
-   supabase.from("team_conversation_members").select("conversation_id,invited_by").eq("user_id",uid).is("joined_at",null)
+   client.from("team_members").select("email,display_name,role,is_active,invited_at,auth_user_id").order("role").order("email"),
+   client.from("team_activity_log").select("id,actor_name,actor_email,action,details,location_label,created_at").order("created_at",{ascending:false}).limit(100),
+   client.from("team_tasks").select("id,title,description,is_shared,created_by,due_at,completed_at").order("created_at",{ascending:false}),
+   client.from("team_conversations").select("id,title,is_group,created_at,avatar_path").order("created_at",{ascending:false}),
+   client.from("team_location_preferences").select("share_location,location_precision").eq("user_id",uid).maybeSingle(),
+   client.from("team_conversation_members").select("conversation_id,invited_by").eq("user_id",uid).is("joined_at",null)
   ]);
   if(m.error)setError(m.error.message);else setMembers((m.data||[]) as Member[]);
   if(a.error)setError(a.error.message);else setActivity((a.data||[]) as Activity[]);
   if(t.error)setError(t.error.message);else setTasks((t.data||[]) as Task[]);
-  if(c.error)setError(c.error.message);else{const rows=(c.data||[]) as Chat[];setChats(rows);const signedAvatars=await Promise.all(rows.filter(row=>!!row.avatar_path).map(async row=>{const signed=await supabase.storage.from("team-avatars").createSignedUrl(row.avatar_path!,3600);return [row.id,signed.data?.signedUrl||""] as const;}));setConversationAvatarUrls(Object.fromEntries(signedAvatars.filter(([,url])=>!!url)));setChatId(current=>current||rows[0]?.id||"");if(!inv.error&&inv.data?.length){const pendingIds=inv.data.map((x:any)=>x.conversation_id);const pendingRows=rows.filter(row=>pendingIds.includes(row.id));setPendingInvites(pendingRows.map(row=>({conversation_id:row.id,invited_by:inv.data.find((x:any)=>x.conversation_id===row.id)?.invited_by||"",title:row.title||"Group conversation"})));}else setPendingInvites([]);}
+  if(c.error)setError(c.error.message);else{const rows=(c.data||[]) as Chat[];setChats(rows);const signedAvatars=await Promise.all(rows.filter(row=>!!row.avatar_path).map(async row=>{const signed=await client.storage.from("team-avatars").createSignedUrl(row.avatar_path!,3600);return [row.id,signed.data?.signedUrl||""] as const;}));setConversationAvatarUrls(Object.fromEntries(signedAvatars.filter(([,url])=>!!url)));setChatId(current=>current||rows[0]?.id||"");if(!inv.error&&inv.data?.length){const pendingIds=inv.data.map((x:any)=>x.conversation_id);const pendingRows=rows.filter(row=>pendingIds.includes(row.id));setPendingInvites(pendingRows.map(row=>({conversation_id:row.id,invited_by:inv.data.find((x:any)=>x.conversation_id===row.id)?.invited_by||"",title:row.title||"Group conversation"})));}else setPendingInvites([]);}
   if(p.data)setLocation(p.data.share_location?p.data.location_precision:"none");else setLocationOpen(true);
  },[uid]);
  useEffect(()=>{(async()=>{if(!supabase){setReady(true);return;}const s=await supabase.auth.getSession();if(s.data.session){setUid(s.data.session.user.id);setEmail(s.data.session.user.email||"");const a=await supabase.rpc("is_fate_found_admin");setAllowed(a.data===true);}setReady(true);})();},[]);
