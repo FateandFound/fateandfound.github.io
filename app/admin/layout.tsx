@@ -29,12 +29,13 @@ const routeGroups:Record<string,string[]>={
 };
 function AdminSidebar(){
  const pathname=usePathname()||"/admin/";
+ const currentPath=pathname.endsWith("/")?pathname:pathname+"/";
  return <aside className="admin-shared-sidebar">
   <a className="admin-shared-brand" href="/admin/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a>
   <p className="admin-shared-label">WORKSPACE</p>
   <nav aria-label="Dashboard workspace">
    {workspaceLinks.map(link=>{
-    const active=pathname===link.href||(link.href!=="/admin/"&&(pathname.startsWith(link.href)||routeGroups[link.href]?.some(route=>pathname.startsWith(route))));
+    const active=currentPath===link.href||(link.href!=="/admin/"&&(currentPath.startsWith(link.href)||routeGroups[link.href]?.some(route=>currentPath.startsWith(route))));
     return <span className="admin-shared-nav-item" key={link.href}>
      {link.label==="Team & Administration"&&<span className="admin-shared-divider" aria-hidden="true"/>}
      <a href={link.href} className={active?"active":""} aria-current={active?"page":undefined}><span>{link.icon}</span>{link.label}</a>
