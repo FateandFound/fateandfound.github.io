@@ -86,19 +86,29 @@ begin
     return new;
   end if;
 
-  event_kind := case
-    when old.status is distinct from new.status then 'status_changed'
-    when old.photo_paths is distinct from new.photo_paths
-      and cardinality(new.photo_paths) < cardinality(old.photo_paths) then 'photo_removed'
-    when old.photo_paths is distinct from new.photo_paths
-      and cardinality(new.photo_paths) > cardinality(old.photo_paths) then 'photo_added'
-    else 'updated'
-  end;
+  if old.status is distinct from new.status then
+    insert into public.swap_shop_inventory_events
+      (inventory_item_id, event_type, previous_status, new_status, changed_by)
+    values (new.id, 'status_changed', old.status, new.status, auth.uid());
+  end if;
 
-  insert into public.swap_shop_inventory_events
-    (inventory_item_id, event_type, previous_status, new_status, note, changed_by)
-  values
-    (new.id, event_kind, old.status, new.status, null, auth.uid());
+  if old.photo_paths is distinct from new.photo_paths then
+    if cardinality(new.photo_paths) < cardinality(old.photo_paths) then
+      event_kind := 'photo_removed';
+    else
+      event_kind := 'photo_added';
+    end if;
+    insert into public.swap_shop_inventory_events
+      (inventory_item_id, event_type, previous_status, new_status, note, changed_by)
+    values (new.id, event_kind, old.status, new.status, 'Item photos changed', auth.uid());
+  end if;
+
+  if old.status is not distinct from new.status
+     and old.photo_paths is not distinct from new.photo_paths then
+    insert into public.swap_shop_inventory_events
+      (inventory_item_id, event_type, previous_status, new_status, note, changed_by)
+    values (new.id, 'updated', old.status, new.status, null, auth.uid());
+  end if;
   return new;
 end;
 $function$;
