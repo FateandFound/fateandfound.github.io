@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 import {usePathname} from "next/navigation";
 import type {ReactNode} from "react";
 import {supabase} from "@/lib/supabase";
-import KhatterBubble from "./KhatterBubble";
+import KhatterBubble from "./KhatterBubble";\nimport MelissaAssistant from "./MelissaAssistant";
 
 const workspaceLinks=[
  {label:"Quick Access",href:"/admin/",icon:"⌂"},
@@ -80,5 +80,5 @@ export default function AdminLayout({children}:{children:ReactNode}){
   void client.auth.getSession().then(({data})=>{if(data.session?.user)start(data.session.user.id,data.session.user.email||"");});
   return()=>{alive=false;stop();subscription.unsubscribe();heartbeatSubscription.unsubscribe();};
  },[]);
- return <>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}<KhatterBubble /></>;
+ return <>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}<KhatterBubble /><MelissaAssistant /></>;
 }
