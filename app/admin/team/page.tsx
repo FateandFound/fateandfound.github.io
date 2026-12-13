@@ -105,7 +105,7 @@ export default function TeamAccessPage(){
  if(!ready)return <main className="admin-page"><p>Loading team access…</p></main>;
  if(!allowed)return <main className="admin-page"><section className="admin-login"><h1>Team &amp; Access</h1><p>Sign in through an authorised admin account to view this page.</p><a className="button dark-button" href="/admin/">Go to dashboard</a></section></main>;
  const others=members.filter(m=>m.is_active&&m.auth_user_id&&m.auth_user_id!==uid);
- return <main className={`admin-page admin-dashboard-page admin-dashboard-wide ${sidebarCollapsed?"admin-sidebar-collapsed":""} ${tab==="messages"?"khatter-fullscreen":""}`}>
+ return <main className={`admin-page admin-dashboard-page admin-dashboard-wide ${sidebarCollapsed?"admin-sidebar-collapsed":""} ${tab==="messages"?"khatter-messages-view":""}`}>
  <aside className="admin-sidebar">
   <details className="admin-sidebar-account"><summary className="admin-sidebar-brand"><span className="admin-sidebar-monogram">F&amp;F</span><span className="admin-sidebar-brand-copy"><strong>Fate &amp; Found</strong><small>PRIVATE ADMINISTRATION</small></span><span className="admin-sidebar-chevron">⌄</span></summary><nav aria-label="Private administration account"><a href="/admin/account/">My account &amp; profile</a><a href="/admin/account/#password">Password &amp; security</a></nav></details>
   <div className="admin-sidebar-caption">WORKSPACE</div>
