@@ -1727,7 +1727,7 @@
  .admin-shared-nav-item{display:contents}
  .admin-shared-sidebar nav a{flex:0 0 auto;min-height:35px;padding:0 10px;white-space:nowrap;font-size:9px}
  .admin-shared-sidebar nav a>span{width:auto;flex-basis:auto}
- .admin-shared-divider{display:none}
+  .admin-shared-divider{display:block;width:1px;height:24px;flex:0 0 1px;margin:0 4px;background:#e5d9d5}
  .admin-shared-content>.admin-page{min-height:calc(100vh - 100px)}
 }
 @media(prefers-reduced-motion:reduce){.admin-shared-sidebar nav a{transition:none}}
