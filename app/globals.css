@@ -1731,3 +1731,91 @@
  .admin-shared-content>.admin-page{min-height:calc(100vh - 100px)}
 }
 @media(prefers-reduced-motion:reduce){.admin-shared-sidebar nav a{transition:none}}
+
+/* Khatter workspace layout refinement: use the shared admin navigation and a
+   persistent two-column inbox on desktop, with a single-pane mobile flow. */
+.admin-dashboard-page>.admin-sidebar{display:none!important}
+.admin-dashboard-page>.admin-dashboard-main{width:100%!important;min-width:0!important;max-width:none!important}
+.admin-dashboard-page>.admin-dashboard-main>.admin-dashboard-content{width:100%!important;max-width:1440px!important;margin:0 auto!important}
+.admin-dashboard-page .khatter-chat-section{width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;height:auto!important}
+.admin-dashboard-page .khatter-chat-section>.team-chat-layout.khatter-app-view{
+  display:flex!important;
+  align-items:stretch!important;
+  width:100%!important;
+  height:clamp(560px,calc(100dvh - 300px),820px)!important;
+  min-height:560px!important;
+  max-height:820px!important;
+  overflow:hidden!important;
+}
+.admin-dashboard-page .khatter-chat-section>.team-chat-layout.khatter-app-view>aside{
+  display:block!important;
+  flex:0 0 310px!important;
+  width:310px!important;
+  max-width:38%!important;
+  min-width:240px!important;
+  height:100%!important;
+  overflow-y:auto!important;
+  border-right:1px solid #eee8e4!important;
+  border-bottom:0!important;
+}
+.admin-dashboard-page .khatter-chat-section>.team-chat-layout.khatter-app-view.khatter-chat-open>aside{
+  display:block!important;
+}
+.admin-dashboard-page .khatter-chat-section .team-chat-window{
+  display:none!important;
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:0!important;
+  position:relative!important;
+  inset:auto!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.admin-dashboard-page .khatter-chat-section .team-chat-layout.khatter-chat-open>.team-chat-window{
+  display:flex!important;
+}
+.admin-dashboard-page .khatter-chat-section .khatter-back-inbox{display:none!important}
+.admin-dashboard-page .khatter-chat-section .khatter-minimised-dock{display:none!important}
+.admin-dashboard-page .khatter-chat-section .khatter-chat-toolbar{gap:10px 18px;flex-wrap:wrap}
+.admin-dashboard-page .khatter-chat-section .khatter-window-heading{flex:0 0 auto}
+.admin-dashboard-page .khatter-chat-section .team-chat-messages{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
+.admin-dashboard-page .khatter-chat-section .khatter-compose{flex:0 0 auto!important;min-width:0!important}
+@media(max-width:760px){
+  .admin-dashboard-page>.admin-dashboard-main>.admin-dashboard-content{padding-left:12px!important;padding-right:12px!important}
+  .admin-dashboard-page .khatter-chat-section>.team-chat-layout.khatter-app-view{
+    display:flex!important;
+    flex-direction:column!important;
+    height:calc(100dvh - 250px)!important;
+    min-height:480px!important;
+    max-height:720px!important;
+  }
+  .admin-dashboard-page .khatter-chat-section>.team-chat-layout.khatter-app-view>aside{
+    display:block!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+    border-right:0!important;
+    border-bottom:0!important;
+  }
+  .admin-dashboard-page .khatter-chat-section>.team-chat-layout.khatter-app-view.khatter-chat-open>aside{
+    display:none!important;
+  }
+  .admin-dashboard-page .khatter-chat-section .team-chat-layout.khatter-chat-open>.team-chat-window{
+    display:flex!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    height:100%!important;
+  }
+  .admin-dashboard-page .khatter-chat-section.khatter-chat-open .khatter-back-inbox,
+  .admin-dashboard-page .khatter-chat-section .khatter-back-inbox{display:inline-flex!important}
+  .admin-dashboard-page .khatter-chat-section .khatter-chat-toolbar{align-items:flex-start!important;justify-content:flex-start!important}
+  .admin-dashboard-page .khatter-chat-section .khatter-chat-toolbar>.khatter-back-toolbar{display:none}
+  .admin-dashboard-page .khatter-chat-section .khatter-compose{flex-wrap:wrap!important}
+}
