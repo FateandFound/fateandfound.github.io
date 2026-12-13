@@ -2822,3 +2822,104 @@
 .admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-accent-sage .team-chat-messages>article.khatter-message-own{background:#eaf0e8!important;border-color:#d9e4d5!important}
 .admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-accent-blue .team-chat-messages>article.khatter-message-own{background:#e9eef4!important;border-color:#d8e1eb!important}
 .admin-dashboard-page.khatter-messages-view .team-chat-window.khatter-accent-amber .team-chat-messages>article.khatter-message-own{background:#f4eee1!important;border-color:#e9dfc9!important}
+
+
+/* Fate & Found admin workspace refresh — scoped to administration pages. */
+.admin-shared-shell{grid-template-columns:258px minmax(0,1fr);background:#f7f4f1;color:#302725}
+.admin-shared-sidebar{padding:28px 17px 20px;background:rgba(255,253,251,.96);border-right:1px solid #e9dfdb;backdrop-filter:blur(14px)}
+.admin-shared-brand{padding:0 9px 25px}
+.admin-shared-brand>span{width:43px;height:43px;flex-basis:43px;border-radius:14px;background:linear-gradient(145deg,#f7e9eb,#ead7dc);box-shadow:inset 0 0 0 1px #fff}
+.admin-shared-brand strong{font-size:19px;letter-spacing:-.02em}
+.admin-shared-label{padding:27px 11px 11px;font-size:8px;letter-spacing:.2em}
+.admin-shared-sidebar nav{gap:5px}
+.admin-shared-sidebar nav a{min-height:43px;padding:0 12px;border:1px solid transparent;border-radius:11px;font-size:10px;letter-spacing:.015em;transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease}
+.admin-shared-sidebar nav a:hover{transform:translateX(2px);background:#f8efed;border-color:#f0e4e1}
+.admin-shared-sidebar nav a.active{background:linear-gradient(110deg,#f4e8e8,#f8f1ee);border-color:#efdfdf;color:#76535d;font-weight:650}
+.admin-shared-sidebar nav a>span{font-size:16px}
+.admin-shared-divider{margin:16px 7px 11px}
+.admin-shared-store-link{padding:19px 12px 4px;font-size:10px;transition:color .2s ease}
+.admin-shared-store-link:hover{color:#9b6674}
+.admin-shared-content{min-height:100vh;background:radial-gradient(ellipse at 85% 0%,rgba(237,220,219,.28),transparent 36%),#f8f6f3}
+.admin-shared-content>.admin-sector-page,.admin-shared-content>.admin-page{animation:ff-admin-enter .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ff-admin-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.admin-sector-redesign{background:transparent;min-height:100vh}
+.admin-sector-redesign .admin-sector-top{height:66px;border-bottom-color:#e9e2de;background:rgba(255,253,251,.72);backdrop-filter:blur(12px)}
+.admin-sector-redesign .admin-sector-top span{font-size:9px;letter-spacing:.16em}
+.admin-sector-redesign .admin-sector-top span i{padding:0 9px;color:#c49aa0;font-style:normal}
+.admin-sector-redesign .admin-sector-top a{font-size:10px}
+.admin-sector-redesign .admin-sector-content{max-width:1500px;padding:30px clamp(24px,4.3vw,70px) 55px}
+.admin-sector-redesign .admin-sector-breadcrumb{margin-bottom:27px;color:#95727a;transition:color .2s ease}
+.admin-sector-redesign .admin-sector-breadcrumb:hover{color:#5d4148}
+.admin-sector-hero{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:8px 0 35px;border-bottom:1px solid #e8dfdb}
+.admin-sector-hero .eyebrow{margin-bottom:13px;font-size:9px;letter-spacing:.2em}
+.admin-sector-hero h1{font:400 clamp(36px,4.4vw,58px)/1.04 'Playfair Display',serif;letter-spacing:-.045em}
+.admin-sector-hero .admin-sector-description{max-width:670px;margin:15px 0 0;color:#817572;font-size:12px;line-height:1.85}
+.admin-sector-monogram{width:104px;height:104px;flex:0 0 104px;display:grid;place-items:center;border:1px solid #d8b9bd;border-radius:50%;background:linear-gradient(145deg,#fbf3f0,#f1e3e2);color:#a1767e;font:29px 'Playfair Display',serif;box-shadow:0 12px 35px rgba(113,75,82,.07)}
+.admin-sector-groups{display:grid;gap:38px;padding:35px 0 48px}
+.admin-sector-group>header{display:flex;justify-content:space-between;align-items:end;margin-bottom:17px}
+.admin-sector-group-index{font-size:8px;letter-spacing:.18em;color:#a47d83}
+.admin-sector-group h2{margin:8px 0 5px;font:400 27px/1.2 'Playfair Display',serif;color:#3b302c}
+.admin-sector-group>header p{margin:0;color:#8a7b75;font-size:10px;line-height:1.7}
+.admin-sector-redesign .admin-sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.admin-sector-redesign .admin-sector-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:185px;padding:18px 18px 15px;border:1px solid #e9e0dc;border-radius:13px;background:rgba(255,253,251,.88);box-shadow:0 3px 12px rgba(67,48,42,.025);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease}
+.admin-sector-redesign .admin-sector-card:hover{transform:translateY(-3px);border-color:#d7b8bd;background:#fff;box-shadow:0 13px 30px rgba(67,48,42,.075)}
+.admin-sector-redesign .admin-sector-card-index{font-size:8px;letter-spacing:.15em;color:#a17c80}
+.admin-sector-redesign .admin-sector-card>strong{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:16px 0 9px;font:400 20px/1.22 'Playfair Display',serif;color:#40332f}
+.admin-sector-redesign .admin-sector-card>strong b{flex:0 0 auto;color:#b17f89;font:14px 'DM Sans',sans-serif;transition:transform .2s ease}
+.admin-sector-redesign .admin-sector-card:hover>strong b{transform:translate(2px,-2px)}
+.admin-sector-redesign .admin-sector-card>small{color:#877973;font-size:10px;line-height:1.7}
+.admin-sector-card-action{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:15px;color:#946d76;font-size:9px;letter-spacing:.05em}
+.admin-sector-card-action i{font-style:normal;font-size:14px;transition:transform .2s ease}
+.admin-sector-redesign .admin-sector-card:hover .admin-sector-card-action i{transform:translateX(3px)}
+.admin-sector-redesign .admin-dashboard-foot{margin-top:5px;padding-top:19px}
+@media(max-width:1050px){.admin-sector-redesign .admin-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .admin-shared-shell{display:block}
+ .admin-shared-sidebar{padding:13px 15px 11px;background:#fffdfb}
+ .admin-shared-brand{padding:0 2px 10px}
+ .admin-shared-sidebar nav{display:flex;gap:6px;overflow-x:auto;padding:3px 0 5px;scrollbar-width:thin}
+ .admin-shared-nav-item{display:block;flex:0 0 auto}
+ .admin-shared-sidebar nav a{min-height:38px;padding:0 11px;white-space:nowrap;font-size:9px}
+ .admin-shared-divider{display:none}
+ .admin-shared-store-link{display:inline-block;margin-top:9px;padding:9px 2px 0;border-top:0}
+ .admin-sector-redesign .admin-sector-top{height:54px;padding:0 18px}
+ .admin-sector-redesign .admin-sector-content{padding:22px 18px 38px}
+ .admin-sector-hero{align-items:flex-start;padding-bottom:25px}
+ .admin-sector-monogram{width:64px;height:64px;flex-basis:64px;font-size:20px}
+ .admin-sector-hero h1{font-size:36px}
+ .admin-sector-redesign .admin-sector-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .admin-sector-redesign .admin-sector-card{min-height:150px;padding:16px}
+ .admin-sector-group h2{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.admin-shared-content>.admin-sector-page,.admin-shared-content>.admin-page{animation:none!important}.admin-shared-sidebar nav a,.admin-sector-redesign .admin-sector-card,.admin-sector-redesign .admin-sector-card *{transition:none!important}}
+
+
+/* Quick Access dashboard refinement. */
+.admin-shared-content .admin-dashboard-wide{background:transparent}
+.admin-shared-content .admin-dashboard-wide .admin-dashboard-top{height:66px;display:flex;align-items:center;border-bottom:1px solid #e9e2de;background:rgba(255,253,251,.78);backdrop-filter:blur(12px)}
+.admin-shared-content .admin-dashboard-wide .admin-dashboard-content{max-width:1500px;padding:0 clamp(24px,4.3vw,70px) 48px}
+.admin-shared-content .admin-dashboard-wide .admin-welcome{min-height:260px;padding:55px 0 43px}
+.admin-shared-content .admin-dashboard-wide .admin-welcome h1{font-size:clamp(44px,5vw,68px)}
+.admin-shared-content .admin-dashboard-wide .admin-welcome-mark{width:126px;height:126px;border-color:#d9bdc0;background:linear-gradient(145deg,#fcf3f1,#f0e1e1);box-shadow:0 15px 40px rgba(113,75,82,.07)}
+.admin-shared-content .admin-dashboard-wide .admin-active-now{margin-top:24px;padding:17px 20px;border:1px solid #e9e0dc;border-radius:13px;background:rgba(255,253,251,.82)}
+.admin-shared-content .admin-dashboard-wide .admin-active-heading h2{font:400 21px 'Playfair Display',serif}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a{min-height:170px;padding:21px;border-radius:13px;background:rgba(255,253,251,.9);box-shadow:0 3px 14px rgba(67,48,42,.025);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a:hover{transform:translateY(-4px);border-color:#d7b8bd;box-shadow:0 13px 30px rgba(67,48,42,.07)}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a>strong{font-size:21px;line-height:1.25}
+.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a>small{font-size:10px;line-height:1.7}
+.admin-shared-content .admin-dashboard-wide .admin-dashboard-shortcuts{margin-top:28px;padding-top:32px}
+.admin-shared-content .admin-dashboard-wide .admin-section-heading h2{font-size:30px}
+.admin-shared-content .admin-dashboard-wide .admin-dashboard-operations-entry{margin-top:25px}
+.admin-shared-content .admin-dashboard-wide .admin-operations-button{min-height:56px;border:1px solid #e4d7d3;border-radius:11px;background:#f4e9e7;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.admin-shared-content .admin-dashboard-wide .admin-operations-button:hover{background:#f0e0df;border-color:#d4b4b9;transform:translateY(-2px)}
+@media(max-width:1050px){.admin-shared-content .admin-dashboard-wide .admin-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .admin-shared-content .admin-dashboard-wide .admin-dashboard-top{height:54px;padding-left:18px;padding-right:18px}
+ .admin-shared-content .admin-dashboard-wide .admin-dashboard-content{padding:0 18px 34px}
+ .admin-shared-content .admin-dashboard-wide .admin-welcome{min-height:0;padding:36px 0 28px}
+ .admin-shared-content .admin-dashboard-wide .admin-welcome h1{font-size:42px}
+ .admin-shared-content .admin-dashboard-wide .admin-welcome-mark{width:72px;height:72px;font-size:22px}
+ .admin-shared-content .admin-dashboard-wide .admin-shortcut-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .admin-shared-content .admin-dashboard-wide .admin-shortcut-grid>a{min-height:145px;padding:17px}
+}
