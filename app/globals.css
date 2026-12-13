@@ -1819,3 +1819,27 @@
   .admin-dashboard-page .khatter-chat-section .khatter-chat-toolbar>.khatter-back-toolbar{display:none}
   .admin-dashboard-page .khatter-chat-section .khatter-compose{flex-wrap:wrap!important}
 }
+
+/* Khatter conversation-level icon actions and editable conversation photos */
+.khatter-group-management{display:flex!important;align-items:center!important;justify-content:flex-end!important;min-height:48px!important;padding:6px 18px!important}
+.khatter-group-management>details{position:relative!important}
+.khatter-group-management>details>summary.khatter-icon-control{list-style:none!important;display:grid!important;place-items:center!important;width:38px!important;height:38px!important;padding:0!important;border:1px solid #eee4e0!important;border-radius:50%!important;background:#fff!important;color:#76565f!important;cursor:pointer!important}
+.khatter-group-management>details>summary.khatter-icon-control::-webkit-details-marker{display:none!important}
+.khatter-icon-control svg{width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.khatter-icon-control{position:relative!important}
+.khatter-icon-tooltip{position:absolute!important;z-index:20!important;left:50%!important;top:calc(100% + 8px)!important;transform:translateX(-50%)!important;white-space:nowrap!important;padding:6px 9px!important;border-radius:6px!important;background:#403633!important;color:#fff!important;font:10px 'DM Sans',sans-serif!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .15s ease!important}
+.khatter-icon-control:hover .khatter-icon-tooltip,.khatter-icon-control:focus-visible .khatter-icon-tooltip{opacity:1!important;visibility:visible!important}
+.khatter-chat-tools{display:flex!important;align-items:center!important;gap:10px!important}
+.khatter-chat-tools .khatter-pin-filter{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;padding:0!important;border:1px solid #eee4e0!important;border-radius:50%!important;background:#fff!important;color:#76565f!important;cursor:pointer!important}
+.khatter-chat-tools .khatter-pin-filter.is-active{background:#76565f!important;color:#fff!important;border-color:#76565f!important}
+.khatter-chat-tools .khatter-pin-filter svg{width:17px!important;height:17px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.khatter-conversation-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+.khatter-conversation-photo{position:relative!important;overflow:hidden!important;cursor:pointer!important}
+.khatter-conversation-photo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+.khatter-conversation-photo input[type=file]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;cursor:pointer!important}
+.khatter-conversation-photo:hover:after{content:"＋";position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:rgba(45,35,32,.48);color:#fff;font-size:20px}
+@media(max-width:600px){
+ .khatter-group-management{justify-content:flex-end!important}
+ .khatter-group-management>details[open]{position:relative!important;z-index:30!important}
+ .khatter-group-management>details[open]>label,.khatter-group-management>details[open]>fieldset,.khatter-group-management>details[open]>.khatter-member-list{max-width:min(82vw,420px)!important}
+}
