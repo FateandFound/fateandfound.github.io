@@ -9,7 +9,6 @@ import MelissaAssistant from "./MelissaAssistant";
 const workspaceLinks=[
  {label:"Quick Access",href:"/admin/",icon:"⌂"},
  {label:"Website Management",href:"/admin/website-management/",icon:"◎"},
- {label:"Melissa · Dashboard Assistant",href:"/admin/melissa/",icon:"✧"},
  {label:"In-store Management",href:"/admin/in-store-management/",icon:"▣"},
  {label:"Finance & Tax",href:"/admin/finance-tax/",icon:"＄"},
  {label:"Business Systems",href:"/admin/business-systems/",icon:"◇"},
@@ -21,7 +20,7 @@ const workspaceLinks=[
  {label:"Enquiries & Support",href:"/admin/support-hub/",icon:"✉"}
 ];
 const routeGroups:Record<string,string[]>={
- "/admin/website-management/":["/admin/products/","/admin/orders/","/admin/customers/","/admin/returns/","/admin/reviews/","/admin/guides/","/admin/experience/","/admin/newsletter/","/admin/style-archive/","/admin/enquiries/","/admin/melissa/"],
+ "/admin/website-management/":["/admin/products/","/admin/orders/","/admin/customers/","/admin/returns/","/admin/reviews/","/admin/guides/","/admin/experience/","/admin/newsletter/","/admin/style-archive/","/admin/enquiries/"],
  "/admin/in-store-management/":["/admin/intake/","/admin/products/","/admin/swap-shop-inventory/","/admin/returns/","/admin/customers/","/admin/shipping/"],
  "/admin/finance-tax/":["/admin/finance/","/admin/finance/reconciliation/","/admin/analytics/"],
  "/admin/business-systems/":["/admin/documents/","/admin/persistence-audit/","/admin/team/","/admin/account/","/admin/login-history/"],
