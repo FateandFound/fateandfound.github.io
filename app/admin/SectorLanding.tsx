@@ -2,70 +2,53 @@
 import {useEffect,useState} from "react";
 import {supabase} from "@/lib/supabase";
 
-type ToolLink={label:string;description:string;href:string;tag?:string};
-type Sector={title:string;eyebrow:string;description:string;tools:ToolLink[]};
+type ToolLink={label:string;description:string;href:string;tag?:string;external?:boolean};
+type ToolGroup={title:string;description:string;tools:ToolLink[]};
+type Sector={title:string;eyebrow:string;description:string;groups:ToolGroup[]};
+const tool=(label:string,description:string,href:string,tag?:string):ToolLink=>({label,description,href,tag,external:href.startsWith("https://")});
 const sectors:Record<string,Sector>={
- "website-management":{title:"Website Management",eyebrow:"ONLINE STORE",description:"Everything used to manage the Fate & Found website and online customer experience.",tools:[
-  {label:"Products & Inventory",description:"Add clothing, edit product details, photos, prices and availability.",href:"/admin/products/"},
-  {label:"Online Orders",description:"Review customer purchases and update order fulfilment.",href:"/admin/orders/"},
-  {label:"Customers",description:"View customer information and account records.",href:"/admin/customers/"},
-  {label:"Product Reviews",description:"Review and manage customer feedback.",href:"/admin/reviews/"},
-  {label:"Shopping Guides",description:"Manage size and clothing-condition guides.",href:"/admin/guides/"},
-  {label:"Homepage & Theme",description:"Manage homepage appearance, themes and music.",href:"/admin/experience/"},
-  {label:"Customer Newsletter",description:"Manage subscribers and new-arrival emails.",href:"/admin/newsletter/"},
-  {label:"Style Archive",description:"Manage campaigns and editorial content.",href:"/admin/style-archive/"},
-  {label:"Website Enquiries",description:"Review customer messages submitted through the website.",href:"/admin/enquiries/"},
-  {label:"EmailJS",description:"Manage the email templates used by the website.",href:"https://dashboard.emailjs.com/admin",tag:"External"}
+ "website-management":{title:"Website Management",eyebrow:"ONLINE STORE",description:"Manage the storefront, catalogue, customer experience and website content from one workspace.",groups:[
+  {title:"Storefront",description:"Core tools for the online shop.",tools:[tool("Products & inventory","Manage product details, images, prices, sizes, condition and stock.","/admin/products/"),tool("Online orders","Review purchases and update order fulfilment.","/admin/orders/"),tool("Customers","Find customer records and account details.","/admin/customers/"),tool("Returns & refunds","Review customer returns and order adjustments.","/admin/returns/")]},
+  {title:"Content & customer experience",description:"Keep the shopping experience current and consistent.",tools:[tool("Homepage & theme","Manage homepage appearance, themes and music.","/admin/experience/"),tool("Shopping guides","Manage size and clothing-condition guides.","/admin/guides/"),tool("Style archive","Manage campaigns and editorial content.","/admin/style-archive/"),tool("Product reviews","Review customer feedback.","/admin/reviews/"),tool("Customer newsletter","Manage subscribers and new-arrival emails.","/admin/newsletter/"),tool("Website enquiries","Review messages submitted through the website.","/admin/enquiries/"),tool("EmailJS templates","Open the connected email template service.","https://dashboard.emailjs.com/admin","External")]}
  ]},
- "in-store-management":{title:"In-store Management",eyebrow:"PHYSICAL STORE",description:"Tools for the physical side of the business, including stock preparation and in-person operations.",tools:[
-  {label:"Clothing Intake",description:"Record incoming clothing and prepare pieces for sale.",href:"/admin/intake/"},
-  {label:"Product & Stock Records",description:"View and update the central clothing inventory.",href:"/admin/products/"},
-  {label:"Customer Returns",description:"Manage returns and customer order adjustments.",href:"/admin/returns/"},
-  
-  {label:"Sellers & Swap Stock",description:"Manage seller accounts and clothing submitted for swaps.",href:"/admin/sellers-swaps/"},
-  {label:"Customers",description:"Access customer details and purchase records.",href:"/admin/customers/"}
+ "in-store-management":{title:"In-store Management",eyebrow:"PHYSICAL RETAIL",description:"Manage the physical side of Fate & Found, from clothing intake to stock preparation and customer transactions.",groups:[
+  {title:"Stock & intake",description:"Record and prepare items before they enter the catalogue.",tools:[tool("Clothing intake","Record incoming garments and capture supplier or owner details.","/admin/intake/"),tool("Product & stock records","Open the central inventory and product records.","/admin/products/"),tool("Sellers & swaps","Manage seller relationships, submitted items and swap records.","/admin/sellers-swaps/")]},
+  {title:"Customer operations",description:"Keep in-store customer activity connected to the main records.",tools:[tool("Customer records","Find customer and purchase information.","/admin/customers/"),tool("Returns","Review and record customer returns.","/admin/returns/"),tool("Shipping desk","Access dispatch and fulfilment records.","/admin/shipping/")]}
  ]},
- "finance-tax":{title:"Finance & Tax",eyebrow:"BUSINESS MONEY",description:"A central place for business income, expenses, receipts and financial record-keeping.",tools:[
-  {label:"Finance Overview",description:"Review recorded income and business expenses.",href:"/admin/finance/"},
-  {label:"Business Expenses & Receipts",description:"Record costs, attach receipts and review expense history.",href:"/admin/finance/"},
-  {label:"Income & Paid Orders",description:"Review paid online orders and recorded sales.",href:"/admin/finance/"},
-  {label:"Sales & Financial Reports",description:"Review sales trends and business performance.",href:"/admin/analytics/"},
-  {label:"GST & Tax Records",description:"GST amounts are recorded with expenses; dedicated tax reports can be added to this area.",href:"/admin/finance/",tag:"Finance records"}
+ "finance-tax":{title:"Banking, Accounting & Finance",eyebrow:"FINANCIAL CONTROL",description:"A central workspace for income, expenses, receipts, payouts and financial reporting. Bank connections, tax settings and payment approvals still require authorised account access.",groups:[
+  {title:"Daily financial records",description:"Record and review the money moving through the business.",tools:[tool("Finance overview","Review recorded income, paid orders, expenses and financial summaries.","/admin/finance/"),tool("Expenses & receipts","Record business costs and attach supporting receipts.","/admin/finance/"),tool("Income & paid orders","Review recorded income and paid online orders.","/admin/finance/"),tool("Invoices & supporting documents","Organise supplier invoices and financial documents in the workspace.","/admin/documents/")]},
+  {title:"Reconciliation & reporting",description:"Match payment activity to recorded sales and bank deposits.",tools:[tool("Stripe & payout reconciliation","Review recorded Stripe payouts and reconciliation entries.","/admin/finance/reconciliation/"),tool("Sales analytics","Review sales trends and business performance.","/admin/analytics/"),tool("Finance settings","Review existing finance settings. Changes to tax settings need owner approval.","/admin/finance/","Owner review")]}
  ]},
- "shipping-fulfilment":{title:"Shipping & Fulfilment",eyebrow:"POSTAGE & DISPATCH",description:"Manage the steps between an order being placed and reaching the customer.",tools:[
-  {label:"Shipping Desk",description:"Open shipping and dispatch management.",href:"/admin/shipping/"},
-  {label:"Orders to Fulfil",description:"Review orders and their fulfilment status.",href:"/admin/orders/"},
-  {label:"Shipping Settings & Rates",description:"Access the current shipping configuration.",href:"/admin/shipping/"}
+ "business-systems":{title:"Business Systems, Legal & Risk",eyebrow:"BUSINESS GOVERNANCE",description:"A working area for policies, risk controls, operating procedures, records and technology checks. Owner-only legal, registration and tax decisions remain outside this workspace.",groups:[
+  {title:"Policies & business documents",description:"Prepare documents for review and approval before they are adopted.",tools:[tool("Business documents","Create and organise policies, agreements, procedures and business plans.","/admin/documents/"),tool("Privacy & customer data procedures","Prepare privacy, data access, retention and deletion procedures in the workspace.","/admin/documents/"),tool("Returns, shipping & customer policies","Review customer-facing policy documents before publication.","/admin/documents/"),tool("Continuity & incident planning","Prepare continuity plans, incident registers and response procedures.","/admin/documents/")]},
+  {title:"Technology & security",description:"Review the existing technical controls without changing live payment credentials.",tools:[tool("Storage & persistence audit","Run the existing safe database and private storage checks.","/admin/persistence-audit/"),tool("Team access & roles","Review authorised team accounts and permissions.","/admin/team/"),tool("Account security","Review your dashboard account settings.","/admin/account/"),tool("Admin login history","Review recent dashboard login activity.","/admin/login-history/")]},
+  {title:"Risk & administration",description:"Maintain clear records of decisions, responsibilities and outstanding controls.",tools:[tool("Business risk register","Create and maintain a risk register in the workspace.","/admin/documents/"),tool("Contracts & agreements","Prepare agreements and track review status in the workspace.","/admin/documents/"),tool("Business calendar & procedures","Document deadlines, recurring checks and standard operating procedures.","/admin/documents/")]}
  ]},
- "sellers-swaps-hub":{title:"Sellers & Swaps",eyebrow:"SELLER PROGRAMME",description:"Manage seller relationships, swap activity and the clothing exchange programme.",tools:[
-  {label:"Seller & Swap Management",description:"Review seller accounts and manage swap requests.",href:"/admin/sellers-swaps/"},
-  {label:"Clothing Intake",description:"Record clothing received from sellers.",href:"/admin/intake/"},
-  {label:"Swap Token System",description:"Token claiming and balance management still need to be implemented; use this area for current seller and swap records.",href:"/admin/sellers-swaps/",tag:"In progress"}
+ "shipping-fulfilment":{title:"Shipping & Fulfilment",eyebrow:"POSTAGE & DISPATCH",description:"Manage the steps between an order being placed and reaching the customer.",groups:[
+  {title:"Dispatch operations",description:"Keep fulfilment moving and orders traceable.",tools:[tool("Shipping desk","Open shipping and dispatch management.","/admin/shipping/"),tool("Orders to fulfil","Review orders and their fulfilment status.","/admin/orders/"),tool("Returns processing","Review customer returns and adjustments.","/admin/returns/")]},
+  {title:"Shipping procedures",description:"Prepare carrier, packaging and delivery procedures.",tools:[tool("Shipping policies & procedures","Maintain dispatch, delivery issue and lost parcel procedures.","/admin/documents/"),tool("Shipping performance","Review order and sales activity.","/admin/analytics/")]}
  ]},
- "documents":{title:"Documents & Workspace",eyebrow:"BUSINESS PRODUCTIVITY",description:"Create, organise and collaborate on company documents.",tools:[{label:"Open Workspace",description:"Create and edit business documents, plans, reports and procedures.",href:"/admin/documents/"}]},
- "marketing-hub":{title:"Marketing",eyebrow:"CUSTOMER ENGAGEMENT",description:"Manage customer communications, newsletters and promotional content.",tools:[
-  {label:"Customer Newsletter",description:"Manage subscribers and new-arrival email campaigns.",href:"/admin/newsletter/"},
-  {label:"Notifications",description:"Review and manage admin notifications.",href:"/admin/notifications/"},
-  {label:"Style Archive",description:"Manage campaigns and editorial content.",href:"/admin/style-archive/"}
+ "sellers-swaps-hub":{title:"Sellers & Swaps",eyebrow:"SELLER PROGRAMME",description:"Manage seller relationships, swap activity and the clothing exchange programme.",groups:[
+  {title:"Seller operations",description:"Manage submitted garments and seller records.",tools:[tool("Seller & swap management","Review seller accounts and swap requests.","/admin/sellers-swaps/"),tool("Clothing intake","Record clothing received from sellers.","/admin/intake/"),tool("Inventory","Review product and stock records.","/admin/products/")]}
  ]},
- "reports-hub":{title:"Reports & Analytics",eyebrow:"BUSINESS PERFORMANCE",description:"Review sales activity and the information available to help monitor the business.",tools:[
-  {label:"Sales Analytics",description:"Review sales, revenue and performance reports.",href:"/admin/analytics/"},
-  {label:"Finance Records",description:"Review recorded income, expenses and receipts.",href:"/admin/finance/"},
-  {label:"Orders",description:"Review order volume and fulfilment activity.",href:"/admin/orders/"},
-  {label:"Inventory",description:"Review product records and stock availability.",href:"/admin/products/"}
+ "documents":{title:"Documents & Workspace",eyebrow:"BUSINESS PRODUCTIVITY",description:"Create, organise and collaborate on business documents, operating procedures, plans and reports.",groups:[
+  {title:"Workspace",description:"Keep important business information in one place.",tools:[tool("Open document workspace","Create and edit business documents, plans, reports and procedures.","/admin/documents/"),tool("Business systems & risk","Open the business governance workspace.","/admin/business-systems/")]}
  ]},
- "team-hub":{title:"Team & Administration",eyebrow:"PEOPLE & ACCESS",description:"Manage staff access, account settings and administration tools.",tools:[
-  {label:"Team & Access",description:"Manage team members, roles and admin access.",href:"/admin/team/"},
-  {label:"My Account & Profile",description:"Manage your admin account and profile.",href:"/admin/account/"},
-  {label:"Login History",description:"Review admin login activity.",href:"/admin/login-history/"},
-  {label:"Storage & Persistence Audit",description:"Run safe database and private storage read/write/update/delete checks.",href:"/admin/persistence-audit/"},
-  {label:"Notifications",description:"Review admin alerts and updates.",href:"/admin/notifications/"},
-  {label:"Khatter Messages",description:"Open internal team messages.",href:"/admin/team/?tab=messages"}
+ "marketing-hub":{title:"Marketing & Brand Growth",eyebrow:"CUSTOMER ENGAGEMENT",description:"Manage customer communications and build a consistent marketing process across channels.",groups:[
+  {title:"Owned channels",description:"Manage the channels already connected to the store.",tools:[tool("Customer newsletter","Manage subscribers and new-arrival email campaigns.","/admin/newsletter/"),tool("Style archive","Manage campaigns and editorial content.","/admin/style-archive/"),tool("Customer notifications","Review admin notifications and updates.","/admin/notifications/")]},
+  {title:"Marketing planning",description:"Prepare campaigns, brand assets, budgets and collaboration records.",tools:[tool("Marketing calendar & campaign plans","Create campaign schedules, briefs and content plans.","/admin/documents/"),tool("Brand asset library","Organise logos, photography, templates and brand guidance.","/admin/documents/"),tool("Influencer & collaboration register","Track outreach, partnerships and campaign agreements.","/admin/documents/"),tool("Marketing performance","Review available sales and business analytics.","/admin/analytics/")]}
  ]},
- "support-hub":{title:"Enquiries & Support",eyebrow:"CUSTOMER SUPPORT",description:"A dedicated place to review customer questions and follow up on outstanding enquiries.",tools:[
-  {label:"Customer Enquiries",description:"View and respond to incoming website enquiries.",href:"/admin/enquiries/"},
-  {label:"Enquiry Archive",description:"Review enquiries that have been resolved and archived.",href:"/admin/enquiries/archive/"},
-  {label:"Customer Records",description:"Find customer details when following up.",href:"/admin/customers/"}
+ "reports-hub":{title:"Reporting & Business Intelligence",eyebrow:"BUSINESS PERFORMANCE",description:"Use recorded business data to monitor sales, finance, inventory and operational performance.",groups:[
+  {title:"Core reporting",description:"Review the information currently available in the system.",tools:[tool("Sales analytics","Review sales, revenue and performance reports.","/admin/analytics/"),tool("Finance records","Review recorded income, expenses and receipts.","/admin/finance/"),tool("Payout reconciliation","Review recorded Stripe payout reconciliation.","/admin/finance/reconciliation/"),tool("Orders","Review order volume and fulfilment activity.","/admin/orders/"),tool("Inventory","Review product records and stock availability.","/admin/products/")]},
+  {title:"Business performance",description:"Prepare recurring management reports and forward-looking plans.",tools:[tool("Monthly business report","Prepare a monthly report using workspace documents and current analytics.","/admin/documents/"),tool("Sales forecast & budget","Create forecasts, budgets and performance scorecards.","/admin/documents/"),tool("Marketing performance review","Record campaign results and marketing return analysis.","/admin/documents/")]}
+ ]},
+ "team-hub":{title:"Team & Administration",eyebrow:"PEOPLE & ACCESS",description:"Manage staff access, account settings, team communication and administration procedures.",groups:[
+  {title:"People & access",description:"Review who can access the private dashboard.",tools:[tool("Team & access","Manage team members, roles and admin access.","/admin/team/"),tool("My account & profile","Manage your admin account and profile.","/admin/account/"),tool("Login history","Review admin login activity.","/admin/login-history/"),tool("Khatter messages","Open internal team messages.","/admin/team/?tab=messages")]},
+  {title:"Administration",description:"Prepare repeatable processes for a growing team.",tools:[tool("Team onboarding & training","Prepare onboarding guides, role descriptions and training records.","/admin/documents/"),tool("Staff scheduling & procedures","Organise availability, responsibilities and operating procedures.","/admin/documents/"),tool("Storage & persistence audit","Run safe database and private storage checks.","/admin/persistence-audit/"),tool("Notifications","Review admin alerts and updates.","/admin/notifications/")]}
+ ]},
+ "support-hub":{title:"Customer Service & Support",eyebrow:"CUSTOMER EXPERIENCE",description:"A dedicated workspace for customer questions, follow-ups, complaints and service procedures.",groups:[
+  {title:"Customer communication",description:"Find and respond to incoming customer messages.",tools:[tool("Customer enquiries","View and respond to incoming website enquiries.","/admin/enquiries/"),tool("Enquiry archive","Review enquiries that have been resolved and archived.","/admin/enquiries/archive/"),tool("Customer records","Find customer details when following up.","/admin/customers/"),tool("Customer notifications","Review notification workflows and updates.","/admin/notifications/")]},
+  {title:"Service improvement",description:"Document and improve the customer support process.",tools:[tool("Complaints & dispute register","Maintain complaint records and resolution procedures.","/admin/documents/"),tool("Customer feedback & surveys","Prepare feedback forms and satisfaction surveys.","/admin/documents/"),tool("Customer service procedures","Document response standards, escalation and follow-up steps.","/admin/documents/")]}
  ]}
 };
 export default function SectorLanding({sector}:{sector:string}){
@@ -73,9 +56,16 @@ export default function SectorLanding({sector}:{sector:string}){
  const data=sectors[sector];
  useEffect(()=>{let active=true;(async()=>{try{if(!supabase){setMessage("The admin connection is unavailable.");return;}const {data:session}=await supabase.auth.getSession();if(session.session){const {data:ok,error}=await supabase.rpc("is_fate_found_admin");if(error)throw error;if(ok===true)setAllowed(true);}}catch(error){setMessage(error instanceof Error?error.message:"Could not verify admin access.");}finally{if(active)setReady(true);}})();return()=>{active=false;};},[]);
  if(!data)return <main className="admin-sector-page"><p>Section not found.</p><a href="/admin/">Return to Quick Access</a></main>;
- if(!ready)return <main className="admin-sector-page"><p>Loading section…</p></main>;
+ if(!ready)return <main className="admin-sector-page"><p>Loading workspace…</p></main>;
  if(!allowed)return <main className="admin-sector-page"><section className="admin-sector-login"><h1>{data.title}</h1><p>{message||"Sign in through the main admin dashboard first."}</p><a className="button dark-button" href="/admin/">Go to admin dashboard</a></section></main>;
- return <main className="admin-sector-page">
-  <section className="admin-sector-main"><header className="admin-sector-top"><span>FATE &amp; FOUND / ADMINISTRATION</span><a href="/admin/">Quick Access</a></header><div className="admin-sector-content"><a className="admin-sector-breadcrumb" href="/admin/">← Back to Quick Access</a><p className="eyebrow">{data.eyebrow}</p><h1>{data.title}</h1><p className="admin-sector-description">{data.description}</p><div className="admin-sector-grid">{data.tools.map((tool,index)=><a className="admin-sector-card" href={tool.href} key={tool.label} target={tool.href.startsWith("https://")?"_blank":undefined} rel={tool.href.startsWith("https://")?"noopener noreferrer":undefined}><span className="admin-sector-card-index">{String(index+1).padStart(2,"0")} {tool.tag?"/ "+tool.tag.toUpperCase():"/ MANAGEMENT"}</span><strong>{tool.label}<b>↗</b></strong><small>{tool.description}</small></a>)}</div><footer className="admin-dashboard-foot">FATE &amp; FOUND · PRIVATE ADMINISTRATION</footer></div></section>
+ return <main className="admin-sector-page admin-sector-redesign">
+  <section className="admin-sector-main"><header className="admin-sector-top"><span>FATE &amp; FOUND <i>/</i> PRIVATE WORKSPACE</span><a href="/admin/">← Quick Access</a></header>
+   <div className="admin-sector-content">
+    <a className="admin-sector-breadcrumb" href="/admin/">← All workspaces</a>
+    <div className="admin-sector-hero"><div><p className="eyebrow">{data.eyebrow}</p><h1>{data.title}</h1><p className="admin-sector-description">{data.description}</p></div><div className="admin-sector-monogram" aria-hidden="true">F&amp;F</div></div>
+    <div className="admin-sector-groups">{data.groups.map((group,groupIndex)=><section className="admin-sector-group" key={group.title}><header><div><span className="admin-sector-group-index">{String(groupIndex+1).padStart(2,"0")} / WORKSPACE</span><h2>{group.title}</h2><p>{group.description}</p></div></header><div className="admin-sector-grid">{group.tools.map((item,index)=><a className="admin-sector-card" href={item.href} key={item.label} target={item.external?"_blank":undefined} rel={item.external?"noopener noreferrer":undefined}><span className="admin-sector-card-index">{String(index+1).padStart(2,"0")} {item.tag?"/ "+item.tag.toUpperCase():"/ OPEN WORKSPACE"}</span><strong>{item.label}<b aria-hidden="true">↗</b></strong><small>{item.description}</small><span className="admin-sector-card-action">Open workspace <i>→</i></span></a>)}</div></section>)}</div>
+    <footer className="admin-dashboard-foot">FATE &amp; FOUND · PRIVATE ADMINISTRATION</footer>
+   </div>
+  </section>
  </main>;
 }
