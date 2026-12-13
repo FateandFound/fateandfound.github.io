@@ -9,11 +9,11 @@ import { useShoppingBag } from "@/lib/use-shopping-bag";
 
 type Product = { id: string; name: string; category: string; price: number; size: string; brand: string; condition: string; description: string; images: string[]; image?: string; status: "available" | "reserved" | "sold" };
 
-const categories = ["All pieces", "Tops", "Bottoms", "Dresses", "Knitwear", "Outerwear", "Shoes", "Accessories"];
+const baseCategories = ["Tops", "Bottoms", "Dresses", "Knitwear", "Outerwear", "Shoes", "Accessories"];
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [productsLoading, setProductsLoading] = useState(true);
+  const [productsLoading, setProductsLoading] = useState(true);\n  const categories = useMemo(() => ["All pieces", ...Array.from(new Set([...baseCategories, ...products.map(product => product.category).filter(Boolean)]))], [products]);
   const [productsLoadError, setProductsLoadError] = useState(false);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All pieces");
