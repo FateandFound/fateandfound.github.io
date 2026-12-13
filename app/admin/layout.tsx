@@ -1,11 +1,61 @@
 "use client";
-import {useEffect} from "react";
+import {useEffect,useState} from "react";
+import {usePathname} from "next/navigation";
 import type {ReactNode} from "react";
 import {supabase} from "@/lib/supabase";
 import KhatterBubble from "./KhatterBubble";
+
+const workspaceLinks=[
+ {label:"Quick Access",href:"/admin/",icon:"⌂"},
+ {label:"Website Management",href:"/admin/website-management/",icon:"◎"},
+ {label:"In-store Management",href:"/admin/in-store-management/",icon:"▣"},
+ {label:"Finance & Tax",href:"/admin/finance-tax/",icon:"＄"},
+ {label:"Shipping & Fulfilment",href:"/admin/shipping-fulfilment/",icon:"↗"},
+ {label:"Sellers & Swaps",href:"/admin/sellers-swaps-hub/",icon:"⇄"},
+ {label:"Marketing",href:"/admin/marketing-hub/",icon:"✳"},
+ {label:"Documents & Workspace",href:"/admin/documents/",icon:"▤"},
+ {label:"Reports & Analytics",href:"/admin/reports-hub/",icon:"▥"},
+ {label:"Team & Administration",href:"/admin/team-hub/",icon:"♙"},
+ {label:"Enquiries & Support",href:"/admin/support-hub/",icon:"✉"}
+];
+const routeGroups:Record<string,string[]>={
+ "/admin/website-management/":["/admin/products/","/admin/orders/","/admin/customers/","/admin/reviews/","/admin/guides/","/admin/experience/","/admin/newsletter/","/admin/style-archive/","/admin/enquiries/"],
+ "/admin/in-store-management/":["/admin/intake/","/admin/returns/"],
+ "/admin/finance-tax/":["/admin/finance/","/admin/finance-tax/"],
+ "/admin/shipping-fulfilment/":["/admin/shipping/"],
+ "/admin/sellers-swaps-hub/":["/admin/sellers-swaps/"],
+ "/admin/reports-hub/":["/admin/analytics/"],
+ "/admin/team-hub/":["/admin/team/","/admin/account/","/admin/login-history/","/admin/notifications/","/admin/persistence-audit/"]
+};
+function AdminSidebar(){
+ const pathname=usePathname()||"/admin/";
+ return <aside className="admin-shared-sidebar">
+  <a className="admin-shared-brand" href="/admin/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a>
+  <p className="admin-shared-label">WORKSPACE</p>
+  <nav aria-label="Dashboard workspace">
+   {workspaceLinks.map(link=>{
+    const active=pathname===link.href||(link.href!=="/admin/"&&(pathname.startsWith(link.href)||routeGroups[link.href]?.some(route=>pathname.startsWith(route))));
+    return <span className="admin-shared-nav-item" key={link.href}>
+     {link.label==="Team & Administration"&&<span className="admin-shared-divider" aria-hidden="true"/>}
+     <a href={link.href} className={active?"active":""} aria-current={active?"page":undefined}><span>{link.icon}</span>{link.label}</a>
+    </span>;
+   })}
+  </nav>
+  <a className="admin-shared-store-link" href="/">View storefront ↗</a>
+ </aside>;
+}
 export default function AdminLayout({children}:{children:ReactNode}){
+ const [adminAllowed,setAdminAllowed]=useState(false);
  useEffect(()=>{
   const client=supabase;if(!client)return;
+  let alive=true;
+  const verify=async(userId:string|null)=>{
+   if(!userId){if(alive)setAdminAllowed(false);return;}
+   const {data,error}=await client.rpc("is_fate_found_admin");
+   if(alive)setAdminAllowed(!error&&data===true);
+  };
+  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{void verify(session?.user.id||null);});
+  void client.auth.getSession().then(({data})=>verify(data.session?.user.id||null));
   let timer:ReturnType<typeof setInterval>|null=null;
   let currentUser="";
   const stop=()=>{if(timer){clearInterval(timer);timer=null;}currentUser="";};
@@ -19,12 +69,11 @@ export default function AdminLayout({children}:{children:ReactNode}){
    };
    void heartbeat();timer=setInterval(()=>void heartbeat(),30000);
   };
-  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{
-   if(session?.user)start(session.user.id,session.user.email||"");
-   else stop();
+  const {data:{subscription:heartbeatSubscription}}=client.auth.onAuthStateChange((_event,session)=>{
+   if(session?.user)start(session.user.id,session.user.email||"");else stop();
   });
   void client.auth.getSession().then(({data})=>{if(data.session?.user)start(data.session.user.id,data.session.user.email||"");});
-  return()=>{stop();subscription.unsubscribe();};
+  return()=>{alive=false;stop();subscription.unsubscribe();heartbeatSubscription.unsubscribe();};
  },[]);
- return <>{children}<KhatterBubble /></>;
+ return <>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}<KhatterBubble /></>;
 }
