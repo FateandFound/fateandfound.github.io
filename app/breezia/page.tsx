@@ -169,7 +169,7 @@ export default function BreeziaPage() {
     if (!error) await loadProducts();
   }
 
-  if (!sessionReady) return <><main className="breezia-page"><p>Loading admin…</p></main>;
+  if (!sessionReady) return <main className="breezia-page"><p>Loading admin…</p></main>;
   if (!supabase) return <main className="breezia-page"><section className="admin-login"><h1>Admin setup</h1><p>{supabaseConfigError || message}</p></section></main>;
 
   return <main className="breezia-page">
