@@ -102,6 +102,24 @@ export default function BreeziaPage() {
     setBusy(false);
   }
 
+  async function signOut() {
+    if (!supabase) return;
+    setBusy(true);
+    setMessage("");
+    const {error} = await supabase.auth.signOut();
+    if (error) {
+      setMessage("Could not sign out: " + error.message);
+      setBusy(false);
+      return;
+    }
+    setSignedIn(false);
+    setProducts([]);
+    resetForm();
+    setShowSoldOnly(false);
+    setPassword("");
+    setBusy(false);
+  }
+
   async function sendRecovery() {
     if (!supabase) return;
     const recoveryEmail = email.trim();
@@ -179,7 +197,7 @@ export default function BreeziaPage() {
       {message && <p className="admin-message">{message}</p>}
     </section> : <div className="admin-content">
       <section className="admin-editor">
-        <div className="admin-heading"><div><p className="eyebrow">YOUR STORE, YOUR COLLECTION</p><h1>{editingId ? "Edit a piece" : "Add a new piece"}</h1></div></div>
+        <div className="admin-heading admin-top-heading"><div><p className="eyebrow">YOUR STORE, YOUR COLLECTION</p><h1>{editingId ? "Edit a piece" : "Add a new piece"}</h1></div><button type="button" className="button outline-button breezia-logout" onClick={()=>void signOut()} disabled={busy}>{busy ? "Please wait…" : "Log out"}</button></div>
         {message && <p className="admin-message" role="status">{message}</p>}
         <form className="admin-form" onSubmit={saveProduct}>
           <label>Product name<input required maxLength={120} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label>
