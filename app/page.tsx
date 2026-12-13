@@ -41,6 +41,23 @@ export default function Home() {
   const [formError, setFormError] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [zoomedImageUrl, setZoomedImageUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!selectedProduct && !zoomedImageUrl) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (zoomedImageUrl) setZoomedImageUrl(null);
+        else setSelectedProduct(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProduct, zoomedImageUrl]);
   const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
   const [siteSettings,setSiteSettings] = useState({theme:"rose",sparkles_enabled:true,music_enabled:false,youtube_playlist_url:""});
   const [automaticTheme,setAutomaticTheme] = useState("rose");
