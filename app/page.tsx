@@ -270,7 +270,20 @@ export default function Home() {
     <div className="announcement">PRE-LOVED, RE-LOVED <span>✳</span> A MORE THOUGHTFUL WAY TO FIND YOUR NEXT FAVOURITE</div>
     <header className="site-header">
       <a className="logo-link" href="#home" aria-label="Fate and Found home"><img src="/logo.svg" alt="Fate & Found — Op Shopping, Swap Shop System"/></a>
-      <nav aria-label="Main navigation"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#swap">Swap shop</a><a href="#about">Our story</a><a href="/style-archive/">The Style Archive</a><a href="#contact">Contact</a><a href="/meet-the-founder/">Meet the Founder</a></nav>
+      <nav className="store-nav" aria-label="Main navigation">
+        <a href="#shop">Shop</a>
+        <a href="#swap">Swap Shop</a>
+        <a href="#contact">Contact</a>
+        <details className="discover-menu">
+          <summary>Discover <span aria-hidden="true">⌄</span></summary>
+          <div className="discover-dropdown">
+            <a href="#collections">Collections</a>
+            <a href="#about">Our Story</a>
+            <a href="/style-archive/">The Style Archive</a>
+            <a href="/meet-the-founder/">Meet the Founder</a>
+          </div>
+        </details>
+      </nav>
       <div className="header-actions"><a className="header-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a><button onClick={() => setPanel("saved")}>♡ <span>Saved ({saved.length})</span></button><a className="header-bag-link" href="/bag/" aria-live="polite">Bag ({bagCount})</a></div>
     </header>
 
