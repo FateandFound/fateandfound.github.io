@@ -127,7 +127,8 @@ export default function Home() {
 
   const visible = useMemo(() => {
     const result = products.filter(p => (category === "All pieces" || p.category === category) && (sizeFilter === "All sizes" || p.size === sizeFilter) && (conditionFilter === "All conditions" || p.condition === conditionFilter) && (brandFilter === "All brands" || p.brand === brandFilter) && (availabilityFilter === "All availability" || p.status === availabilityFilter) && (p.name + " " + p.category + " " + p.size + " " + p.brand + " " + (p.tags || []).join(" ") + " " + (p.search_keywords || []).join(" ")).toLowerCase().includes(query.toLowerCase()));
-    if (sort === "featured") result.sort((a,b) => Number(Boolean(b.is_featured))-Number(Boolean(a.is_featured)));\n    if (sort === "price-low") result.sort((a,b) => a.price-b.price);
+    if (sort === "featured") result.sort((a,b) => Number(Boolean(b.is_featured))-Number(Boolean(a.is_featured)));
+    if (sort === "price-low") result.sort((a,b) => a.price-b.price);
     if (sort === "price-high") result.sort((a,b) => b.price-a.price);
     return result;
   }, [products, query, category, sort, sizeFilter, conditionFilter, brandFilter, availabilityFilter]);
