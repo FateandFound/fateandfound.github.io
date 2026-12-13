@@ -68,7 +68,6 @@ const sectors:Record<string,Sector>={
   {label:"Customer Records",description:"Find customer details when following up.",href:"/admin/customers/"}
  ]}
 };
-const nav=[["Quick Access","/admin/","⌂"],["Website Management","/admin/website-management/","◎"],["In-store Management","/admin/in-store-management/","▣"],["Finance & Tax","/admin/finance-tax/","＄"],["Shipping & Fulfilment","/admin/shipping-fulfilment/","↗"],["Sellers & Swaps","/admin/sellers-swaps-hub/","⇄"],["Marketing","/admin/marketing-hub/","✳"],["Documents & Workspace","/admin/documents/","▤"],["Reports & Analytics","/admin/reports-hub/","▥"],["Team & Administration","/admin/team-hub/","♙"],["Enquiries & Support","/admin/support-hub/","✉"]];
 export default function SectorLanding({sector}:{sector:string}){
  const [ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[message,setMessage]=useState("");
  const data=sectors[sector];
@@ -77,7 +76,6 @@ export default function SectorLanding({sector}:{sector:string}){
  if(!ready)return <main className="admin-sector-page"><p>Loading section…</p></main>;
  if(!allowed)return <main className="admin-sector-page"><section className="admin-sector-login"><h1>{data.title}</h1><p>{message||"Sign in through the main admin dashboard first."}</p><a className="button dark-button" href="/admin/">Go to admin dashboard</a></section></main>;
  return <main className="admin-sector-page">
-  <aside className="admin-sector-sidebar"><a className="admin-sector-brand" href="/admin/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a><p className="admin-sector-sidebar-label">WORKSPACE</p><nav aria-label="Dashboard sectors">{nav.map(([label,href,icon])=><a key={href} href={href} className={href.endsWith("/"+sector+"/")?"active":""}><span>{icon}</span>{label}</a>)}</nav><a className="admin-sector-back" href="/">View storefront ↗</a></aside>
   <section className="admin-sector-main"><header className="admin-sector-top"><span>FATE &amp; FOUND / ADMINISTRATION</span><a href="/admin/">Quick Access</a></header><div className="admin-sector-content"><a className="admin-sector-breadcrumb" href="/admin/">← Back to Quick Access</a><p className="eyebrow">{data.eyebrow}</p><h1>{data.title}</h1><p className="admin-sector-description">{data.description}</p><div className="admin-sector-grid">{data.tools.map((tool,index)=><a className="admin-sector-card" href={tool.href} key={tool.label} target={tool.href.startsWith("https://")?"_blank":undefined} rel={tool.href.startsWith("https://")?"noopener noreferrer":undefined}><span className="admin-sector-card-index">{String(index+1).padStart(2,"0")} {tool.tag?"/ "+tool.tag.toUpperCase():"/ MANAGEMENT"}</span><strong>{tool.label}<b>↗</b></strong><small>{tool.description}</small></a>)}</div><footer className="admin-dashboard-foot">FATE &amp; FOUND · PRIVATE ADMINISTRATION</footer></div></section>
  </main>;
 }
