@@ -7,7 +7,7 @@ import emailjs from "@emailjs/browser";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { useShoppingBag } from "@/lib/use-shopping-bag";
 
-type Product = { id: string; name: string; category: string; price: number; size: string; brand: string; condition: string; description: string; images: string[]; image?: string; status: "available" | "reserved" | "sold" };
+type Product = { id: string; name: string; category: string; price: number; size: string; brand: string; condition: string; description: string; images: string[]; image?: string; tags?: string[]; search_keywords?: string[]; is_featured?: boolean; status: "available" | "reserved" | "sold" };
 
 const baseCategories = ["Tops", "Bottoms", "Dresses", "Knitwear", "Outerwear", "Shoes", "Accessories"];
 
@@ -59,9 +59,9 @@ export default function Home() {
     const client = supabase;
     const loadProducts = async () => {
       try {
-        const { data, error } = await client.from("products").select("id,name,category,price,sale_price,size,brand,condition,description,images,stock_status").eq("is_published", true).order("created_at", { ascending: false }).abortSignal(AbortSignal.timeout(12000));
+        const { data, error } = await client.from("products").select("id,name,category,price,sale_price,size,brand,condition,description,images,stock_status,tags,search_keywords,is_featured").eq("is_published", true).order("created_at", { ascending: false }).abortSignal(AbortSignal.timeout(12000));
         if (error) { setProductsLoadError(true); return; }
-        if (data) setProducts(data.map((item) => ({ id: item.id, name: item.name, category: item.category, price: Number(item.sale_price ?? item.price), size: item.size || "One size", brand: item.brand || "", condition: item.condition, description: item.description || "", images: item.images || [], image: item.images?.[0], status: item.stock_status })));
+        if (data) setProducts(data.map((item) => ({ id: item.id, name: item.name, category: item.category, price: Number(item.sale_price ?? item.price), size: item.size || "One size", brand: item.brand || "", condition: item.condition, description: item.description || "", images: item.images || [], image: item.images?.[0], tags: item.tags || [], search_keywords: item.search_keywords || [], is_featured: item.is_featured === true, status: item.stock_status })));
       } catch {
         setProductsLoadError(true);
       } finally {
@@ -126,8 +126,8 @@ export default function Home() {
   }, []);
 
   const visible = useMemo(() => {
-    const result = products.filter(p => (category === "All pieces" || p.category === category) && (sizeFilter === "All sizes" || p.size === sizeFilter) && (conditionFilter === "All conditions" || p.condition === conditionFilter) && (brandFilter === "All brands" || p.brand === brandFilter) && (availabilityFilter === "All availability" || p.status === availabilityFilter) && (p.name + " " + p.category + " " + p.size + " " + p.brand).toLowerCase().includes(query.toLowerCase()));
-    if (sort === "price-low") result.sort((a,b) => a.price-b.price);
+    const result = products.filter(p => (category === "All pieces" || p.category === category) && (sizeFilter === "All sizes" || p.size === sizeFilter) && (conditionFilter === "All conditions" || p.condition === conditionFilter) && (brandFilter === "All brands" || p.brand === brandFilter) && (availabilityFilter === "All availability" || p.status === availabilityFilter) && (p.name + " " + p.category + " " + p.size + " " + p.brand + " " + (p.tags || []).join(" ") + " " + (p.search_keywords || []).join(" ")).toLowerCase().includes(query.toLowerCase()));
+    if (sort === "featured") result.sort((a,b) => Number(Boolean(b.is_featured))-Number(Boolean(a.is_featured)));\n    if (sort === "price-low") result.sort((a,b) => a.price-b.price);
     if (sort === "price-high") result.sort((a,b) => b.price-a.price);
     return result;
   }, [products, query, category, sort, sizeFilter, conditionFilter, brandFilter, availabilityFilter]);
