@@ -51,6 +51,7 @@ function AdminSidebar(){
 }
 export default function AdminLayout({children}:{children:ReactNode}){
  const pathname=usePathname()||"/admin/";
+ const standaloneWorkspace=pathname==="/admin/access/"||pathname==="/admin/easy-mode/";
  useEffect(()=>{const path=pathname||"/admin/";if(path==="/admin/access/"||path==="/admin/account/"||sessionStorage.getItem("ff_workspace_pin_verified")==="1")return;const client=supabase;if(path==="/admin/"&&client){let active=true;const check=async(session:any)=>{if(active&&session)window.location.replace("/admin/access/");};void client.auth.getSession().then(({data})=>check(data.session));const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{void check(session);});return()=>{active=false;subscription.unsubscribe();};}window.location.replace("/admin/access/");},[pathname]);
 
  const [adminAllowed,setAdminAllowed]=useState(false);
@@ -83,5 +84,5 @@ export default function AdminLayout({children}:{children:ReactNode}){
   void client.auth.getSession().then(({data})=>{if(data.session?.user)start(data.session.user.id,data.session.user.email||"");});
   return()=>{alive=false;stop();subscription.unsubscribe();heartbeatSubscription.unsubscribe();};
  },[]);
- return <>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}<KhatterBubble /><MelissaAssistant /></>;
+ return <>{standaloneWorkspace?children:<>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}<KhatterBubble /><MelissaAssistant /></>}</>;
 }
