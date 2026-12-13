@@ -50,6 +50,7 @@ function AdminSidebar(){
  </aside>;
 }
 export default function AdminLayout({children}:{children:ReactNode}){
+ const pathname=usePathname()||"/admin/";
  useEffect(()=>{const path=pathname||"/admin/";if(path==="/admin/access/"||path==="/admin/account/")return;if(sessionStorage.getItem("ff_workspace_pin_verified")!=="1")window.location.replace("/admin/access/");},[pathname]);
 
  const [adminAllowed,setAdminAllowed]=useState(false);
