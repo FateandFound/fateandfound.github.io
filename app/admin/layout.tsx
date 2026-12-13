@@ -49,7 +49,7 @@ function AdminSidebar(){
   <a className="admin-shared-store-link" href="/">View storefront ↗</a>
  </aside>;
 }
-export default function AdminLayout({children}:{children:ReactNode}){
+export default function AdminLayout({children}:{children:ReactNode}){\n useEffect(()=>{const path=pathname||"/admin/";if(path==="/admin/access/"||path==="/admin/account/")return;if(sessionStorage.getItem("ff_workspace_pin_verified")!=="1")window.location.replace("/admin/access/");},[pathname]);\n
  const [adminAllowed,setAdminAllowed]=useState(false);
  useEffect(()=>{
   const client=supabase;if(!client)return;
