@@ -13,7 +13,8 @@ const baseCategories = ["Tops", "Bottoms", "Dresses", "Knitwear", "Outerwear", "
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [productsLoading, setProductsLoading] = useState(true);\n  const categories = useMemo(() => ["All pieces", ...Array.from(new Set([...baseCategories, ...products.map(product => product.category).filter(Boolean)]))], [products]);
+  const [productsLoading, setProductsLoading] = useState(true);
+  const categories = useMemo(() => ["All pieces", ...Array.from(new Set([...baseCategories, ...products.map(product => product.category).filter(Boolean)]))], [products]);
   const [productsLoadError, setProductsLoadError] = useState(false);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All pieces");
