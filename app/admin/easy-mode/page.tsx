@@ -5,9 +5,9 @@ import {supabase} from "@/lib/supabase";
 const categories=["Tops","Bottoms","Dresses","Knitwear","Outerwear","Shoes","Accessories"];
 const conditions=["New","Excellent","Very Good","Good","Fair"];
 export default function EasyModeProductUpload(){
- const [ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
+ const [ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[pinVerified,setPinVerified]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
  const [name,setName]=useState(""),[category,setCategory]=useState("Tops"),[brand,setBrand]=useState(""),[size,setSize]=useState(""),[condition,setCondition]=useState("Good"),[description,setDescription]=useState(""),[price,setPrice]=useState(""),[weight,setWeight]=useState("500"),[publish,setPublish]=useState(false),[files,setFiles]=useState<File[]>([]);
- useEffect(()=>{let active=true;(async()=>{if(!supabase){setMessage("Supabase is not configured.");setReady(true);return;}const {data}=await supabase.auth.getSession();if(data.session){const {data:ok}=await supabase.rpc("is_fate_found_admin");if(active)setAllowed(ok===true);}setReady(true);})();const {data:listener}=supabase?.auth.onAuthStateChange((_e,session)=>{if(!session){setAllowed(false);return;}void supabase.rpc("is_fate_found_admin").then(({data})=>setAllowed(data===true));});return()=>{active=false;listener?.subscription.unsubscribe();};},[]);
+ useEffect(()=>{let active=true;setPinVerified(sessionStorage.getItem("ff_workspace_pin_verified")==="1");(async()=>{if(!supabase){setMessage("Supabase is not configured.");setReady(true);return;}const {data}=await supabase.auth.getSession();if(data.session){const {data:ok}=await supabase.rpc("is_fate_found_admin");if(active)setAllowed(ok===true);}setReady(true);})();const {data:listener}=supabase?.auth.onAuthStateChange((_e,session)=>{if(!session){setAllowed(false);return;}void supabase.rpc("is_fate_found_admin").then(({data})=>setAllowed(data===true));});return()=>{active=false;listener?.subscription.unsubscribe();};},[]);
  async function save(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase||!allowed)return;setBusy(true);setMessage("");try{
   if(!files.length)throw new Error("Please add at least one product photo.");
   const urls:string[]=[];
@@ -18,7 +18,7 @@ export default function EasyModeProductUpload(){
   setName("");setBrand("");setSize("");setCondition("Good");setDescription("");setPrice("");setWeight("500");setPublish(false);setFiles([]);
  }catch(error){setMessage("Could not upload product: "+(error instanceof Error?error.message:String(error)));}finally{setBusy(false);}}
  if(!ready)return <main className="admin-page"><p>Loading Easy Mode…</p></main>;
- if(!allowed)return <main className="admin-page"><section className="admin-login"><p className="eyebrow">FATE &amp; FOUND · EASY MODE</p><h1>Product <em>upload.</em></h1><p>Sign in with an authorised Fate &amp; Found account to continue.</p><a className="button dark-button" href="/admin/">Go to sign in</a></section></main>;
+ if(!pinVerified)return <main className="admin-page"><section className="admin-login"><p className="eyebrow">FATE &amp; FOUND · EASY MODE</p><h1>Product <em>upload.</em></h1><p>Enter the shared PIN before opening Easy Mode.</p><a className="button dark-button" href="/admin/access/">Continue to workspace access</a></section></main>;\n if(!allowed)return <main className="admin-page"><section className="admin-login"><p className="eyebrow">FATE &amp; FOUND · EASY MODE</p><h1>Product <em>upload.</em></h1><p>Sign in with an authorised Fate &amp; Found account to continue.</p><a className="button dark-button" href="/admin/">Go to sign in</a></section></main>;
  const field={width:"100%",padding:"13px 14px",border:"1px solid #e5d8d4",background:"#fff",borderRadius:8,font:"inherit",color:"#302725"} as const;
  const label={display:"grid",gap:7,fontSize:12,color:"#725f5b"} as const;
  return <main className="admin-page" style={{minHeight:"100vh",padding:"28px 18px 70px",background:"#faf7f5"}}>
