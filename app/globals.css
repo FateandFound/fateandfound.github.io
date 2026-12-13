@@ -1694,3 +1694,40 @@
 /* Daily Operations workspace */
 .daily-operations-page{max-width:1180px}.daily-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}.daily-stat-card{display:flex;flex-direction:column;gap:9px;padding:20px;border:1px solid var(--line,#e8e4df);border-radius:14px;background:#fff;color:inherit;text-decoration:none;min-width:0}.daily-stat-card small,.daily-stat-card span{color:var(--muted,#777);font-size:.76rem}.daily-stat-card strong{font-size:2rem;line-height:1.1}.daily-panel{padding:24px;margin:18px 0;border:1px solid var(--line,#e8e4df);border-radius:16px;background:#fff}.daily-panel-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}.daily-panel-heading h2{margin:3px 0 0;font-size:1.45rem}.daily-panel-heading>span,.daily-panel-heading>a{font-size:.82rem;color:var(--muted,#777)}.daily-task-form{display:grid;grid-template-columns:1fr 1.5fr 1fr 1.5fr auto;gap:10px;align-items:end;padding:16px;background:#f8f7f5;border-radius:12px}.daily-task-form label{display:grid;gap:6px;font-size:.75rem;color:var(--muted,#777)}.daily-task-form input,.daily-task-form select,.daily-task-row select{width:100%;min-width:0;padding:10px;border:1px solid var(--line,#ddd);border-radius:8px;background:white;color:inherit}.daily-task-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}.daily-task-columns h3,.daily-subsections h3{font-size:1rem;margin:0 0 12px}.daily-task-row{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line,#eee)}.daily-task-row label{display:flex;align-items:flex-start;gap:9px;flex:1;min-width:0}.daily-task-row label>span{display:grid;gap:4px;min-width:0}.daily-task-row strong{font-size:.86rem}.daily-task-row small,.daily-muted{font-size:.78rem;color:var(--muted,#777)}.daily-task-row select{max-width:125px;font-size:.75rem}.daily-activity-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line,#eee)}.daily-activity-row>div{display:grid;gap:4px;min-width:0}.daily-activity-row strong{font-size:.88rem}.daily-activity-row small,.daily-activity-row>span{font-size:.75rem;color:var(--muted,#777)}.daily-subsections,.daily-two-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.daily-subsections{margin-top:22px}.daily-subsections p{font-size:.83rem}.daily-completion-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.daily-completion-grid>div{display:grid;gap:5px;padding:16px;background:#f8f7f5;border-radius:10px}.daily-completion-grid strong{font-size:1.5rem}.daily-completion-grid span{font-size:.76rem;color:var(--muted,#777)}@media(max-width:900px){.daily-task-form{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-task-columns{grid-template-columns:1fr}.daily-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.daily-panel{padding:16px}.daily-panel-heading{align-items:flex-start;flex-direction:column}.daily-task-form,.daily-stat-grid,.daily-subsections,.daily-two-panels{grid-template-columns:1fr}.daily-completion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-activity-row{align-items:flex-start;flex-direction:column;gap:5px}}
 
+
+
+/* Shared administration workspace sidebar */
+.admin-shared-shell{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:stretch;min-height:100vh;background:#fbf6f2;color:#302725}
+.admin-shared-sidebar{position:sticky;top:0;height:100vh;min-height:100svh;overflow-y:auto;padding:25px 15px 18px;background:#fcfbf9;border-right:1px solid #ebe6e1;display:flex;flex-direction:column;z-index:8}
+.admin-shared-brand{display:flex;align-items:center;gap:11px;padding:0 8px 22px;border-bottom:1px solid #eee9e4;color:#302725;text-decoration:none}
+.admin-shared-brand>span{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:#f5e9e9;color:#9a6f78;font:15px 'Playfair Display',serif}
+.admin-shared-brand strong{font:18px 'Playfair Display',serif;font-weight:400}
+.admin-shared-label{padding:24px 10px 10px;margin:0;font-size:8px;letter-spacing:.15em;color:#a18484}
+.admin-shared-sidebar nav{display:grid;gap:4px}
+.admin-shared-nav-item{display:grid;gap:4px}
+.admin-shared-sidebar nav a{min-height:40px;display:flex;align-items:center;gap:11px;padding:0 10px;border-radius:9px;color:#675957;text-decoration:none;font-size:10px;transition:background .18s,color .18s}
+.admin-shared-sidebar nav a>span{width:18px;flex:0 0 18px;text-align:center;color:#a77c83;font-size:15px}
+.admin-shared-sidebar nav a:hover,.admin-shared-sidebar nav a.active{background:#f3e9e8;color:#825d65}
+.admin-shared-divider{height:1px;background:#ebe3df;margin:13px 7px}
+.admin-shared-store-link{margin-top:auto;padding:18px 10px 0;border-top:1px solid #eee9e4;color:#8d7470;text-decoration:none;font-size:10px}
+.admin-shared-content{min-width:0;width:100%}
+.admin-shared-content>.admin-page{width:100%;max-width:none;margin:0;min-height:100vh}
+.admin-shared-content>.admin-dashboard-wide{display:block;grid-template-columns:none;padding:0}
+.admin-shared-content>.admin-sector-page{display:block;min-height:100vh}
+.admin-shared-content .admin-sector-main{min-width:0}
+@media(max-width:760px){
+ .admin-shared-shell{display:block}
+ .admin-shared-sidebar{position:relative;top:auto;height:auto;min-height:0;padding:13px 16px 10px;overflow:visible;border-right:0;border-bottom:1px solid #ebe6e1}
+ .admin-shared-brand{padding:0 0 10px;border-bottom:0}
+ .admin-shared-brand>span{width:35px;height:35px;flex-basis:35px}
+ .admin-shared-brand strong{font-size:16px}
+ .admin-shared-label,.admin-shared-store-link{display:none}
+ .admin-shared-sidebar nav{display:flex;gap:5px;overflow-x:auto;padding:5px 0 8px;scrollbar-width:none}
+ .admin-shared-sidebar nav::-webkit-scrollbar{display:none}
+ .admin-shared-nav-item{display:contents}
+ .admin-shared-sidebar nav a{flex:0 0 auto;min-height:35px;padding:0 10px;white-space:nowrap;font-size:9px}
+ .admin-shared-sidebar nav a>span{width:auto;flex-basis:auto}
+ .admin-shared-divider{display:none}
+ .admin-shared-content>.admin-page{min-height:calc(100vh - 100px)}
+}
+@media(prefers-reduced-motion:reduce){.admin-shared-sidebar nav a{transition:none}}
