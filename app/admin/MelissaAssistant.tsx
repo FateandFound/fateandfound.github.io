@@ -40,11 +40,31 @@ function answerFor(question:string,path:string){
 export default function MelissaAssistant({fullPage=false}:{fullPage?:boolean}){
  const pathname=usePathname()||"/admin/";
  const [authorized,setAuthorized]=useState(fullPage),[open,setOpen]=useState(fullPage),[draft,setDraft]=useState("");
+ const [assistantEnabled,setAssistantEnabled]=useState(true),[liveInsights,setLiveInsights]=useState(true),[taskAssistance,setTaskAssistance]=useState(true);
  const [messages,setMessages]=useState<Message[]>([{id:1,role:"assistant",text:"Hi, I'm Melissa. I can help you navigate the Fate & Found dashboard, explain where things are and guide you through common workflows. What do you need help with?"}]);
  const endRef=useRef<HTMLDivElement|null>(null);
  useEffect(()=>{const client=supabase;if(fullPage||!client)return;let live=true;const verify=async(hasSession:boolean)=>{if(!hasSession){if(live)setAuthorized(false);return;}const {data,error}=await client.rpc("is_fate_found_admin");if(live)setAuthorized(!error&&data===true);};void client.auth.getSession().then(({data})=>verify(!!data.session));const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>void verify(!!session));return()=>{live=false;subscription.unsubscribe();};},[fullPage]);
+ useEffect(()=>{const client=supabase;if(!client)return;let live=true;void client.from("melissa_settings").select("assistant_enabled,live_data_insights,task_assistance,welcome_message").eq("id",true).maybeSingle().then(({data})=>{if(!live||!data)return;setAssistantEnabled(data.assistant_enabled);setLiveInsights(data.live_data_insights);setTaskAssistance(data.task_assistance);if(data.welcome_message)setMessages([{id:1,role:"assistant",text:data.welcome_message}]);});return()=>{live=false;};},[]);
  useEffect(()=>{endRef.current?.scrollIntoView({behavior:"smooth"});},[messages,open]);
- function send(text=draft){const value=text.trim();if(!value)return;const response=answerFor(value,pathname);setMessages(old=>[...old,{id:Date.now(),role:"user",text:value},{id:Date.now()+1,role:"assistant",text:response.text,links:response.links}]);setDraft("");}
+ async function send(text=draft){const value=text.trim();if(!value)return;setDraft("");const userId=Date.now();setMessages(old=>[...old,{id:userId,role:"user",text:value}]);let response=answerFor(value,pathname);const client=supabase;const q=value.toLowerCase();
+  if(client&&liveInsights&&/(how many|how much|count|overview|summary|status|what needs attention|outstanding)/.test(q)){
+   const [products,published,orders,activeOrders,enquiries,tasks,swaps]=await Promise.all([
+    client.from("products").select("id",{count:"exact",head:true}).is("archived_at",null),
+    client.from("products").select("id",{count:"exact",head:true}).eq("is_published",true).is("archived_at",null),
+    client.from("orders").select("id",{count:"exact",head:true}),
+    client.from("orders").select("id",{count:"exact",head:true}).in("order_status",["awaiting_payment","processing","ready_for_collection"]),
+    client.from("customer_enquiries").select("id",{count:"exact",head:true}).in("status",["new","in_progress"]),
+    client.from("daily_operations_tasks").select("id",{count:"exact",head:true}).neq("status","completed"),
+    client.from("swap_shop_inventory").select("id",{count:"exact",head:true})
+   ]);
+   response={text:"Here is the current read-only snapshot from your dashboard:\n• Online products: "+(products.count??"unavailable")+" ("+(published.count??"unavailable")+" published)\n• Orders: "+(orders.count??"unavailable")+" ("+(activeOrders.count??"unavailable")+" active)\n• Customer enquiries needing attention: "+(enquiries.count??"unavailable")+"\n• Outstanding daily tasks: "+(tasks.count??"unavailable")+"\n• Swap Shop items: "+(swaps.count??"unavailable")+" (kept separate from online products).",links:[{label:"Reports & Analytics",href:"/admin/reports-hub/"},{label:"Online product inventory",href:"/admin/products/"},{label:"Swap Shop inventory",href:"/admin/swap-shop-inventory/"}]};
+   const {data:{user}}=await client.auth.getUser();await client.from("melissa_activity_log").insert({event_type:"insight_viewed",summary:"Viewed a live dashboard overview.",area:"business overview",created_by:user?.id||null});
+  }else if(client&&taskAssistance&&/(task|to do|todo|checklist|remind)/.test(q)){
+   response={text:"I can help prepare an operational checklist, but I will not create or assign tasks without your confirmation. Start with: review new orders; check customer enquiries; check low stock and incomplete listings; review dispatches; update daily operations; reconcile finance records. You can manage the task list in Daily Operations.",links:[{label:"Daily Operations",href:"/admin/daily-operations/"},{label:"Orders",href:"/admin/orders/"},{label:"Customer enquiries",href:"/admin/enquiries/"}]};
+  }
+  setMessages(old=>[...old,{id:userId+1,role:"assistant",text:response.text,links:response.links}]);
+  if(client){const {data:{user}}=await client.auth.getUser();await client.from("melissa_activity_log").insert({event_type:"navigation_help",summary:"Requested dashboard guidance.",area:pathname,created_by:user?.id||null});}
+ }
  const suggestions=["Where do I manage products?","How is Swap Shop stock kept separate?","Where can I find orders and refunds?","How do I record an expense?"];
  const panel=<section className={fullPage?"melissa-assistant-full":"melissa-assistant-panel"} aria-label="Melissa dashboard assistant">
   {!fullPage&&<header><div><strong>Melissa</strong><small>Fate &amp; Found dashboard assistant</small></div><button type="button" onClick={()=>setOpen(false)} aria-label="Close Melissa">×</button></header>}
@@ -52,9 +72,9 @@ export default function MelissaAssistant({fullPage=false}:{fullPage?:boolean}){
   <div className="melissa-assistant-messages">{messages.map(m=><article key={m.id} className={m.role==="user"?"melissa-user-message":"melissa-bot-message"}><p>{m.text}</p>{m.links&&m.links.length>0&&<nav>{m.links.map(l=><a key={l.href} href={l.href}>{l.label} ↗</a>)}</nav>}</article>)}<div ref={endRef}/></div>
   {messages.length===1&&<div className="melissa-assistant-suggestions">{suggestions.map(s=><button key={s} type="button" onClick={()=>send(s)}>{s}</button>)}</div>}
   <form className="melissa-assistant-form" onSubmit={e=>{e.preventDefault();send();}}><input value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Ask Melissa for dashboard help…" aria-label="Ask Melissa"/><button type="submit" disabled={!draft.trim()}>Send</button></form>
-  <footer>Dashboard guide · No paid AI service · Answers use built-in help guidance</footer>
+  <footer>Connected dashboard guidance · Read-only insights · Changes require approval</footer>
  </section>;
- if(!authorized)return null;
+ if(!authorized||(!fullPage&&!assistantEnabled))return null;
  if(fullPage)return <main className="melissa-assistant-page">{panel}</main>;
  return <div className="melissa-assistant-widget">{open&&panel}<button className="melissa-assistant-bubble" type="button" onClick={()=>setOpen(v=>!v)} aria-label={open?"Close Melissa assistant":"Open Melissa assistant"}><span>✧</span><b>Melissa</b></button></div>;
 }
