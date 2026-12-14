@@ -3957,3 +3957,29 @@
 @media(max-width:760px){.site-shell .product-modal{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;padding:18px;border-radius:22px}.site-shell .product-modal-copy h2{font-size:32px}}
 @media(max-width:520px){.ff-editor-fields{grid-template-columns:1fr}.ff-editor-wide{grid-column:auto}.ff-editor-header{grid-template-columns:1fr}.ff-editor-header>div{grid-column:auto;grid-row:auto}.ff-editor-header>.button{justify-self:start}.ff-editor-footer{position:sticky;bottom:8px;background:#fffaf7ef;padding:10px;border:1px solid #eadfdb;border-radius:16px;backdrop-filter:blur(12px)}}
 @media(prefers-reduced-motion:reduce){.ff-daily-affirmation,.ff-product-editor-page *{animation:none!important;transition:none!important}.admin-page:not(.ff-product-editor-page) *, .breezia-page *, .site-shell *, .site-shell .ff-reveal{animation:none!important;transition:none!important;scroll-behavior:auto!important}.site-shell .ff-reveal{opacity:1!important;transform:none!important}}
+
+
+/* Final responsive polish for product details and the daily affirmation placement */
+.breezia-page .ff-daily-affirmation{grid-column:1/-1}
+.site-shell .product-modal{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);width:min(1120px,100%);max-height:min(92vh,980px);gap:0}
+.site-shell .product-modal-gallery{padding:22px;background:#f7efed}
+.site-shell .product-modal-gallery .product-modal-image{min-height:0;height:min(62vh,680px);border-radius:18px;background:#f1e7e3}
+.site-shell .product-modal-image img{object-fit:contain;max-height:100%}
+.site-shell .product-modal-copy{padding:clamp(24px,4vw,54px);align-self:stretch;justify-content:center}
+.site-shell .product-modal-copy .modal-price{font-size:19px;margin:0;color:var(--ink)}
+.site-shell .product-modal-copy dl{margin:6px 0 10px}
+.site-shell .product-modal-copy dl>div{display:grid;gap:5px}
+.site-shell .product-modal-copy dd{text-align:left}
+.site-shell .product-modal-copy .text-button{align-self:flex-start}
+.site-shell .product-modal-copy .product-review-panel{margin-top:10px}
+.site-shell .product-modal-copy .modal-add{width:100%;min-height:48px;border-radius:999px}
+.site-shell .product-modal-backdrop{padding:18px}
+.site-shell .product-photo:focus-visible{outline:3px solid #a56e7a;outline-offset:3px}
+@media(max-width:760px){
+ .site-shell .product-modal{grid-template-columns:1fr;max-height:calc(100dvh - 20px);width:100%}
+ .site-shell .product-modal-gallery{padding:12px}
+ .site-shell .product-modal-gallery .product-modal-image{height:42vh;min-height:230px}
+ .site-shell .product-modal-copy{padding:22px 18px}
+ .site-shell .product-modal-copy dl{margin:4px 0}
+ .site-shell .product-modal-backdrop{padding:10px;align-items:start}
+}
