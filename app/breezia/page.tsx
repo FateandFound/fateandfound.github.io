@@ -229,5 +229,5 @@ export default function BreeziaPage() {
       </section>
     </div>}
     {gallery && <div className="breezia-gallery-backdrop" role="dialog" aria-modal="true" aria-label="Product photo gallery" onClick={()=>setGallery(null)}><div className="breezia-gallery" onClick={e=>e.stopPropagation()}><div className="breezia-gallery-top"><strong>Product photos · {gallery.index+1} of {gallery.images.length}</strong><button type="button" onClick={()=>setGallery(null)}>Close ×</button></div><img className="breezia-gallery-main" src={gallery.images[gallery.index]} alt={"Product photo "+(gallery.index+1)}/><div className="breezia-gallery-thumbs">{gallery.images.map((url,i)=><button type="button" className={i===gallery.index?"active":""} key={url} onClick={()=>setGallery({images:gallery.images,index:i})}><img src={url} alt={"Photo "+(i+1)}/></button>)}</div></div></div>}
-  </main><KhatterBubble /></>;
+  </main>{signedIn&&<KhatterBubble />}</>;
 }
