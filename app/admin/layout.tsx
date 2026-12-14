@@ -8,14 +8,14 @@ import MelissaAssistant from "./MelissaAssistant";
 
 const workspaceLinks=[
  {label:"Quick Access",href:"/admin/",icon:"⌂"},
- {label:"Games & Breaks",href:"/admin/games/",icon:"✳"},
+
  {label:"Website Management",href:"/admin/website-management/",icon:"◎"},
  {label:"In-store Management",href:"/admin/in-store-management/",icon:"▣"},
  {label:"Finance & Tax",href:"/admin/finance-tax/",icon:"＄"},
  {label:"Business Systems",href:"/admin/business-systems/",icon:"◇"},
  {label:"Shipping & Fulfilment",href:"/admin/shipping-fulfilment/",icon:"↗"},
  {label:"Sellers & Swaps",href:"/admin/sellers-swaps-hub/",icon:"⇄"},
- {label:"Marketing",href:"/admin/marketing-hub/",icon:"✳"},
+ {label:"Social Media Studio",href:"/admin/social-media-studio/",icon:"◎"},
  {label:"Reports & Analytics",href:"/admin/reports-hub/",icon:"▥"},
  {label:"Team & Administration",href:"/admin/team-hub/",icon:"♙"},
  {label:"Enquiries & Support",href:"/admin/support-hub/",icon:"✉"}
