@@ -208,6 +208,7 @@ export default function BreeziaPage() {
       {!recoverySent ? <><form onSubmit={signIn}><label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} /></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} /></label><button type="submit" className="button dark-button" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button></form><button type="button" className="text-button" onClick={(event) => { event.preventDefault(); event.stopPropagation(); void sendRecovery(); }} disabled={busy}>{busy ? "Please wait…" : "Forgot password? Send reset email"}</button></> : <p className="admin-hint">A reset email has been requested for {email}. Use the newest email you receive.</p>}
       {message && <p className="admin-message">{message}</p>}
     </section> : <div className="admin-content"><DailyAffirmation variant="blue" />
+      <a className="button outline-button" href="/breezia/games/" style={{margin:"0 0 24px"}}>Play colourful games ↗</a>
       <section className="admin-editor">
         <div className="admin-heading admin-top-heading"><div><p className="eyebrow">YOUR STORE, YOUR COLLECTION</p><h1>{editingId ? "Edit a piece" : "Add a new piece"}</h1></div><button type="button" className="button outline-button breezia-logout" onClick={()=>void signOut()} disabled={busy}>{busy ? "Please wait…" : "Log out"}</button></div>
         {message && <p className="admin-message" role="status">{message}</p>}
