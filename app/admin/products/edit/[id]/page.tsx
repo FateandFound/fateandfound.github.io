@@ -13,7 +13,7 @@ async function makeCrop(source:string,ratio:number,x:number,y:number):Promise<Bl
   const sourceRatio=bitmap.width/bitmap.height;let sw=bitmap.width,sh=bitmap.height;
   if(sourceRatio>ratio)sw=sh*ratio;else sh=sw/ratio;
   const sx=(bitmap.width-sw)*x,sy=(bitmap.height-sh)*y;
-  const canvas=document.createElement("canvas");canvas.width=Math.round(sw);canvas.height=Math.round(sh);
+  const scale=Math.min(1,1600/Math.max(sw,sh));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(sw*scale));canvas.height=Math.max(1,Math.round(sh*scale));
   const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Image editor is unavailable in this browser.");
   ctx.drawImage(bitmap,sx,sy,sw,sh,0,0,canvas.width,canvas.height);bitmap.close();
   return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Could not export the cropped image.")),"image/jpeg",.92));
