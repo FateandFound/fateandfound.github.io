@@ -32,7 +32,8 @@ export default function AdminDashboard(){
       <a href="/admin/website-management/"><span>01 / ONLINE STORE</span><strong>Website Management <b>↗</b></strong><small>Manage the online shop, products, customers and website settings.</small></a>
       <a href="/admin/in-store-management/"><span>02 / PHYSICAL STORE</span><strong>In-store Management <b>↗</b></strong><small>Manage physical stock, clothing intake and in-store operations.</small></a>
       <a href="/admin/documents/"><span>03 / BUSINESS PRODUCTIVITY</span><strong>Documents &amp; Workspace <b>↗</b></strong><small>Create, edit, organise and share business documents.</small></a>
-      <a href="/admin/finance-tax/"><span>04 / MONEY</span><strong>Finance &amp; Tax <b>↗</b></strong><small>Keep income, expenses, receipts and payout records together.</small></a>
+      <a href="/admin/games/"><span>04 / TEAM BREAKS</span><strong>Games &amp; Breaks <b>↗</b></strong><small>Play colourful team challenges and quick knowledge games.</small></a>
+      <a href="/admin/finance-tax/"><span>05 / MONEY</span><strong>Finance &amp; Tax <b>↗</b></strong><small>Keep income, expenses, receipts and payout records together.</small></a>
       <a href="/admin/business-systems/"><span>05 / GOVERNANCE</span><strong>Business Systems <b>↗</b></strong><small>Prepare policies, risk controls, procedures and security reviews.</small></a>
       <a href="/admin/support-hub/"><span>06 / CUSTOMER CARE</span><strong>Enquiries &amp; Support <b>↗</b></strong><small>Manage customer questions, follow-ups and service procedures.</small></a>
       <a href="/admin/team-hub/"><span>07 / PEOPLE</span><strong>Team &amp; Administration <b>↗</b></strong><small>Manage team access, account settings and administration.</small></a>
