@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {supabase,supabaseConfigError} from "@/lib/supabase";
+import DailyAffirmation from "@/components/DailyAffirmation";
 
 export default function AdminDashboard(){
  const [ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[signedIn,setSignedIn]=useState(false),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[showPassword,setShowPassword]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
@@ -24,6 +25,7 @@ export default function AdminDashboard(){
     <section className="admin-active-now"><div className="admin-active-heading"><p className="eyebrow">TEAM PRESENCE</p><h2>Active now</h2></div><div className="admin-active-people">{activePeople.length?activePeople.map(person=><article key={person.user_id}><span className="admin-avatar"><span className={`admin-avatar-mask admin-avatar-${person.avatar_shape}`}>{person.avatar_url?<img src={person.avatar_url} alt={`${person.display_name} profile`}/>:person.display_name.split(/\s+/).map((v:string)=>v[0]).slice(0,2).join("").toUpperCase()}</span><i aria-label="Online"/></span><strong>{person.display_name}</strong></article>):<p>No team members are currently active.</p>}</div></section>
     <section className="admin-welcome"><div><p className="eyebrow">QUICK ACCESS WORKSPACE</p><h1>{greeting}.<br/><em>Here’s your overview.</em></h1><p>Choose a business area to access the tools you need.</p></div><div className="admin-welcome-mark">F&amp;F</div></section>
     {message&&<p className="admin-message" role="status">{message}</p>}
+    <DailyAffirmation />
     <section className="admin-dashboard-shortcuts">
      <div className="admin-section-heading"><p className="eyebrow">QUICK ACCESS</p><h2>Choose where you want to work</h2></div>
      <div className="admin-shortcut-grid">
