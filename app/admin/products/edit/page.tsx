@@ -21,12 +21,12 @@ async function makeCrop(source:string,ratio:number,x:number,y:number):Promise<Bl
 
 export default function EditProductPage(){
   const router=useRouter();const [id,setId]=useState("");
-  useEffect(()=>{setId(new URLSearchParams(window.location.search).get("id")||"");},[]);
+  useEffect(()=>{const value=new URLSearchParams(window.location.search).get("id")||"";if(!value){setMessage("A product ID is missing from this edit link.");setReady(true);}else setId(value);},[]);
   const [ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
   const [product,setProduct]=useState<Product|null>(null);
   const [form,setForm]=useState({name:"",description:"",price:"",sale_price:"",category:"Tops",brand:"",size:"",condition:"Good",stock_status:"available" as Product["stock_status"],stock_quantity:"1",weight_grams:"500",is_published:false,is_featured:false});
   const [images,setImages]=useState<string[]>([]),[selectedImage,setSelectedImage]=useState(0),[ratio,setRatio]=useState(4/5),[cropX,setCropX]=useState(.5),[cropY,setCropY]=useState(.5),[newFiles,setNewFiles]=useState<File[]>([]),[newFilePreviews,setNewFilePreviews]=useState<string[]>([]);
-  useEffect(()=>{if(!id){setMessage("A product ID is missing from this edit link.");setReady(true);return;}let live=true;if(!supabase){setReady(true);setMessage("Supabase is not configured.");return;}
+  useEffect(()=>{if(!id)return;let live=true;if(!supabase){setReady(true);setMessage("Supabase is not configured.");return;}
     (async()=>{try{const {data}=await supabase.auth.getSession();if(!data.session)throw new Error("Your admin session has expired. Sign in to the main dashboard, then reopen this edit page.");const {data:admin,error}=await supabase.rpc("is_fate_found_admin");if(error||admin!==true)throw new Error("This account is not authorised to edit products.");if(!live)return;setAllowed(true);const {data:row,error:loadError}=await supabase.from("products").select("*").eq("id",id).single();if(loadError)throw loadError;const p=row as Product;setProduct(p);setImages(p.images||[]);setForm({name:p.name,description:p.description||"",price:String(p.price),sale_price:p.sale_price==null?"":String(p.sale_price),category:p.category||"Tops",brand:p.brand||"",size:p.size||"",condition:p.condition||"Good",stock_status:p.stock_status||"available",stock_quantity:String(p.stock_quantity??1),weight_grams:String(p.weight_grams||500),is_published:!!p.is_published,is_featured:!!p.is_featured});}catch(e){if(live)setMessage(e instanceof Error?e.message:"Could not load this product.");}finally{if(live)setReady(true);}})();return()=>{live=false;};},[id]);
   useEffect(()=>{const urls=newFiles.map(file=>URL.createObjectURL(file));setNewFilePreviews(urls);return()=>urls.forEach(url=>URL.revokeObjectURL(url));},[newFiles]);
   const source=images[selectedImage]||newFilePreviews[selectedImage-images.length]||"";
