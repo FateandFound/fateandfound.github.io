@@ -39,7 +39,9 @@ export default function OnlineProductInventory(){
  const [form,setForm]=useState(blank),[editingId,setEditingId]=useState<string|null>(null),[files,setFiles]=useState<File[]>([]),[images,setImages]=useState<string[]>([]);
  const [selected,setSelected]=useState<string[]>([]),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
  const [history,setHistory]=useState<Event[]|null>(null),[taxonomyType,setTaxonomyType]=useState<"category"|"brand">("category"),[taxonomyLabel,setTaxonomyLabel]=useState("");
- const [showForm,setShowForm]=useState(false);\n const [melissaPreview,setMelissaPreview]=useState<{product:Product;suggestion:MelissaSuggestion;fields:string[]}[]>([]);\n const [melissaRunning,setMelissaRunning]=useState(false);
+ const [showForm,setShowForm]=useState(false);
+ const [melissaPreview,setMelissaPreview]=useState<{product:Product;suggestion:MelissaSuggestion;fields:string[]}[]>([]);
+ const [melissaRunning,setMelissaRunning]=useState(false);
  useEffect(()=>{const client=supabase;if(!client){setMessage(supabaseConfigError||"Supabase is not configured.");setSessionReady(true);return;}
   let active=true;const verify=async(session:any)=>{if(!session){if(active)setSignedIn(false);return;}const {data,error}=await client.rpc("is_fate_found_admin");if(active)setSignedIn(!error&&data===true);};
   client.auth.getSession().then(({data})=>{void verify(data.session);setSessionReady(true);});
