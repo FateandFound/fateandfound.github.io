@@ -39,3 +39,36 @@
 .breezia-page .breezia-logout{flex:0 0 auto;min-height:40px;padding:10px 18px!important;font-size:12px;cursor:pointer}
 .breezia-page .breezia-logout:disabled{opacity:.6;cursor:wait}
 @media(max-width:520px){.breezia-page .admin-top-heading{align-items:flex-start}.breezia-page .breezia-logout{padding:9px 13px!important}}
+
+
+/* Larger Breezia product imagery and gallery */
+.breezia-page .admin-product-list{gap:22px}
+.breezia-page .admin-product{grid-template-columns:minmax(180px,260px) minmax(0,1fr) auto auto;gap:20px;padding:20px;border-radius:26px;align-items:start}
+.breezia-page .admin-product-image{width:100%;height:clamp(260px,25vw,380px);border:0;padding:0;cursor:zoom-in;display:grid;place-items:center;color:#7890a5;font-size:13px}
+.breezia-page .admin-product-info{gap:10px;padding:8px 0}
+.breezia-page .admin-product-info strong{font-size:22px;line-height:1.2}
+.breezia-page .admin-product-info span{font-size:15px}
+.breezia-page .admin-product-info small{font-size:13px}
+.breezia-page .admin-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.breezia-page .admin-thumbs img{width:100%;height:190px;border-radius:18px}
+.breezia-page .breezia-photo-preview{border:1px solid #cfe2f2;background:#f1f8ff;border-radius:24px;padding:20px;display:grid;gap:16px}
+.breezia-page .breezia-photo-heading{display:flex;justify-content:space-between;gap:12px;color:#456783;font-size:15px}
+.breezia-page .breezia-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.breezia-page .breezia-preview-tile{border:0;background:#fff;border-radius:18px;padding:8px;text-align:left;overflow:hidden;cursor:zoom-in;color:#52799b}
+.breezia-page .breezia-preview-tile img{display:block;width:100%;height:230px;object-fit:cover;border-radius:13px}
+.breezia-page .breezia-preview-tile span{display:block;padding:9px 4px 3px;font-size:13px}
+.breezia-page .breezia-card-thumbs{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.breezia-page .breezia-card-thumbs button{padding:0;border:0;background:transparent;cursor:zoom-in}
+.breezia-page .breezia-card-thumbs img{width:68px;height:78px;object-fit:cover;border-radius:11px}
+.breezia-page .breezia-card-thumbs .breezia-more-photos{height:78px;min-width:68px;border-radius:11px;background:#eaf4fc;color:#52799b}
+.breezia-page .breezia-gallery-backdrop{position:fixed;inset:0;z-index:10000;background:#1e344dcc;display:grid;place-items:center;padding:22px}
+.breezia-page .breezia-gallery{width:min(1400px,100%);max-height:96vh;overflow:auto;background:#f8fcff;border-radius:28px;padding:20px;display:grid;gap:16px;box-shadow:0 25px 90px #142b4266}
+.breezia-page .breezia-gallery-top{display:flex;justify-content:space-between;align-items:center;color:#35536f;font-size:17px}
+.breezia-page .breezia-gallery-top button{border:1px solid #bdd7eb;background:white;color:#456783;border-radius:999px;padding:10px 18px;cursor:pointer}
+.breezia-page .breezia-gallery-main{width:100%;height:min(70vh,900px);object-fit:contain;background:#eaf4fc;border-radius:18px}
+.breezia-page .breezia-gallery-thumbs{display:flex;gap:12px;overflow-x:auto;padding:4px}
+.breezia-page .breezia-gallery-thumbs button{padding:3px;border:2px solid transparent;background:transparent;border-radius:14px;flex:0 0 100px;cursor:pointer}
+.breezia-page .breezia-gallery-thumbs button.active{border-color:#6f9fc8}
+.breezia-page .breezia-gallery-thumbs img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block}
+@media(max-width:900px){.breezia-page .admin-product{grid-template-columns:minmax(140px,220px) minmax(0,1fr);}.breezia-page .admin-product>button:not(.admin-product-image){justify-self:start}.breezia-page .breezia-photo-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+@media(max-width:520px){.breezia-page .admin-product{grid-template-columns:1fr;gap:12px}.breezia-page .admin-product-image{height:clamp(300px,90vw,460px)}.breezia-page .breezia-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.breezia-page .breezia-preview-tile img{height:190px}.breezia-page .admin-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.breezia-page .admin-thumbs img{height:170px}.breezia-page .breezia-gallery{padding:12px;border-radius:18px}.breezia-page .breezia-gallery-main{height:62vh}.breezia-page .breezia-gallery-thumbs button{flex-basis:76px}.breezia-page .breezia-gallery-thumbs img{height:82px}}
