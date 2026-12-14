@@ -8,6 +8,7 @@ import MelissaAssistant from "./MelissaAssistant";
 
 const workspaceLinks=[
  {label:"Quick Access",href:"/admin/",icon:"⌂"},
+ {label:"Games & Breaks",href:"/admin/games/",icon:"✳"},
  {label:"Website Management",href:"/admin/website-management/",icon:"◎"},
  {label:"In-store Management",href:"/admin/in-store-management/",icon:"▣"},
  {label:"Finance & Tax",href:"/admin/finance-tax/",icon:"＄"},
