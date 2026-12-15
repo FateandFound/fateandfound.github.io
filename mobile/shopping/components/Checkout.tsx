@@ -9,7 +9,7 @@ export default function Checkout({ items, onBack, onPaidRedirect }: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [fulfilment, setFulfilment] = useState<'pickup' | 'shipping'>('shipping');
+  const [fulfilment, setFulfilment] = useState<'pickup' | 'shipping'>('pickup');
   const [address1, setAddress1] = useState('');
   const [address2, setAddress2] = useState('');
   const [suburb, setSuburb] = useState('');
@@ -34,7 +34,7 @@ export default function Checkout({ items, onBack, onPaidRedirect }: Props) {
         customer_phone: phone.trim() || null,
         fulfilment_method: fulfilment,
         shipping_address: fulfilment === 'shipping' ? {
-          address_line_1: address1.trim(),
+          address_line1: address1.trim(),
           address_line_2: address2.trim() || null,
           suburb: suburb.trim(),
           city: city.trim(),
@@ -48,8 +48,8 @@ export default function Checkout({ items, onBack, onPaidRedirect }: Props) {
       headers: session?.access_token ? { Authorization: 'Bearer ' + session.access_token } : undefined,
     });
     setBusy(false);
-    if (error || !data?.checkout_url) {
-      Alert.alert('Checkout could not start', data?.error || error?.message || 'Please try again.');
+    if (error || !data?.order?.order_number || typeof data?.checkout_url !== 'string' || !data.checkout_url.startsWith('https://checkout.stripe.com/')) {
+      Alert.alert('Checkout could not start', data?.error || error?.message || 'Stripe did not return a valid secure checkout link. Please try again.');
       return;
     }
     onPaidRedirect();
