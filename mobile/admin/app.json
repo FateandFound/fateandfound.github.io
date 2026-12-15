@@ -13,6 +13,11 @@
     "android": {
       "package": "nz.co.fateandfound.admin"
     },
-    "owner": "fateandfound"
+    "owner": "fateandfound",
+    "extra": {
+      "eas": {
+        "projectId": "5993e0d7-6cdb-4a06-bef7-cc29587f48c4"
+      }
+    }
   }
 }
