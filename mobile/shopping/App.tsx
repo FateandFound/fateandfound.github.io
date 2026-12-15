@@ -93,7 +93,7 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FBF6F7" />
+      <StatusBar barStyle="dark-content"  />
       <View style={styles.header}>
         <View>
           <Text style={styles.wordmark}>FATE & FOUND</Text>
