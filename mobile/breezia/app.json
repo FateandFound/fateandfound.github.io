@@ -12,6 +12,16 @@
     },
     "android": {
       "package": "nz.co.fateandfound.breezia"
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Breezia needs access to selected product photos so you can add them to inventory.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ]
   }
 }
