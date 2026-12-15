@@ -14,3 +14,63 @@
 .sms-connect-modal{position:relative;width:min(100%,520px);padding:30px;border-radius:22px;background:#fffaff;box-shadow:0 24px 80px #2d182d35;color:#493342}
 .sms-connect-modal>small{font-size:9px;letter-spacing:.16em;color:#a16b89}.sms-connect-modal h2{font:29px Georgia,serif;margin:10px 0}.sms-connect-modal p,.sms-connect-modal li{font-size:11px;line-height:1.8;color:#806c7b}.sms-connect-modal ol{padding-left:20px}.sms-modal-close{position:absolute;right:16px;top:13px;border:0;background:transparent;font-size:25px;color:#987c8d;cursor:pointer}.sms-modal-note{padding:13px;border-radius:11px;background:#f7edf3;font-size:10px;line-height:1.7;color:#805d72;margin:16px 0}
 @media(max-width:650px){.sms-account-grid{grid-template-columns:1fr}.sms-security-note{display:block}.sms-security-note span{display:block;margin-top:8px}.sms-account-card{min-height:205px}.sms-account-footer{align-items:flex-start;flex-direction:column}.sms-connect-modal{padding:25px 20px}}
+
+
+/* Social Studio organisation pass — deliberately leaves the hero banner untouched. */
+.sms-navigation{display:flex;align-items:stretch;justify-content:space-between;gap:18px;padding:12px 16px;margin:0 0 26px;border:1px solid #eee0e8;border-radius:16px;background:#fff;box-shadow:0 8px 24px #69465a08}
+.sms-nav-group{display:flex;flex-direction:column;gap:7px;min-width:0}
+.sms-nav-group>span{padding-left:9px;font-size:8px;letter-spacing:.16em;font-weight:700;color:#ad8b9e}
+.sms-nav-channels{padding-left:18px;border-left:1px solid #eee2e9}
+.sms-tabs{display:flex;gap:4px;overflow-x:auto;border:0;margin:0;padding:0;scrollbar-width:thin}
+.sms-tabs button{padding:10px 14px;border:1px solid transparent;border-radius:9px;color:#806b7a;font-size:10px;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.sms-tabs button:hover{background:#fbf3f7;color:#80516c}
+.sms-tabs button.on{background:#f8eaf1;border:1px solid #edd5e1;color:#804b69;border-bottom:1px solid #edd5e1}
+.sms-section-head{align-items:center;margin:30px 0 16px}
+.sms-section-head>div{min-width:0}
+.sms-section-head>button{flex-shrink:0}
+.sms-stats{gap:14px;margin:18px 0 34px}
+.sms-stats article,.sms-idea-grid article,.sms-library article,.sms-generator,.sms-editor{box-shadow:0 5px 22px #69465a07;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.sms-idea-grid article:hover,.sms-library article:hover{transform:translateY(-2px);border-color:#e5c6d7;box-shadow:0 12px 28px #69465a10}
+.sms-idea-grid article{min-height:230px;padding:20px}
+.sms-idea-grid article>span{font-weight:700}
+.sms-idea-grid h3{line-height:1.25}
+.sms-idea-grid p{margin:5px 0 9px}
+.sms-idea-grid button,.sms-section-head>button,.sms-editor-actions button,.sms-account-footer button{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.sms-idea-grid button:hover,.sms-section-head>button:hover,.sms-editor-actions button:hover,.sms-account-footer button:hover{background:#f8eaf1;border-color:#dfbfd0}
+.sms-filters{padding:12px;border:1px solid #efdee7;border-radius:13px;background:#fff}
+.sms-filters input,.sms-filters select{min-height:40px}
+.sms-post-list{gap:8px}
+.sms-post-list button{padding:13px 16px;border-color:#eee0e8;background:#fff}
+.sms-post-list button:hover{background:#fcf6f9;border-color:#e5cbd9}
+.sms-calendar article{padding:12px;border-color:#eee0e8;box-shadow:0 4px 14px #69465a06}
+.sms-calendar article>button:not(.sms-add-day){line-height:1.5}
+.sms-planner{gap:18px}
+.sms-generator,.sms-editor{padding:25px}
+.sms-generator label,.sms-editor label{font-size:10px}
+.sms-generator input,.sms-generator select,.sms-editor input,.sms-editor select,.sms-editor textarea{min-height:40px}
+.sms-generator textarea,.sms-editor textarea{line-height:1.65;resize:vertical}
+.sms-primary{min-height:42px;transition:filter .18s ease,transform .18s ease}
+.sms-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.sms-library{gap:14px}
+.sms-library article{min-height:175px}
+.sms-account-grid{gap:16px}
+.sms-account-card{min-height:230px;padding:22px}
+.sms-account-copy p{font-size:11px}
+.sms-security-note{align-items:center}
+.sms-note{border:1px solid #ecdee6}
+@media(max-width:760px){
+ .sms-navigation{flex-direction:column;gap:12px;padding:12px}
+ .sms-nav-channels{padding:12px 0 0;border-left:0;border-top:1px solid #eee2e9}
+ .sms-tabs button{padding:10px 12px}
+ .sms-stats{gap:9px}
+ .sms-stats article{padding:15px}
+ .sms-section-head{flex-direction:column;align-items:flex-start}
+ .sms-generator,.sms-editor{padding:18px}
+}
+@media(max-width:600px){
+ .sms-navigation{margin-bottom:20px}
+ .sms-tabs{width:100%}
+ .sms-tabs button{flex:0 0 auto}
+ .sms-calendar article{min-height:150px}
+ .sms-account-card{padding:18px}
+}
