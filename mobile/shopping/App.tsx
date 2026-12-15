@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   ActivityIndicator,
+  AppState,
   FlatList,
   Image,
   Linking,
@@ -66,6 +67,13 @@ export default function App() {
   }, [loadProducts]);
 
   useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void loadProducts();
+    });
+    return () => subscription.remove();
+  }, [loadProducts]);
+
+  useEffect(() => {
     const handleAuthUrl = async (url: string) => {
       try {
         const parsed = new URL(url);
@@ -111,6 +119,12 @@ export default function App() {
       AsyncStorage.setItem('fate-found-shopping-bag', JSON.stringify(bag.map(item => item.id))).catch(() => undefined);
     }
   }, [bag, bagHydrated]);
+
+  useEffect(() => {
+    if (!bagHydrated || loading || error) return;
+    const availableIds = new Set(products.map(product => product.id));
+    setBag(current => current.filter(item => availableIds.has(item.id)));
+  }, [products, loading, error, bagHydrated]);
 
   const filtered = products.filter((product) =>
     [product.name, product.brand, product.category, product.size]
