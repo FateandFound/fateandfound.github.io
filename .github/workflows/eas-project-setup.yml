@@ -1,0 +1,46 @@
+name: Initialise Expo projects
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  initialise:
+    name: Initialise ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [shopping, admin, breezia]
+    defaults:
+      run:
+        working-directory: mobile/${{ matrix.app }}
+    steps:
+      - name: Check out mobile development branch
+        uses: actions/checkout@v4
+        with:
+          ref: mobile-apps-development
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Initialise Expo project
+        id: init
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "EXPO_TOKEN repository secret is missing." >&2
+            exit 1
+          fi
+          npx --yes eas-cli@latest init --account fateandfound --non-interactive --json
+          PROJECT_ID=$(node -e "const c=require('./app.json'); process.stdout.write(c.expo.extra?.eas?.projectId || '')")
+          if [ -z "$PROJECT_ID" ]; then
+            echo "EAS project ID was not written to app.json." >&2
+            exit 1
+          fi
+          echo "project_id=$PROJECT_ID" >> "$GITHUB_OUTPUT"
+          echo "### ${{ matrix.app }}: EAS project initialised" >> "$GITHUB_STEP_SUMMARY"
+          echo "Project ID: $PROJECT_ID" >> "$GITHUB_STEP_SUMMARY"
