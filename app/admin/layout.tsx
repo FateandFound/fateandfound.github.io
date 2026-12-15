@@ -49,17 +49,24 @@ function AdminSidebar(){
  return <aside className="admin-shared-sidebar">
   <a className="admin-shared-brand" href="/admin/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a>
   <nav className="admin-sidebar-navigation" aria-label="Dashboard workspace">
-   {workspaceGroups.map(group=><section className="admin-sidebar-group" key={group.label}>
-    <p className="admin-shared-label">{group.label}</p>
-    <div className="admin-sidebar-group-links">
+   {workspaceGroups.map(group=>{
+    const activeGroup=group.items.some(link=>activeHref===link.href);
+    const links=<div className="admin-sidebar-group-links">
      {group.items.map(link=>{
       const active=activeHref===link.href;
       return <a key={link.href} href={link.href} className={active?"active":""} aria-current={active?"page":undefined}>
        <span className="admin-sidebar-icon" aria-hidden="true">{link.icon}</span><span className="admin-sidebar-link-label">{link.label}</span>
       </a>;
      })}
-    </div>
-   </section>)}
+    </div>;
+    if(group.label==="HOME")return <section className="admin-sidebar-group" key={group.label}>
+     <p className="admin-shared-label">{group.label}</p>{links}
+    </section>;
+    return <details className="admin-sidebar-group admin-sidebar-dropdown" key={group.label} defaultOpen={activeGroup}>
+     <summary className="admin-sidebar-dropdown-trigger"><span>{group.label}</span><span className="admin-sidebar-chevron" aria-hidden="true">⌄</span></summary>
+     {links}
+    </details>;
+   })}
   </nav>
   <a className="admin-shared-store-link" href="/">View storefront <span aria-hidden="true">↗</span></a>
  </aside>;
