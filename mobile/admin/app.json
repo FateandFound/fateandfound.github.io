@@ -12,6 +12,7 @@
     },
     "android": {
       "package": "nz.co.fateandfound.admin"
-    }
+    },
+    "owner": "fateandfound"
   }
 }
