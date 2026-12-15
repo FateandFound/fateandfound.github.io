@@ -23,6 +23,11 @@
         }
       ]
     ],
-    "owner": "fateandfound"
+    "owner": "fateandfound",
+    "extra": {
+      "eas": {
+        "projectId": "93bb95c7-88af-4bdd-b546-90f5b52928ce"
+      }
+    }
   }
 }
