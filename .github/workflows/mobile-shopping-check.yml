@@ -1,23 +1,30 @@
-name: Mobile shopping app checks
+name: Native mobile app checks
 
 on:
   push:
     branches:
       - mobile-apps-development
     paths:
-      - "mobile/shopping/**"
+      - "mobile/**"
       - ".github/workflows/mobile-shopping-check.yml"
   pull_request:
     paths:
-      - "mobile/shopping/**"
+      - "mobile/**"
       - ".github/workflows/mobile-shopping-check.yml"
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - shopping
+          - admin
+          - breezia
     defaults:
       run:
-        working-directory: mobile/shopping
+        working-directory: mobile/${{ matrix.app }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -26,7 +33,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: mobile/shopping/package.json
+          cache-dependency-path: mobile/${{ matrix.app }}/package.json
       - name: Install dependencies
         run: npm install
       - name: Check Expo package compatibility
