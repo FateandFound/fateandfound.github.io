@@ -1,0 +1,47 @@
+name: Build native app previews
+
+on:
+  push:
+    branches:
+      - mobile-apps-development
+    paths:
+      - "mobile/*/eas.json"
+      - ".github/workflows/native-preview-builds.yml"
+
+concurrency:
+  group: native-preview-builds-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - shopping
+          - admin
+          - breezia
+    defaults:
+      run:
+        working-directory: mobile/${{ matrix.app }}
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/${{ matrix.app }}/package.json
+      - name: Install app dependencies
+        run: npm install
+      - name: Build Android APK and iOS simulator preview
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "EXPO_TOKEN repository secret is missing." >&2
+            exit 1
+          fi
+          npx --yes eas-cli@latest build --platform all --profile preview --non-interactive --wait
