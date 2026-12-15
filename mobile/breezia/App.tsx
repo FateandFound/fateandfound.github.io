@@ -119,13 +119,9 @@ export default function App() {
     });
     if(result.canceled) return;
     const valid = result.assets.filter(asset => {
-      const ext=(asset.fileName||asset.uri).toLowerCase().split('.').pop();
-      const mime=(asset.mimeType||'').toLowerCase();
-      const supported=['image/jpeg','image/png','image/webp','image/avif'].includes(mime) ||
-        ['jpg','jpeg','png','webp','avif'].includes(ext||'');
-      if(!supported) setMessage('One or more photos were skipped. Use JPG, PNG, WebP or AVIF.');
       if(asset.fileSize && asset.fileSize>10*1024*1024) { setMessage('Photos must be 10 MB or smaller. Oversized photos were skipped.'); return false; }
-      return supported && !!asset.base64;
+      // Expo returns JPEG bytes when base64 is requested, regardless of the source photo format.
+      return asset.type==='image' && !!asset.base64;
     });
     setNewPhotos(current=>[...current,...valid]);
   }
@@ -146,12 +142,10 @@ export default function App() {
       const finalImages=[...images];
       for(const asset of newPhotos) {
         if(!asset.base64) throw new Error('A selected photo could not be read. Please select it again.');
-        const ext=(asset.fileName||'product.jpg').toLowerCase().split('.').pop()||'jpg';
-        const mime=(asset.mimeType|| (ext==='png'?'image/png':ext==='webp'?'image/webp':ext==='avif'?'image/avif':'image/jpeg')).toLowerCase();
-        if(!['image/jpeg','image/png','image/webp','image/avif'].includes(mime)) throw new Error('Use JPG, PNG, WebP or AVIF product photos.');
-        const safeName=(asset.fileName||'product-photo').toLowerCase().replace(/[^a-z0-9.-]+/g,'-');
-        const path=Date.now()+'-'+Math.random().toString(36).slice(2,10)+'-'+safeName;
-        const {error:uploadError}=await supabase.storage.from(bucket).upload(path,decode(asset.base64),{contentType:mime,cacheControl:'3600',upsert:false});
+        const safeName=(asset.fileName||'product-photo').toLowerCase().replace(/[^a-z0-9.-]+/g,'-').replace(/\.[^.]+$/,'');
+        const path=Date.now()+'-'+Math.random().toString(36).slice(2,10)+'-'+safeName+'.jpg';
+        // The ImagePicker base64 payload is JPEG data, so its stored MIME type must match.
+        const {error:uploadError}=await supabase.storage.from(bucket).upload(path,decode(asset.base64),{contentType:'image/jpeg',cacheControl:'3600',upsert:false});
         if(uploadError) throw new Error('Photo upload failed: '+uploadError.message);
         uploadedPaths.push(path);
         finalImages.push(supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl);
