@@ -14,7 +14,7 @@ export default function App(){
  const [ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[identity,setIdentity]=useState('');
  const [metrics,setMetrics]=useState<Metrics>({products:0,orders:0,pending:0,paid:0});
  const [orders,setOrders]=useState<Order[]>([]),[loadError,setLoadError]=useState('');
- const [screen,setScreen]=useState<Screen>('overview'),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[selected,setSelected]=useState<Order|null>(null),[items,setItems]=useState<OrderItem[]>([]);
+ const [screen,setScreen]=useState<Screen>('overview'),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[selected,setSelected]=useState<Order|null>(null),[items,setItems]=useState<OrderItem[]>([]);\n const [carrier,setCarrier]=useState(''),[tracking,setTracking]=useState(''),[trackingUrl,setTrackingUrl]=useState('');
  const loadDashboard=useCallback(async()=>{
   setBusy(true);setLoadError('');
   const [products,total,pending,paid,allOrders]=await Promise.all([
@@ -56,10 +56,32 @@ export default function App(){
   else{setAllowed(false);setIdentity('');setOrders([]);setMetrics({products:0,orders:0,pending:0,paid:0});setScreen('overview');}
  }
  async function openOrder(order:Order){
-  setSelected(order);setItems([]);setScreen('detail');setBusy(true);
+  setSelected(order);setCarrier(order.shipping_carrier||'');setTracking(order.tracking_number||'');setTrackingUrl(order.tracking_url||'');setItems([]);setScreen('detail');setBusy(true);
   const {data,error}=await supabase.from('order_items').select('id,product_name,product_sku,quantity,unit_price,line_total,weight_grams').eq('order_id',order.id).order('created_at',{ascending:true});
   if(error)Alert.alert('Order items unavailable',error.message);else setItems((data||[]) as OrderItem[]);
   setBusy(false);
+ }
+ async function updateOrder(patch:Partial<Order>,success:string){
+  if(!selected)return;
+  setBusy(true);
+  const {data,error}=await supabase.from('orders').update(patch).eq('id',selected.id).select('id').maybeSingle();
+  setBusy(false);
+  if(error||!data){Alert.alert('Order was not updated',error?.message||'No order was changed. Check your admin permissions.');return;}
+  const next={...selected,...patch} as Order;
+  setSelected(next);setOrders(current=>current.map(o=>o.id===next.id?next:o));
+  Alert.alert('Saved',success);
+ }
+ async function saveShipping(){
+  if(selected?.fulfilment_method!=='shipping')return;
+  if(trackingUrl.trim()&&!/^https:\/\//i.test(trackingUrl.trim()))return Alert.alert('Invalid tracking link','Enter a secure link beginning with https://.');
+  await updateOrder({shipping_carrier:carrier.trim()||null,tracking_number:tracking.trim()||null,tracking_url:trackingUrl.trim()||null},'Shipping and tracking details saved.');
+ }
+ async function setOrderStatus(status:string){
+  if(!selected)return;
+  if(selected.payment_status!=='paid')return Alert.alert('Payment not confirmed','Order status cannot be advanced until payment is confirmed.');
+  if(status==='dispatched'&&selected.fulfilment_method!=='shipping')return Alert.alert('Not a delivery order','Collection orders cannot be marked as dispatched.');
+  if(status==='ready_for_collection'&&selected.fulfilment_method!=='pickup')return Alert.alert('Not a collection order','Only pickup orders can be marked ready for collection.');
+  Alert.alert('Confirm order update',`Change ${selected.order_number} to ${readable(status)}?`,[{text:'Cancel',style:'cancel'},{text:'Confirm',onPress:()=>void updateOrder({order_status:status,dispatched_at:status==='dispatched'?new Date().toISOString():selected.dispatched_at},'Order status updated.')}]);
  }
  const visibleOrders=useMemo(()=>orders.filter(o=>{
   const matchesFilter=filter==='all'||(filter==='paid'?o.payment_status==='paid':filter==='to-fulfil'?o.payment_status==='paid'&&['processing','ready_for_collection'].includes(o.order_status):o.payment_status===filter);
@@ -103,10 +125,10 @@ export default function App(){
    <TouchableOpacity onPress={()=>setScreen('orders')}><Text style={s.refresh}>‹ Back to orders</Text></TouchableOpacity>
    <Text style={s.title}>{selected?.order_number||'Order details'}</Text>
    {selected&&<>
-    <View style={s.detailCard}><Text style={s.sectionTitle}>Order summary</Text><Text style={s.detailStrong}>{selected.customer_name}</Text><Text style={s.detailText}>{selected.customer_email}</Text>{!!selected.customer_phone&&<Text style={s.detailText}>{selected.customer_phone}</Text>}<Text style={s.detailText}>Placed {new Date(selected.created_at).toLocaleString('en-NZ')}</Text><View style={s.orderMeta}><Text style={s.pill}>{readable(selected.payment_status)}</Text><Text style={s.pill}>{readable(selected.order_status)}</Text></View><Text style={s.detailText}>Fulfilment: {readable(selected.fulfilment_method)}</Text>{!!selected.customer_note&&<Text style={s.detailText}>Customer note: {selected.customer_note}</Text>}</View>
+    <View style={s.detailCard}><Text style={s.sectionTitle}>Order summary</Text><Text style={s.detailStrong}>{selected.customer_name}</Text><Text style={s.detailText}>{selected.customer_email}</Text>{!!selected.customer_phone&&<Text style={s.detailText}>{selected.customer_phone}</Text>}<Text style={s.detailText}>Placed {new Date(selected.created_at).toLocaleString('en-NZ')}</Text><View style={s.orderMeta}><Text style={s.pill}>{readable(selected.payment_status)}</Text><Text style={s.pill}>{readable(selected.order_status)}</Text></View><Text style={s.detailText}>Fulfilment: {readable(selected.fulfilment_method)}</Text>{!!selected.customer_note&&<Text style={s.detailText}>Customer note: {selected.customer_note}</Text>}</View>\n    <View style={s.detailCard}><Text style={s.sectionTitle}>Fulfilment status</Text><Text style={s.detailText}>Payment status is managed by Stripe and is not editable here.</Text>{selected.payment_status==='paid'?<>{(selected.fulfilment_method==='shipping'?[['processing','Processing'],['dispatched','Mark dispatched'],['completed','Completed']]:[['processing','Processing'],['ready_for_collection','Ready for collection'],['completed','Collected / completed']]).map(([value,label])=><TouchableOpacity key={value} style={[s.statusButton,selected.order_status===value&&s.statusSelected]} disabled={busy||selected.order_status===value} onPress={()=>void setOrderStatus(value)}><Text style={[s.statusText,selected.order_status===value&&s.statusTextSelected]}>{label}</Text></TouchableOpacity>)}</>:<Text style={s.warning}>Status changes are locked until Stripe confirms payment.</Text>}</View>
     <View style={s.detailCard}><Text style={s.sectionTitle}>Items</Text>{busy?<ActivityIndicator color="#A64D70"/>:items.length?items.map(item=><View key={item.id} style={s.itemRow}><View style={{flex:1}}><Text style={s.detailStrong}>{item.product_name}</Text><Text style={s.detailText}>{item.product_sku||'No SKU'} · Qty {item.quantity} · {item.weight_grams} g</Text></View><Text style={s.amount}>{money(item.line_total)}</Text></View>):<Text style={s.detailText}>No item details returned.</Text>}</View>
     <View style={s.detailCard}><Text style={s.sectionTitle}>Payment & totals</Text><View style={s.totalRow}><Text style={s.detailText}>Subtotal</Text><Text style={s.detailStrong}>{money(selected.subtotal)}</Text></View><View style={s.totalRow}><Text style={s.detailText}>Shipping</Text><Text style={s.detailStrong}>{money(selected.shipping_cost)}</Text></View><View style={s.totalRow}><Text style={s.detailStrong}>Total (NZD)</Text><Text style={s.amount}>{money(selected.total)}</Text></View></View>
-    {selected.fulfilment_method==='shipping'&&<View style={s.detailCard}><Text style={s.sectionTitle}>Delivery</Text><Text style={s.detailText}>{address?JSON.stringify(address,null,2):'No shipping address recorded.'}</Text>{!!selected.shipping_carrier&&<Text style={s.detailText}>Carrier: {selected.shipping_carrier}</Text>}{!!selected.tracking_number&&<Text style={s.detailText}>Tracking: {selected.tracking_number}</Text>}{!!selected.tracking_url&&<Text style={s.detailText}>Tracking link: {selected.tracking_url}</Text>}{!!selected.dispatched_at&&<Text style={s.detailText}>Dispatched: {new Date(selected.dispatched_at).toLocaleString('en-NZ')}</Text>}</View>}
+    {selected.fulfilment_method==='shipping'&&<View style={s.detailCard}><Text style={s.sectionTitle}>Delivery</Text><Text style={s.detailText}>{address?JSON.stringify(address,null,2):'No shipping address recorded.'}</Text>{!!selected.shipping_carrier&&<Text style={s.detailText}>Carrier: {selected.shipping_carrier}</Text>}{!!selected.tracking_number&&<Text style={s.detailText}>Tracking: {selected.tracking_number}</Text>}{!!selected.tracking_url&&<Text style={s.detailText}>Tracking link: {selected.tracking_url}</Text>}{!!selected.dispatched_at&&<Text style={s.detailText}>Dispatched: {new Date(selected.dispatched_at).toLocaleString('en-NZ')}</Text>}<Text style={s.fieldLabel}>Carrier</Text><TextInput style={s.input} value={carrier} onChangeText={setCarrier} placeholder="Courier / carrier" maxLength={100}/><Text style={s.fieldLabel}>Tracking number</Text><TextInput style={s.input} value={tracking} onChangeText={setTracking} placeholder="Tracking number" maxLength={120}/><Text style={s.fieldLabel}>Tracking URL (https)</Text><TextInput style={s.input} value={trackingUrl} onChangeText={setTrackingUrl} placeholder="https://…" autoCapitalize="none" maxLength={500}/><TouchableOpacity style={s.button} disabled={busy} onPress={()=>void saveShipping()}><Text style={s.buttonText}>{busy?'Saving…':'Save delivery details'}</Text></TouchableOpacity></View>}
    </>}
   </ScrollView>}
  </View>;
@@ -122,5 +144,5 @@ const s=StyleSheet.create({
  orderCard:{backgroundColor:'#fff',padding:15,borderRadius:15,marginBottom:9,borderWidth:1,borderColor:'#F0E4E8'},orderTop:{flexDirection:'row',justifyContent:'space-between',alignItems:'center'},orderNumber:{fontSize:14,fontWeight:'900',color:'#442B35'},amount:{fontSize:13,fontWeight:'900',color:'#A64D70'},customer:{fontSize:12,color:'#765B66',marginTop:6},orderMeta:{flexDirection:'row',flexWrap:'wrap',gap:6,marginTop:8,alignItems:'center'},pill:{fontSize:10,color:'#765B66',backgroundColor:'#F8EDF1',paddingVertical:5,paddingHorizontal:8,borderRadius:8},metaText:{fontSize:10,color:'#987A86'},date:{fontSize:10,color:'#A28B94',marginTop:8},
  moduleCard:{backgroundColor:'#fff',padding:14,borderRadius:14,marginBottom:8,borderWidth:1,borderColor:'#F0E4E8'},moduleTitle:{fontSize:12,fontWeight:'700',color:'#765B66'},warning:{color:'#8B4B5A',backgroundColor:'#F8E8EC',padding:12,borderRadius:12,marginVertical:8,fontSize:12},
  filters:{flexGrow:0,marginBottom:10},filterChip:{paddingHorizontal:12,paddingVertical:9,borderRadius:18,backgroundColor:'#F3E8EC',marginRight:7},filterActive:{backgroundColor:'#A64D70'},filterText:{fontSize:11,fontWeight:'700',color:'#765B66'},filterTextActive:{color:'#fff'},
- detailCard:{backgroundColor:'#fff',padding:15,borderRadius:15,marginTop:10,borderWidth:1,borderColor:'#F0E4E8'},detailStrong:{fontSize:13,fontWeight:'800',color:'#442B35',marginBottom:4},detailText:{fontSize:12,color:'#765B66',lineHeight:19,marginBottom:4},itemRow:{flexDirection:'row',alignItems:'center',paddingVertical:10,borderBottomWidth:1,borderBottomColor:'#F5EBEE'},totalRow:{flexDirection:'row',justifyContent:'space-between',paddingVertical:6}
+ detailCard:{backgroundColor:'#fff',padding:15,borderRadius:15,marginTop:10,borderWidth:1,borderColor:'#F0E4E8'},fieldLabel:{fontSize:11,fontWeight:'800',color:'#765B66',marginTop:7,marginBottom:5},statusButton:{padding:12,borderWidth:1,borderColor:'#E8D6DE',borderRadius:11,marginTop:8,backgroundColor:'#fff'},statusSelected:{backgroundColor:'#F8EDF1',borderColor:'#A64D70'},statusText:{fontSize:12,fontWeight:'700',color:'#765B66'},statusTextSelected:{color:'#A64D70'},detailStrong:{fontSize:13,fontWeight:'800',color:'#442B35',marginBottom:4},detailText:{fontSize:12,color:'#765B66',lineHeight:19,marginBottom:4},itemRow:{flexDirection:'row',alignItems:'center',paddingVertical:10,borderBottomWidth:1,borderBottomColor:'#F5EBEE'},totalRow:{flexDirection:'row',justifyContent:'space-between',paddingVertical:6}
 });
