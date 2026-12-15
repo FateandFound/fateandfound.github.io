@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Fate & Found Admin",
+    "slug": "fate-and-found-admin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "fatefoundadmin",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "nz.co.fateandfound.admin"
+    },
+    "android": {
+      "package": "nz.co.fateandfound.admin"
+    }
+  }
+}
