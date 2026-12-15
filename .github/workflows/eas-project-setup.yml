@@ -2,6 +2,11 @@ name: Initialise Expo projects
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - mobile-apps-development
+    paths:
+      - ".github/workflows/eas-project-setup.yml"
 
 permissions:
   contents: read
