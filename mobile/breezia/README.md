@@ -12,4 +12,4 @@ The native Breezia workspace now supports creating products, editing existing pr
 
 The existing bucket is public for storefront image delivery, limited to 10 MB per image and permits JPG, PNG, WebP and AVIF. Uploads are gated by the existing authenticated `is_fate_found_admin()` storage policy. No storage policy or database change is made by this app work.
 
-Photo uploads use the native photo picker and base64-to-ArrayBuffer conversion required for React Native Storage uploads.
+Photo uploads use the native photo picker and base64-to-ArrayBuffer conversion required for React Native Storage uploads. Expo returns JPEG bytes for this base64 path, so the app stores them with a matching `.jpg` filename and `image/jpeg` content type, regardless of the source photo format.
