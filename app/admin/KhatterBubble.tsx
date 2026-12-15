@@ -32,6 +32,7 @@ export default function KhatterBubble(){
  useEffect(()=>{try{const raw=localStorage.getItem("ff-khatter-bubble-position-v2");if(raw)setPosition(JSON.parse(raw));else setPosition({x:Math.max(8,window.innerWidth-76),y:Math.max(8,window.innerHeight-76)});}catch{setPosition({x:Math.max(8,window.innerWidth-76),y:Math.max(8,window.innerHeight-76)});}},[]);
  useEffect(()=>{if(!supabase)return;let live=true;void supabase.auth.getSession().then(({data})=>{if(live)setUid(data.session?.user.id||"");});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUid(s?.user.id||""));return()=>{live=false;subscription.unsubscribe();};},[]);
  useEffect(()=>{if(!supabase||!uid)return;let live=true;void supabase.from("team_members").select("auth_user_id,email,display_name,is_active").eq("is_active",true).not("auth_user_id","is",null).then(({data,error})=>{if(live&&!error)setMembers((data||[]) as TeamPerson[]);});return()=>{live=false;};},[uid]);
+ useEffect(()=>{const close=()=>setOpen(false);window.addEventListener("ff:open-melissa",close);return()=>window.removeEventListener("ff:open-melissa",close);},[]);
  useEffect(()=>{const handler=(event:Event)=>{const detail=(event as CustomEvent<{targetId:string;kind:"voice"|"video"}>).detail;if(detail?.targetId&&detail?.kind)setCallRequest({targetId:detail.targetId,kind:detail.kind,nonce:Date.now()});};window.addEventListener("khatter:start-call",handler);return()=>window.removeEventListener("khatter:start-call",handler);},[]);
  useEffect(()=>{if(!supabase||!selected||!uid){setCallTargets([]);setCallTarget("");return;}let live=true;void supabase.from("team_conversation_members").select("user_id").eq("conversation_id",selected).not("joined_at","is",null).then(({data,error})=>{if(!live||error)return;const ids=(data||[]).map(row=>row.user_id).filter(id=>id!==uid);const people=members.filter(m=>m.auth_user_id&&ids.includes(m.auth_user_id));setCallTargets(people);setCallTarget(people.length===1?people[0].auth_user_id||"":people[0]?.auth_user_id||"");});return()=>{live=false;};},[selected,uid,members]);
  const loadChats=useCallback(async()=>{
@@ -91,7 +92,7 @@ export default function KhatterBubble(){
    </div>
    <footer><a href="/admin/team/">Open full Khatter</a></footer>
   </section>}
-  <button type="button" className="khatter-global-bubble" style={position?{}:{}} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onClick={()=>{if(!moved.current)setOpen(v=>!v);moved.current=false;}} aria-label="Open Khatter messages"><span>✉</span>{unread>0&&<b>{unread>99?"99+":unread}</b>}</button>
+  <button type="button" className="khatter-global-bubble" style={position?{}:{}} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onClick={()=>{if(!moved.current){setOpen(v=>{const next=!v;if(next)window.dispatchEvent(new Event("ff:open-khatter"));return next;});}moved.current=false;}} aria-label="Open Khatter messages"><span>✉</span>{unread>0&&<b>{unread>99?"99+":unread}</b>}</button>
   <KhatterCalls members={members} uid={uid} request={callRequest} compact />
  </div>;
 }
