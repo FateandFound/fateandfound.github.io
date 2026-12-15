@@ -140,7 +140,6 @@ export default function App() {
     if(shouldPublish && (!form.description.trim()||!form.size.trim()||!form.brand.trim()||(!images.length&&!newPhotos.length))) {
       return setMessage('Before publishing, add a brand, description, size and at least one product photo.');
     }
-    if(form.sale_price) return;
     setBusy(true); setMessage('');
     const uploadedPaths:string[]=[];
     try {
