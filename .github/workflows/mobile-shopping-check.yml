@@ -12,6 +12,10 @@ on:
       - "mobile/**"
       - ".github/workflows/mobile-shopping-check.yml"
 
+concurrency:
+  group: native-mobile-checks-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
