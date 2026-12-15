@@ -22,30 +22,19 @@ export default function AdminDashboard(){
   <section className="admin-dashboard-main">
    <header className="admin-dashboard-top"><div><span className="admin-top-kicker">FATE &amp; FOUND</span><span className="admin-top-divider">/</span><span>QUICK ACCESS</span></div><div style={{display:"flex",alignItems:"center",gap:14}}><a className="text-button" href="/admin/tutorial/">Dashboard tutorial</a><button className="text-button" onClick={signOut}>Sign out</button></div></header>
    <div className="admin-dashboard-content">
-    <section className="admin-active-now"><div className="admin-active-heading"><p className="eyebrow">TEAM PRESENCE</p><h2>Active now</h2></div><div className="admin-active-people">{activePeople.length?activePeople.map(person=><article key={person.user_id}><span className="admin-avatar"><span className={`admin-avatar-mask admin-avatar-${person.avatar_shape}`}>{person.avatar_url?<img src={person.avatar_url} alt={`${person.display_name} profile`}/>:person.display_name.split(/\s+/).map((v:string)=>v[0]).slice(0,2).join("").toUpperCase()}</span><i aria-label="Online"/></span><strong>{person.display_name}</strong></article>):<p>No team members are currently active.</p>}</div></section>
-    <section className="admin-welcome"><div><p className="eyebrow">QUICK ACCESS WORKSPACE</p><h1>{greeting}.<br/><em>Here’s your overview.</em></h1><p>Choose a business area to access the tools you need.</p></div><div className="admin-welcome-mark">F&amp;F</div></section>
+    <section className="admin-welcome"><div><p className="eyebrow">FATE &amp; FOUND / ADMIN WORKSPACE</p><h1>{greeting}.<br/><em>Let’s get things done.</em></h1><p>Your store at a glance. Choose a workspace below or use the sidebar to navigate.</p></div><div className="admin-welcome-mark">F&amp;F</div></section>
     {message&&<p className="admin-message" role="status">{message}</p>}
     <DailyAffirmation />
     <section className="admin-dashboard-shortcuts">
-     <div className="admin-section-heading"><p className="eyebrow">QUICK ACCESS</p><h2>Choose where you want to work</h2></div>
-     <div className="admin-shortcut-grid">
-      <a href="/admin/website-management/"><span>01 / ONLINE STORE</span><strong>Website Management <b>↗</b></strong><small>Manage the online shop, products, customers and website settings.</small></a>
-      <a href="/admin/in-store-management/"><span>02 / PHYSICAL STORE</span><strong>In-store Management <b>↗</b></strong><small>Manage physical stock, clothing intake and in-store operations.</small></a>
-      <a href="/admin/documents/"><span>03 / BUSINESS PRODUCTIVITY</span><strong>Documents &amp; Workspace <b>↗</b></strong><small>Create, edit, organise and share business documents.</small></a>
-      <a href="/admin/finance-tax/"><span>04 / MONEY</span><strong>Finance &amp; Tax <b>↗</b></strong><small>Keep income, expenses, receipts and payout records together.</small></a>
-      <a href="/admin/business-systems/"><span>05 / GOVERNANCE</span><strong>Business Systems <b>↗</b></strong><small>Prepare policies, risk controls, procedures and security reviews.</small></a>
-      <a href="/admin/support-hub/"><span>06 / CUSTOMER CARE</span><strong>Enquiries &amp; Support <b>↗</b></strong><small>Manage customer questions, follow-ups and service procedures.</small></a>
-      <a href="/admin/team-hub/"><span>07 / PEOPLE</span><strong>Team &amp; Administration <b>↗</b></strong><small>Manage team access, account settings and administration.</small></a>
-      <a href="/admin/shipping-fulfilment/"><span>08 / DISPATCH</span><strong>Shipping &amp; Fulfilment <b>↗</b></strong><small>Manage postage, labels, dispatch and delivery.</small></a>
-      <a href="/admin/marketing-hub/"><span>09 / CUSTOMERS</span><strong>Marketing <b>↗</b></strong><small>Manage newsletters and customer communications.</small></a>
-      <a href="/admin/reports-hub/"><span>10 / PERFORMANCE</span><strong>Reports &amp; Analytics <b>↗</b></strong><small>Review sales, stock and business performance.</small></a>
+     <div className="admin-section-heading"><p className="eyebrow">YOUR WORKSPACE</p><h2>Pick up where you need to</h2><p className="admin-home-hint">Four main destinations. Everything else is organised in the sidebar.</p></div>
+     <div className="admin-shortcut-grid admin-home-grid">
+      <a href="/admin/products/"><span>01 / INVENTORY</span><strong>Product Inventory <b>↗</b></strong><small>Upload, edit and manage clothing listings and stock.</small></a>
+      <a href="/admin/website-management/"><span>02 / ONLINE STORE</span><strong>Website Management <b>↗</b></strong><small>Manage your storefront, customers and website settings.</small></a>
+      <a href="/admin/social-media-studio/"><span>03 / CONTENT</span><strong>Social Media Studio <b>↗</b></strong><small>Plan, organise and prepare content for your social channels.</small></a>
+      <a href="/admin/daily-operations/"><span>04 / DAILY WORK</span><strong>Daily Operations <b>↗</b></strong><small>Open your daily operations overview and work through key tasks.</small></a>
      </div>
     </section>
-    <section className="admin-dashboard-operations-entry" aria-label="Daily operations">
-     <a className="admin-operations-button" href="/admin/daily-operations/">
-      <span>Daily Operations Overview</span><b aria-hidden="true">↗</b>
-     </a>
-    </section>
+    <section className="admin-active-now admin-home-presence"><div className="admin-active-heading"><p className="eyebrow">TEAM PRESENCE</p><h2>Active now <span>{activePeople.length}</span></h2></div><div className="admin-active-people">{activePeople.length?activePeople.map(person=><article key={person.user_id}><span className="admin-avatar"><span className={`admin-avatar-mask admin-avatar-${person.avatar_shape}`}>{person.avatar_url?<img src={person.avatar_url} alt={`${person.display_name} profile`}/>:person.display_name.split(/\\s+/).map((v:string)=>v[0]).slice(0,2).join("").toUpperCase()}</span><i aria-label="Online"/></span><strong>{person.display_name}</strong></article>):<p>No team members are currently active.</p>}</div></section>
     <footer className="admin-dashboard-foot">FATE &amp; FOUND · PRIVATE ADMINISTRATION</footer>
    </div>
   </section>
