@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Fate & Found",
+    "slug": "fate-and-found-shopping",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "fateandfound",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "nz.co.fateandfound.shopping"
+    },
+    "android": {
+      "package": "nz.co.fateandfound.shopping",
+      "adaptiveIcon": {
+        "backgroundColor": "#F7E8EE"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "[SET_UP_EAS_PROJECT_ID]"
+      }
+    }
+  }
+}
