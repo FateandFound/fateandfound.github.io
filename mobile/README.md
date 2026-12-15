@@ -1,14 +1,16 @@
 # Fate & Found native apps
 
-Three separately configured Expo / React Native apps are kept isolated from the production website.
+Three separate Expo / React Native projects are maintained on the `mobile-apps-development` branch and kept isolated from the production website.
 
 - `shopping/` — public customer shopping app.
-- `admin/` — private Main Admin app, gated by the existing `is_fate_found_admin()` Supabase RPC.
-- `breezia/` — separate product inventory app, gated by the same existing admin authorization check.
+- `admin/` — private Main Admin operations app, gated by the existing `is_fate_found_admin()` Supabase RPC.
+- `breezia/` — private product inventory app, gated by the same existing admin authorization check.
 
-All three currently share the existing Supabase project. Each app needs `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` set in its build environment. Never use a Supabase secret/service-role key in a mobile app.
+## Shared configuration
+Each app needs `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in its build environment. Never place a Supabase secret/service-role key, Stripe secret or other server credential in a mobile bundle.
 
-Run checks from each app directory:
+## Validation
+Run these commands from each app directory:
 
 ```sh
 npm install
@@ -17,4 +19,14 @@ npm run typecheck
 npx expo export --platform all
 ```
 
-The GitHub Actions workflow runs these checks for all three apps. No app-store build or release has been created yet. Configure an Expo EAS project and the Apple / Google developer accounts before producing store submissions.
+GitHub Actions runs the checks for all three apps on changes to `mobile/**`. The latest confirmed run passed all three matrix jobs, including TypeScript checks and native exports.
+
+## Release readiness
+- App identifiers and EAS preview / production profiles are configured.
+- Customer sign-up email redirect must be added in Supabase Auth: `fateandfound://auth/callback`.
+- Expo/EAS account linking and project IDs are not yet configured.
+- Apple and Google developer account authorisation, signing credentials and store submission access are required.
+- Store icons, screenshots, final privacy disclosures, support / privacy URLs, listing metadata and real-device QA must be completed.
+- Shopping is intended for public store distribution. Main Admin and Breezia should use private / restricted distribution because they expose business operations and inventory tools.
+
+A successful Expo export is a validation artifact, not an installable IPA / AAB and not an app-store publication. Do not merge this branch into `main` or deploy to the live website without explicit approval.
