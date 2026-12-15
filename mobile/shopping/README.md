@@ -22,3 +22,9 @@ Separate Expo / React Native native-app project. It lives under `mobile/shopping
 4. Configure EAS build profiles, app icons, screenshots, store metadata and release signing.
 
 Do not place service-role keys, Stripe secret keys or other server secrets in this app. Do not make checkout calls directly to Stripe from the client.
+
+## Required Supabase Auth redirect
+
+Before testing account registration on a device, add `fateandfound://auth/callback` to Supabase Dashboard → Authentication → URL Configuration → Additional Redirect URLs. The app handles the PKCE callback and restores the verified session. The app's custom URL scheme is configured in `app.json`.
+
+The app currently starts the existing hosted Stripe Checkout Session from the `create-order` Edge Function. The checkout function remains server-side and retains the existing live Stripe secret.
