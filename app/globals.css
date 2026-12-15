@@ -4378,3 +4378,48 @@
 @media(prefers-reduced-motion:reduce){
   .admin-dashboard-content .admin-home-grid>a{transition:none!important}
 }
+
+
+/* Assistant launchers: keep Melissa on the left and Khatter on the right. */
+.melissa-assistant-widget{
+  left:22px!important;
+  right:auto!important;
+  bottom:24px!important;
+  z-index:11000;
+}
+.melissa-assistant-panel{
+  left:0!important;
+  right:auto!important;
+  bottom:66px!important;
+  max-height:calc(100dvh - 112px);
+}
+.khatter-global-widget{z-index:12000}
+.khatter-global-panel{
+  left:auto!important;
+  right:16px!important;
+  bottom:88px!important;
+}
+@media(max-width:760px){
+  .melissa-assistant-widget{
+    left:12px!important;
+    right:auto!important;
+    bottom:max(12px,env(safe-area-inset-bottom))!important;
+  }
+  .melissa-assistant-panel{
+    left:0!important;
+    right:auto!important;
+    bottom:62px!important;
+    width:min(360px,calc(100vw - 24px))!important;
+    height:min(520px,calc(100dvh - 105px))!important;
+  }
+  .khatter-global-panel{
+    left:auto!important;
+    right:8px!important;
+    bottom:76px!important;
+    width:calc(100vw - 16px)!important;
+    height:min(620px,calc(100dvh - 92px))!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .melissa-assistant-widget,.khatter-global-widget{scroll-behavior:auto}
+}
