@@ -16,6 +16,11 @@
         "backgroundColor": "#F7E8EE"
       }
     },
-    "owner": "fateandfound"
+    "owner": "fateandfound",
+    "extra": {
+      "eas": {
+        "projectId": "cc7e5cbc-90a2-4fdc-b9fa-25413aaca764"
+      }
+    }
   }
 }
