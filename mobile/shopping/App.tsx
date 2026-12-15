@@ -12,6 +12,8 @@ import {
   View,
 } from 'react-native';
 import { supabase } from './lib/supabase';
+import Account from './components/Account';
+import Checkout from './components/Checkout';
 
 type Product = {
   id: string;
@@ -25,7 +27,7 @@ type Product = {
   images: string[] | null;
 };
 
-type Tab = 'shop' | 'bag' | 'account';
+type Tab = 'shop' | 'bag' | 'account' | 'checkout';
 
 const money = (amount: number) =>
   new Intl.NumberFormat('en-NZ', { style: 'currency', currency: 'NZD' }).format(amount);
@@ -145,6 +147,8 @@ export default function App() {
             />
           )}
         </>
+      ) : tab === 'checkout' ? (
+        <Checkout items={bag} onBack={() => setTab('bag')} onPaidRedirect={() => setTab('bag')} />
       ) : tab === 'bag' ? (
         <View style={styles.page}>
           <Text style={styles.pageTitle}>Your bag</Text>
@@ -158,19 +162,16 @@ export default function App() {
                 </View>
               ))}
               <Text style={styles.total}>Subtotal · {money(bag.reduce((sum, item) => sum + Number(item.price || 0), 0))}</Text>
-              <Text style={styles.notice}>Checkout will be connected to Fate & Found's existing secure Stripe checkout in the next build step.</Text>
+              <TouchableOpacity style={styles.primaryButton} onPress={() => setTab('checkout')}><Text style={styles.primaryButtonText}>Continue to checkout</Text></TouchableOpacity>
             </>
           )}
           <TouchableOpacity style={styles.secondaryButton} onPress={() => setTab('shop')}><Text style={styles.secondaryButtonText}>Continue shopping</Text></TouchableOpacity>
         </View>
       ) : (
-        <View style={styles.page}>
-          <Text style={styles.pageTitle}>Your account</Text>
-          <Text style={styles.empty}>Sign-in, order history and saved details will be added in the account build step.</Text>
-        </View>
+        <Account />
       )}
 
-      {!selected && (
+      {!selected && tab !== 'checkout' && (
         <View style={styles.tabs}>
           {(['shop', 'bag', 'account'] as Tab[]).map((item) => (
             <TouchableOpacity key={item} style={styles.tab} onPress={() => setTab(item)}>
