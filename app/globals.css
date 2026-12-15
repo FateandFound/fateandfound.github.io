@@ -3983,3 +3983,38 @@
  .site-shell .product-modal-copy dl{margin:4px 0}
  .site-shell .product-modal-backdrop{padding:10px;align-items:start}
 }
+
+
+/* Admin workspace: spacing, containment, transitions and motion consistency. */
+.admin-shared-shell{display:grid;grid-template-columns:minmax(220px,258px) minmax(0,1fr);width:100%;min-height:100vh;align-items:stretch}
+.admin-shared-sidebar{position:sticky;top:0;align-self:start;z-index:30;min-width:0;max-height:100vh;overflow-y:auto}
+.admin-shared-content{min-width:0;width:100%;max-width:100%;overflow-x:clip;isolation:isolate}
+.admin-shared-content>*{min-width:0;max-width:100%}
+.admin-shared-content .admin-page,.admin-shared-content .admin-sector-page{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.admin-shared-content :is(.admin-sector-grid,.admin-shortcut-grid,.admin-dashboard-grid,.admin-stats-grid,.admin-card-grid,.admin-form-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));min-width:0}
+.admin-shared-content :is(section,article,form,fieldset,header,footer,nav){min-width:0}
+.admin-shared-content :is(input,select,textarea){min-width:0;max-width:100%;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.admin-shared-content :is(input,select,textarea):focus-visible{outline:0;border-color:#bd8992;box-shadow:0 0 0 3px rgba(189,137,146,.16)}
+.admin-shared-content :is(button,a,[role="button"]){-webkit-tap-highlight-color:transparent}
+.admin-shared-content :is(button,a.button,[role="button"]){transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .24s ease,transform .24s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+.admin-shared-content :is(button,a.button,[role="button"]):active{transform:translateY(1px) scale(.99)}
+.admin-shared-content :is(table,[role="table"]){max-width:100%}
+.admin-shared-content :is(.table-wrap,.table-scroll,.admin-table-wrap,.overflow-x-auto){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.admin-shared-content :is(.admin-sector-card,.admin-shortcut-grid>a,.admin-card,.dashboard-card){min-width:0;overflow-wrap:anywhere}
+.admin-shared-content :is(details,dialog,[role="dialog"],.modal,.admin-modal){max-width:min(100%,100vw)}
+.admin-shared-content details>summary{cursor:pointer}
+.admin-shared-content :is(.admin-sector-page,.admin-page){animation:ff-admin-page-enter .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ff-admin-page-enter{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.admin-shared-sidebar nav a{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease}
+.admin-shared-sidebar nav a:focus-visible,.admin-shared-store-link:focus-visible{outline:2px solid #a56e7a;outline-offset:3px}
+@media(max-width:1050px){.admin-shared-shell{grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:760px){
+ .admin-shared-shell{display:block;min-height:100vh}
+ .admin-shared-sidebar{position:relative;top:auto;max-height:none;overflow:visible}
+ .admin-shared-content{width:100%;overflow-x:clip}
+ .admin-shared-content .admin-page,.admin-shared-content .admin-sector-page{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
+}
+@media(prefers-reduced-motion:reduce){
+ .admin-shared-content :is(.admin-sector-page,.admin-page){animation:none!important}
+ .admin-shared-content *, .admin-shared-sidebar *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}

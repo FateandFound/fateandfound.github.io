@@ -83,5 +83,5 @@ export default function AdminLayout({children}:{children:ReactNode}){
   void client.auth.getSession().then(({data})=>{if(data.session?.user)start(data.session.user.id,data.session.user.email||"");});
   return()=>{alive=false;stop();subscription.unsubscribe();heartbeatSubscription.unsubscribe();};
  },[]);
- return <>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content">{children}</div></div>:children}{adminAllowed&&<><KhatterBubble /><MelissaAssistant /></>}</>;
+ return <>{adminAllowed?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content" key={normalizedPath}>{children}</div></div>:children}{adminAllowed&&<><KhatterBubble /><MelissaAssistant /></>}</>;
 }
