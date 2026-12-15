@@ -33,7 +33,7 @@ export default function Account() {
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
-      options: { data: { full_name: name.trim() } },
+      options: { data: { full_name: name.trim() }, emailRedirectTo: 'fateandfound://auth/callback' },
     });
     setBusy(false);
     if (error) Alert.alert('Account could not be created', error.message);
