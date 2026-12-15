@@ -19,7 +19,7 @@ npm run typecheck
 npx expo export --platform all
 ```
 
-GitHub Actions runs the checks for all three apps on changes to `mobile/**`. The latest confirmed run passed all three matrix jobs, including TypeScript checks and native exports.
+GitHub Actions runs the checks for all three apps on changes to `mobile/**`. The latest confirmed run [49662384740](https://github.com/FateandFound/fateandfound.github.io/actions/runs/49662384740) passed all three matrix jobs, including dependency installation, Expo package compatibility checks, TypeScript checks and native exports.
 
 ## Release readiness
 - App identifiers and EAS preview / production profiles are configured.
