@@ -1,15 +1,23 @@
-# Breezia
+# Breezia (iOS + Android)
 
-Separate pastel-blue native inventory app for iOS and Android. It authenticates through the existing Supabase Auth project, verifies the existing Fate & Found admin permission, and reads the live products inventory.
+Separate pastel-blue native inventory app for iOS and Android. It uses the existing Supabase Auth project and checks the existing `is_fate_found_admin()` permission before showing inventory.
 
-This foundation currently includes search and inventory viewing. Product creation, photo uploads, editing, publishing, and the existing Breezia-specific permissions issue still need implementation and validation.
+## Implemented
+- Admin sign-in and sign-out.
+- Live product inventory, search, available / sold counts and sold-product filter.
+- Create and edit product records.
+- Multi-photo selection and upload to the existing `product-images` bucket.
+- Draft / publish, featured status, stock status and quantity.
+- Condition, size, brand, category, description, price and shipping weight.
+- SEO title / description suggestions, tags and search keywords.
+- Existing database SKU generation is preserved; the app does not write acquisition cost or invent barcodes.
+- Failed product saves attempt to clean up newly uploaded image files.
 
-Configure the two public Supabase environment variables from `.env.example`. Do not put secret keys in the app.
+## Photo handling
+The existing bucket is public for storefront image delivery, limited to 10 MB per image and permits JPG, PNG, WebP and AVIF. Uploads require the existing authenticated admin storage policy. Expo's base64 picker path returns JPEG bytes, so the app stores those bytes with a matching `.jpg` filename and `image/jpeg` content type.
 
-## Product management
+## Configure
+Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the project configuration. The app uses only the public publishable key; never place service-role credentials in the client.
 
-The native Breezia workspace now supports creating products, editing existing products, selecting multiple product photos, uploading to the existing public `product-images` bucket, draft/publish state, featured status, stock status and quantity, shipping weight, condition, SEO fields, tags and search keywords. SKU is intentionally left to the existing database default; the app does not set acquisition cost or generate a barcode.
-
-The existing bucket is public for storefront image delivery, limited to 10 MB per image and permits JPG, PNG, WebP and AVIF. Uploads are gated by the existing authenticated `is_fate_found_admin()` storage policy. No storage policy or database change is made by this app work.
-
-Photo uploads use the native photo picker and base64-to-ArrayBuffer conversion required for React Native Storage uploads. Expo returns JPEG bytes for this base64 path, so the app stores them with a matching `.jpg` filename and `image/jpeg` content type, regardless of the source photo format.
+## Build and release
+Internal preview and production EAS profiles are present. A linked Expo/EAS account, EAS project ID, Apple / Google signing credentials, store metadata and device testing remain necessary for installable release builds. Expo export passing alone does not create an App Store or Google Play binary.
