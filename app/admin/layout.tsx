@@ -62,7 +62,7 @@ function AdminSidebar(){
     if(group.label==="HOME")return <section className="admin-sidebar-group" key={group.label}>
      <p className="admin-shared-label">{group.label}</p>{links}
     </section>;
-    return <details className="admin-sidebar-group admin-sidebar-dropdown" key={group.label} defaultOpen={activeGroup}>
+    return <details className="admin-sidebar-group admin-sidebar-dropdown" key={group.label} open={activeGroup}>
      <summary className="admin-sidebar-dropdown-trigger"><span>{group.label}</span><span className="admin-sidebar-chevron" aria-hidden="true">⌄</span></summary>
      {links}
     </details>;
