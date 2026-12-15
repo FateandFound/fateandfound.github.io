@@ -41,14 +41,16 @@ const routeGroups:Record<string,string[]>={
 };
 function AdminSidebar(){
  const pathname=usePathname()||"/admin/";
+ const [mobileOpen,setMobileOpen]=useState(false);
+ useEffect(()=>{setMobileOpen(false);},[pathname]);
  const currentPath=pathname.endsWith("/")?pathname:pathname+"/";
  const allLinks=workspaceGroups.flatMap(group=>group.items);
  const exact=allLinks.find(link=>link.href!=="/admin/"&&currentPath.startsWith(link.href));
  const grouped=allLinks.find(link=>link.href!=="/admin/"&&routeGroups[link.href]?.some(route=>currentPath.startsWith(route)));
  const activeHref=exact?.href||grouped?.href||(currentPath==="/admin/"?"/admin/":undefined);
- return <aside className="admin-shared-sidebar">
-  <a className="admin-shared-brand" href="/admin/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a>
-  <nav className="admin-sidebar-navigation" aria-label="Dashboard workspace">
+ return <aside className={`admin-shared-sidebar${mobileOpen?" mobile-menu-open":""}`}>
+  <div className="admin-mobile-sidebar-bar"><a className="admin-shared-brand" href="/admin/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a><button type="button" className="admin-mobile-menu-toggle" aria-expanded={mobileOpen} aria-controls="admin-mobile-navigation" onClick={()=>setMobileOpen(value=>!value)}><span>{mobileOpen?"Close":"Menu"}</span><span aria-hidden="true">{mobileOpen?"×":"☰"}</span></button></div>
+  <nav id="admin-mobile-navigation" className="admin-sidebar-navigation" aria-label="Dashboard workspace" onClick={event=>{if((event.target as HTMLElement).closest("a"))setMobileOpen(false);}}>
    {workspaceGroups.map(group=>{
     const activeGroup=group.items.some(link=>activeHref===link.href);
     const links=<div className="admin-sidebar-group-links">
