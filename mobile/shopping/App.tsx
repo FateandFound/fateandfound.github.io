@@ -40,7 +40,8 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<Product | null>(null);
   const [bag, setBag] = useState<Product[]>([]);
-  const [bagReady, setBagReady] = useState(false);
+  const [savedBagIds, setSavedBagIds] = useState<string[] | null>(null);
+  const [bagHydrated, setBagHydrated] = useState(false);
   const [tab, setTab] = useState<Tab>('shop');
 
   const loadProducts = useCallback(async () => {
@@ -65,18 +66,24 @@ export default function App() {
 
   useEffect(() => {
     AsyncStorage.getItem('fate-found-shopping-bag').then((saved) => {
-      if (saved) {
-        const ids = JSON.parse(saved) as string[];
-        setBag(products => products.filter(product => ids.includes(product.id)));
-      }
-    }).catch(() => undefined).finally(() => setBagReady(true));
+      const ids = saved ? JSON.parse(saved) as string[] : [];
+      setSavedBagIds(ids);
+    }).catch(() => setSavedBagIds([]));
   }, []);
 
   useEffect(() => {
-    if (bagReady) {
+    if (!loading && !error && savedBagIds !== null) {
+      setBag(products.filter(product => savedBagIds.includes(product.id)));
+      setBagHydrated(true);
+      setSavedBagIds(null);
+    }
+  }, [products, loading, error, savedBagIds]);
+
+  useEffect(() => {
+    if (bagHydrated) {
       AsyncStorage.setItem('fate-found-shopping-bag', JSON.stringify(bag.map(item => item.id))).catch(() => undefined);
     }
-  }, [bag, bagReady]);
+  }, [bag, bagHydrated]);
 
   const filtered = products.filter((product) =>
     [product.name, product.brand, product.category, product.size]
