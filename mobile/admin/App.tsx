@@ -109,6 +109,7 @@ const s=StyleSheet.create({
  pill:{fontSize:10,color:'#765B66',backgroundColor:'#F8EDF1',paddingVertical:5,paddingHorizontal:8,borderRadius:8,textTransform:'capitalize'},
  metaText:{fontSize:10,color:'#987A86',textTransform:'capitalize'},
  date:{fontSize:10,color:'#A28B94',marginTop:9},
+ card:{backgroundColor:'#fff',padding:16,borderRadius:16,marginBottom:10,borderWidth:1,borderColor:'#F0E4E8'},
  moduleCard:{backgroundColor:'#fff',padding:16,borderRadius:16,marginBottom:10,borderWidth:1,borderColor:'#F0E4E8'},
  moduleTitle:{fontSize:16,fontWeight:'800',color:'#442B35',marginBottom:4},
  coming:{fontSize:10,color:'#A28B94',fontStyle:'italic'},
