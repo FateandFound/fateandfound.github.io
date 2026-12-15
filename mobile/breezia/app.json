@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Breezia",
+    "slug": "fate-and-found-breezia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "breezia",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "nz.co.fateandfound.breezia"
+    },
+    "android": {
+      "package": "nz.co.fateandfound.breezia"
+    }
+  }
+}
