@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   ActivityIndicator,
   FlatList,
@@ -39,6 +40,7 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<Product | null>(null);
   const [bag, setBag] = useState<Product[]>([]);
+  const [bagReady, setBagReady] = useState(false);
   const [tab, setTab] = useState<Tab>('shop');
 
   const loadProducts = useCallback(async () => {
@@ -48,6 +50,7 @@ export default function App() {
       .from('products')
       .select('id,name,description,price,category,brand,size,condition,images')
       .eq('is_published', true)
+      .eq('stock_status', 'available')
       .is('archived_at', null)
       .order('created_at', { ascending: false });
 
@@ -59,6 +62,21 @@ export default function App() {
   useEffect(() => {
     loadProducts();
   }, [loadProducts]);
+
+  useEffect(() => {
+    AsyncStorage.getItem('fate-found-shopping-bag').then((saved) => {
+      if (saved) {
+        const ids = JSON.parse(saved) as string[];
+        setBag(products => products.filter(product => ids.includes(product.id)));
+      }
+    }).catch(() => undefined).finally(() => setBagReady(true));
+  }, []);
+
+  useEffect(() => {
+    if (bagReady) {
+      AsyncStorage.setItem('fate-found-shopping-bag', JSON.stringify(bag.map(item => item.id))).catch(() => undefined);
+    }
+  }, [bag, bagReady]);
 
   const filtered = products.filter((product) =>
     [product.name, product.brand, product.category, product.size]
