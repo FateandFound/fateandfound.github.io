@@ -72,6 +72,6 @@ These notes are not a final legal privacy policy or a completed platform disclos
 
 ## Current verification
 
-Latest confirmed GitHub Actions run: [Native mobile app checks](https://github.com/FateandFound/fateandfound.github.io/actions/runs/49660635334) — Shopping, Admin and Breezia all passed TypeScript validation and Expo export.
+Latest confirmed GitHub Actions run: [Native mobile app checks](https://github.com/FateandFound/fateandfound.github.io/actions/runs/49662384740) — Shopping, Admin and Breezia all passed dependency installation, Expo package compatibility checks, TypeScript validation and Expo native export. Validated commit: `ff7b42dac28950f2d7d735f072b27ffdf8d07ac9`.
 
 A successful Expo export does not create an installable signed IPA/AAB and does not publish an app. Store publication remains blocked on account authorisation, signing, required assets/disclosures, device QA and platform review.
