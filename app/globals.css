@@ -4218,3 +4218,20 @@
   .admin-sidebar-navigation{grid-template-columns:minmax(0,1fr)}
   .admin-sidebar-group:first-child{grid-column:auto}
 }
+
+/* Collapsible groups in the shared admin sidebar */
+.admin-sidebar-dropdown{gap:4px}
+.admin-sidebar-dropdown>.admin-sidebar-dropdown-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;margin:0;padding:4px 10px;border:0;border-radius:9px;background:transparent;color:#a18b86;cursor:pointer;list-style:none;font-size:8px;font-weight:700;letter-spacing:.16em;line-height:1.4;text-align:left;transition:background .2s ease,color .2s ease}
+.admin-sidebar-dropdown>.admin-sidebar-dropdown-trigger::-webkit-details-marker{display:none}
+.admin-sidebar-dropdown>.admin-sidebar-dropdown-trigger::marker{content:""}
+.admin-sidebar-dropdown>.admin-sidebar-dropdown-trigger:hover{background:#f8f0ee;color:#76515b}
+.admin-sidebar-chevron{flex:0 0 auto;font-size:15px;line-height:1;letter-spacing:0;transform:rotate(-90deg);transition:transform .22s ease}
+.admin-sidebar-dropdown[open]>.admin-sidebar-dropdown-trigger .admin-sidebar-chevron{transform:rotate(0)}
+.admin-sidebar-dropdown>.admin-sidebar-group-links{padding:2px 0 5px;animation:adminSidebarDropIn .2s ease both}
+@keyframes adminSidebarDropIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .admin-sidebar-dropdown{min-width:150px;max-width:210px}
+ .admin-sidebar-dropdown>.admin-sidebar-dropdown-trigger{min-height:34px;padding:4px 9px}
+ .admin-sidebar-dropdown>.admin-sidebar-group-links{min-width:180px;padding:2px 0 5px}
+}
+@media(prefers-reduced-motion:reduce){.admin-sidebar-chevron,.admin-sidebar-dropdown>.admin-sidebar-dropdown-trigger{transition:none}.admin-sidebar-dropdown>.admin-sidebar-group-links{animation:none}}
