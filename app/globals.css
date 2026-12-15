@@ -4380,16 +4380,16 @@
 }
 
 
-/* Assistant launchers: keep Melissa on the left and Khatter on the right. */
+/* Assistant launchers: keep Melissa on the right on desktop; mobile overrides below keep her on the left. */
 .melissa-assistant-widget{
-  left:22px!important;
-  right:auto!important;
+  right:22px!important;
+  left:auto!important;
   bottom:24px!important;
   z-index:11000;
 }
 .melissa-assistant-panel{
-  left:0!important;
-  right:auto!important;
+  right:0!important;
+  left:auto!important;
   bottom:66px!important;
   max-height:calc(100dvh - 112px);
 }
