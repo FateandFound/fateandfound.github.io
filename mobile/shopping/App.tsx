@@ -4,6 +4,7 @@ import {
   ActivityIndicator,
   FlatList,
   Image,
+  Linking,
   SafeAreaView,
   StatusBar,
   StyleSheet,
@@ -63,6 +64,32 @@ export default function App() {
   useEffect(() => {
     loadProducts();
   }, [loadProducts]);
+
+  useEffect(() => {
+    const handleAuthUrl = async (url: string) => {
+      try {
+        const parsed = new URL(url);
+        const code = parsed.searchParams.get('code');
+        if (code) {
+          const { error } = await supabase.auth.exchangeCodeForSession(code);
+          if (error) console.warn('Could not complete email verification:', error.message);
+          return;
+        }
+        const params = new URLSearchParams(parsed.hash.replace(/^#/, ''));
+        const accessToken = params.get('access_token');
+        const refreshToken = params.get('refresh_token');
+        if (accessToken && refreshToken) {
+          const { error } = await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+          if (error) console.warn('Could not restore the verified session:', error.message);
+        }
+      } catch (error) {
+        console.warn('Invalid authentication callback URL:', error);
+      }
+    };
+    Linking.getInitialURL().then((url) => { if (url) void handleAuthUrl(url); });
+    const subscription = Linking.addEventListener('url', ({ url }) => { void handleAuthUrl(url); });
+    return () => subscription.remove();
+  }, []);
 
   useEffect(() => {
     AsyncStorage.getItem('fate-found-shopping-bag').then((saved) => {
