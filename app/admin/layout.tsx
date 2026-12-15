@@ -6,19 +6,26 @@ import {supabase} from "@/lib/supabase";
 import KhatterBubble from "./KhatterBubble";
 import MelissaAssistant from "./MelissaAssistant";
 
-const workspaceLinks=[
- {label:"Quick Access",href:"/admin/",icon:"⌂"},
-
- {label:"Website Management",href:"/admin/website-management/",icon:"◎"},
- {label:"In-store Management",href:"/admin/in-store-management/",icon:"▣"},
- {label:"Finance & Tax",href:"/admin/finance-tax/",icon:"＄"},
- {label:"Business Systems",href:"/admin/business-systems/",icon:"◇"},
- {label:"Shipping & Fulfilment",href:"/admin/shipping-fulfilment/",icon:"↗"},
- {label:"Sellers & Swaps",href:"/admin/sellers-swaps-hub/",icon:"⇄"},
- {label:"Social Media Studio",href:"/admin/social-media-studio/",icon:"◎"},
- {label:"Reports & Analytics",href:"/admin/reports-hub/",icon:"▥"},
- {label:"Team & Administration",href:"/admin/team-hub/",icon:"♙"},
- {label:"Enquiries & Support",href:"/admin/support-hub/",icon:"✉"}
+const workspaceGroups=[
+ {label:"HOME",items:[{label:"Quick Access",href:"/admin/",icon:"⌂"}]},
+ {label:"STORE",items:[
+  {label:"Website Management",href:"/admin/website-management/",icon:"◎"},
+  {label:"In-store Management",href:"/admin/in-store-management/",icon:"▣"}
+ ]},
+ {label:"OPERATIONS",items:[
+  {label:"Shipping & Fulfilment",href:"/admin/shipping-fulfilment/",icon:"↗"},
+  {label:"Finance & Tax",href:"/admin/finance-tax/",icon:"＄"},
+  {label:"Sellers & Swaps",href:"/admin/sellers-swaps-hub/",icon:"⇄"}
+ ]},
+ {label:"GROWTH & INSIGHTS",items:[
+  {label:"Social Media Studio",href:"/admin/social-media-studio/",icon:"✳"},
+  {label:"Reports & Analytics",href:"/admin/reports-hub/",icon:"▥"}
+ ]},
+ {label:"ADMINISTRATION",items:[
+  {label:"Business Systems",href:"/admin/business-systems/",icon:"◇"},
+  {label:"Team & Administration",href:"/admin/team-hub/",icon:"♙"},
+  {label:"Enquiries & Support",href:"/admin/support-hub/",icon:"✉"}
+ ]}
 ];
 const routeGroups:Record<string,string[]>={
  "/admin/website-management/":["/admin/products/","/admin/orders/","/admin/customers/","/admin/returns/","/admin/reviews/","/admin/guides/","/admin/experience/","/admin/newsletter/","/admin/style-archive/","/admin/enquiries/"],
@@ -35,19 +42,26 @@ const routeGroups:Record<string,string[]>={
 function AdminSidebar(){
  const pathname=usePathname()||"/admin/";
  const currentPath=pathname.endsWith("/")?pathname:pathname+"/";
+ const allLinks=workspaceGroups.flatMap(group=>group.items);
+ const exact=allLinks.find(link=>link.href!=="/admin/"&&currentPath.startsWith(link.href));
+ const grouped=allLinks.find(link=>link.href!=="/admin/"&&routeGroups[link.href]?.some(route=>currentPath.startsWith(route)));
+ const activeHref=exact?.href||grouped?.href||(currentPath==="/admin/"?"/admin/":undefined);
  return <aside className="admin-shared-sidebar">
   <a className="admin-shared-brand" href="/admin/"><span>F&amp;F</span><strong>Fate &amp; Found</strong></a>
-  <p className="admin-shared-label">WORKSPACE</p>
-  <nav aria-label="Dashboard workspace">
-   {workspaceLinks.map(link=>{
-    const active=currentPath===link.href||(link.href!=="/admin/"&&(currentPath.startsWith(link.href)||routeGroups[link.href]?.some(route=>currentPath.startsWith(route))));
-    return <span className="admin-shared-nav-item" key={link.href}>
-     {link.label==="Team & Administration"&&<span className="admin-shared-divider" aria-hidden="true"/>}
-     <a href={link.href} className={active?"active":""} aria-current={active?"page":undefined}><span>{link.icon}</span>{link.label}</a>
-    </span>;
-   })}
+  <nav className="admin-sidebar-navigation" aria-label="Dashboard workspace">
+   {workspaceGroups.map(group=><section className="admin-sidebar-group" key={group.label}>
+    <p className="admin-shared-label">{group.label}</p>
+    <div className="admin-sidebar-group-links">
+     {group.items.map(link=>{
+      const active=activeHref===link.href;
+      return <a key={link.href} href={link.href} className={active?"active":""} aria-current={active?"page":undefined}>
+       <span className="admin-sidebar-icon" aria-hidden="true">{link.icon}</span><span className="admin-sidebar-link-label">{link.label}</span>
+      </a>;
+     })}
+    </div>
+   </section>)}
   </nav>
-  <a className="admin-shared-store-link" href="/">View storefront ↗</a>
+  <a className="admin-shared-store-link" href="/">View storefront <span aria-hidden="true">↗</span></a>
  </aside>;
 }
 export default function AdminLayout({children}:{children:ReactNode}){
