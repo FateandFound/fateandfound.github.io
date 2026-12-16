@@ -4891,3 +4891,14 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .admin-shell .text-emerald-600,.dashboard-shell .text-emerald-600,.breezia-shell .text-emerald-600{color:var(--ff-green)}
 .admin-shell .text-blue-600,.dashboard-shell .text-blue-600,.breezia-shell .text-blue-600{color:var(--ff-blue)}
 @media(prefers-reduced-motion:reduce){.site-shell a,.guides-page a,.style-archive-page a,.customer-account-page a,.shopping-bag-page a,.policy-page a{transition:none}}
+
+
+/* Full-site layered colour atmosphere — blush, peach and apricot lead, with soft colour shifts. */
+body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:has(.customer-account-page),body:has(.shopping-bag-page),body:has(.policy-page),body:has(.admin-shared-shell),body:has(.admin-login),body:has(.breezia-page){background:#fff0e7!important}
+.site-shell,.guides-page,.style-archive-page,.customer-account-page,.shopping-bag-page,.policy-page{background:radial-gradient(ellipse at 8% 8%,#f8c9d0 0%,transparent 34%),radial-gradient(ellipse at 92% 18%,#ffd0a9 0%,transparent 36%),radial-gradient(ellipse at 82% 83%,#f8dfb6 0%,transparent 31%),radial-gradient(ellipse at 18% 76%,#dcebdc 0%,transparent 28%),radial-gradient(ellipse at 53% 48%,#e5e3f4 0%,transparent 35%),linear-gradient(135deg,#fff8ef 0%,#ffe9df 48%,#fff0d9 100%)!important}
+.site-shell:before,.guides-page:before,.style-archive-page:before,.customer-account-page:before,.shopping-bag-page:before,.policy-page:before{opacity:.78;background:radial-gradient(circle at 14% 20%,#eaa0b21c 0 2px,transparent 3px),radial-gradient(circle at 82% 61%,#e8a36b25 0 2px,transparent 3px),radial-gradient(circle at 52% 88%,#8ab49a18 0 2px,transparent 3px);background-size:79px 79px,107px 107px,137px 137px}
+.admin-shared-shell{min-height:100vh;background:radial-gradient(ellipse at 5% 5%,#f7d2d8 0%,transparent 34%),radial-gradient(ellipse at 94% 15%,#ffd3b2 0%,transparent 35%),radial-gradient(ellipse at 80% 90%,#f6e2bd 0%,transparent 32%),radial-gradient(ellipse at 25% 80%,#dcebdd 0%,transparent 28%),linear-gradient(140deg,#fff8f0,#ffede3 55%,#fff1df)!important}
+.admin-shared-content{background:transparent!important}
+.admin-shared-content .admin-page{background:radial-gradient(ellipse at 95% 0%,#ffddc21c,transparent 38%),radial-gradient(ellipse at 0% 100%,#e5dff31c,transparent 35%),transparent!important}
+.breezia-page{background:radial-gradient(ellipse at 5% 5%,#f7cbd3 0%,transparent 35%),radial-gradient(ellipse at 95% 10%,#ffd2ae 0%,transparent 38%),radial-gradient(ellipse at 78% 88%,#f4e1bb 0%,transparent 32%),radial-gradient(ellipse at 18% 82%,#dcebdc 0%,transparent 28%),linear-gradient(140deg,#fff8f1,#ffede4 56%,#fff1df)!important}
+@media(max-width:700px){.admin-shared-shell,.breezia-page{background-attachment:scroll!important}}
