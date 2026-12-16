@@ -26,7 +26,7 @@ export default function Home() {
   const [materialFilter, setMaterialFilter] = useState("All materials");
   const [patternFilter, setPatternFilter] = useState("All patterns");
   const [availabilityFilter, setAvailabilityFilter] = useState("All availability");
-  const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const [showMobileFilters, setShowMobileFilters] = useState(false); // Mobile-only collapsible storefront filter panel.
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [saved, setSaved] = useState<string[]>([]);
   const { bag, setBag, bagLoaded } = useShoppingBag();
