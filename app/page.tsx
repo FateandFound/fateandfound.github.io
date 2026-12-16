@@ -26,6 +26,7 @@ export default function Home() {
   const [materialFilter, setMaterialFilter] = useState("All materials");
   const [patternFilter, setPatternFilter] = useState("All patterns");
   const [availabilityFilter, setAvailabilityFilter] = useState("All availability");
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [saved, setSaved] = useState<string[]>([]);
   const { bag, setBag, bagLoaded } = useShoppingBag();
@@ -322,7 +323,8 @@ export default function Home() {
       <div className="shop-guide-links"><a href="/guides/#size-guide">Size guide ↗</a><a href="/guides/#condition-guide">Condition guide ↗</a></div>
       <div className="shop-tools"><label className="search-box"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search clothing, sizes and styles" aria-label="Search products"/></label><label className="sort-box">SORT BY <select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
       <div className="category-tabs" aria-label="Filter products">{categories.map(c=><button key={c} className={category===c?"selected":""} onClick={()=>setCategory(c)}>{c}</button>)}</div>
-      <div className="shop-filters" aria-label="Additional product filters">
+      <button type="button" className="mobile-filter-toggle" aria-expanded={showMobileFilters} aria-controls="mobile-shop-filters" onClick={()=>setShowMobileFilters(open=>!open)}><span>☷</span> {showMobileFilters?"HIDE FILTERS":"FILTER"} <span className="mobile-filter-chevron">{showMobileFilters?"−":"＋"}</span></button>
+      <div id="mobile-shop-filters" className={`shop-filters ${showMobileFilters?"mobile-open":""}`} aria-label="Additional product filters">
         <label>SIZE<select value={sizeFilter} onChange={e=>setSizeFilter(e.target.value)}><option>All sizes</option>{Array.from(new Set(products.map(p=>p.size).filter(Boolean))).sort().map(size=><option key={size}>{size}</option>)}</select></label>
         <label>CONDITION<select value={conditionFilter} onChange={e=>setConditionFilter(e.target.value)}><option>All conditions</option>{Array.from(new Set(products.map(p=>p.condition).filter(Boolean))).sort().map(condition=><option key={condition}>{condition}</option>)}</select></label>
         <label>BRAND<select value={brandFilter} onChange={e=>setBrandFilter(e.target.value)}><option>All brands</option>{Array.from(new Set(products.map(p=>p.brand).filter(Boolean))).sort().map(brand=><option key={brand}>{brand}</option>)}</select></label>
