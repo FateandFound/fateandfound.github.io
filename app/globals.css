@@ -4983,3 +4983,11 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .site-shell:not([data-ff-theme="peach-apricot"]) .swap-callout{background:var(--pink,#f1dfe4)!important}
 .admin-shared-shell,.breezia-page{background:linear-gradient(145deg,#fffaf7,#f6e9e9 58%,#fffaf7)!important}
 .admin-shared-content .admin-page{background:transparent!important}
+
+/* Model film previews in the main dashboard */
+.model-film-admin-card{display:grid!important;grid-template-columns:minmax(180px,280px) minmax(0,1fr) auto auto!important;align-items:center;gap:14px!important;padding:14px!important}
+.model-film-preview{width:100%;aspect-ratio:16/9;overflow:hidden;background:#211c20;border-radius:8px}
+.model-film-preview iframe,.model-film-preview video{display:block;width:100%;height:100%;border:0;object-fit:contain}
+.model-film-admin-card .admin-product-info{min-width:0}
+.model-film-admin-card .admin-product-info small{display:block;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){.model-film-admin-card{grid-template-columns:1fr 1fr!important}.model-film-preview{grid-column:1/-1}.model-film-admin-card .admin-product-info{grid-column:1/-1}.model-film-admin-card>button{min-height:38px}}
