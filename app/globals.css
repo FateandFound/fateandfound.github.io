@@ -4593,3 +4593,21 @@
 @media(min-width:761px){.admin-mobile-sidebar-bar{display:contents}.admin-mobile-menu-toggle{display:none}}
 @keyframes adminMobileNavReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.admin-shared-sidebar.mobile-menu-open .admin-sidebar-navigation{animation:none}}
+
+
+/* Mobile storefront: keep product attributes inside one compact filter control. */
+.mobile-filter-toggle{display:none}
+@media(max-width:600px){
+  .site-shell .mobile-filter-toggle{
+    display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;gap:10px;
+    margin:8px 0 12px;padding:12px 16px;border:1px solid #e8cbd6;border-radius:999px;
+    background:#fff8fa;color:#765164;font-size:10px;font-weight:600;letter-spacing:.14em;
+    cursor:pointer;box-shadow:0 5px 16px rgba(101,65,81,.06)
+  }
+  .site-shell .mobile-filter-chevron{margin-left:auto;font-size:16px;font-weight:400}
+  .site-shell .shop-filters{display:none;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px;padding:16px;border:1px solid #f0dfe5;border-radius:18px;background:#fffdfc}
+  .site-shell .shop-filters.mobile-open{display:grid}
+  .site-shell .shop-filters label{display:grid;gap:7px;min-width:0;font-size:8px;letter-spacing:.12em}
+  .site-shell .shop-filters select{width:100%;min-width:0;min-height:44px;padding:0 10px;font-size:11px}
+  .site-shell .shop-filters .text-button{grid-column:1/-1;justify-self:start}
+}
