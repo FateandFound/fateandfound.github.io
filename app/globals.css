@@ -4625,3 +4625,16 @@
   .site-shell .product-description,.site-shell .product-condition-note{padding:0 2px;font-size:8px;line-height:1.5}
   .site-shell .add-button{width:100%;margin:8px 0 0;padding:10px 5px;font-size:8px}
 }
+
+
+/* Keep the public clothing catalogue in a two-column layout on every phone size. */
+@media(max-width:600px){
+  .site-shell .shop-section .product-grid,
+  .site-shell .arrivals-section .product-grid,
+  .site-shell .recent-section .product-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .site-shell .shop-section .product-card,
+  .site-shell .arrivals-section .product-card,
+  .site-shell .recent-section .product-card{min-width:0;}
+}
