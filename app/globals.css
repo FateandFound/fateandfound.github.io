@@ -5240,3 +5240,25 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
   .site-shell .arrivals-section .product-info strong,
   .site-shell .recent-section .product-info strong{font-size:9px}
 }
+
+
+/* Khatter launcher and chat panel: anchor the panel to the viewport, not the draggable bubble. */
+.khatter-global-widget{z-index:12000!important}
+.khatter-global-panel{
+  position:fixed!important;
+  left:auto!important;
+  right:16px!important;
+  top:auto!important;
+  bottom:88px!important;
+  width:min(390px,calc(100vw - 32px))!important;
+  max-height:calc(100dvh - 112px)!important;
+}
+@media(max-width:760px){
+  .khatter-global-panel{
+    left:8px!important;
+    right:8px!important;
+    bottom:max(76px,calc(env(safe-area-inset-bottom) + 68px))!important;
+    width:auto!important;
+    max-height:calc(100dvh - 100px)!important;
+  }
+}
