@@ -4638,3 +4638,53 @@
   .site-shell .arrivals-section .product-card,
   .site-shell .recent-section .product-card{min-width:0;}
 }
+
+
+/* Storefront refinement for laptop and tablet widths. Keep the established phone layout unchanged. */
+@media (min-width:1101px) and (max-width:1440px){
+  .site-shell .site-header{padding-inline:clamp(34px,4.5vw,72px);gap:clamp(14px,1.8vw,24px)}
+  .site-shell .site-header nav{gap:clamp(14px,1.7vw,24px)}
+  .site-shell .header-actions{gap:clamp(9px,1.2vw,16px)}
+  .site-shell .hero{min-height:clamp(500px,43vw,590px)}
+  .site-shell .hero-copy{padding:clamp(58px,6.5vw,90px) clamp(38px,6vw,90px) clamp(58px,6.5vw,80px) clamp(54px,8vw,120px)}
+  .site-shell .hero-art{min-height:clamp(500px,43vw,590px)}
+  .site-shell .section-wrap{padding:clamp(76px,7vw,100px) clamp(42px,7vw,100px)}
+  .site-shell .product-grid{gap:clamp(14px,1.6vw,22px)}
+  .site-shell .product-photo{height:clamp(250px,24vw,340px)}
+  .site-shell .collection-copy{padding:clamp(48px,6vw,70px) clamp(38px,7vw,90px)}
+  .site-shell .lookbook-copy{padding:clamp(45px,6vw,60px) clamp(38px,7vw,90px)}
+}
+@media (min-width:901px) and (max-width:1100px){
+  .site-shell .site-header{min-height:88px;padding:14px 4%;gap:16px;flex-wrap:wrap}
+  .site-shell .logo-link{width:72px;flex-basis:72px}
+  .site-shell .site-header nav{order:3;flex:1 0 100%;justify-content:center;gap:clamp(18px,3vw,32px);padding:8px 0 2px}
+  .site-shell .site-header nav a,.site-shell .site-header nav summary,.site-shell .header-actions button,.site-shell .header-actions a{font-size:10px}
+  .site-shell .header-actions{margin-left:auto;gap:15px}
+  .site-shell .hero{grid-template-columns:1fr 1fr;min-height:470px}
+  .site-shell .hero-copy{padding:52px 7%}
+  .site-shell .hero h1{font-size:clamp(48px,5.8vw,64px)}
+  .site-shell .hero-art{min-height:470px}
+  .site-shell .hero-art:before{width:340px;height:340px}
+  .site-shell .hero-art:after{width:400px;height:400px}
+  .site-shell .section-wrap{padding:72px 5%}
+  .site-shell .section-wrap h2,.site-shell .faq-section h2{font-size:clamp(40px,4.8vw,50px)}
+  .site-shell .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .site-shell .product-photo{height:clamp(230px,28vw,290px)}
+  .site-shell .collection-copy,.site-shell .lookbook-copy{padding:48px 8%}
+  .site-shell .collection-copy h2,.site-shell .lookbook-copy h2{font-size:clamp(42px,5vw,54px)}
+  .site-shell .contact-section{padding:72px 7%;gap:7%}
+}
+@media (min-width:761px) and (max-width:900px){
+  .site-shell .site-header{padding:14px 4%;gap:14px}
+  .site-shell .site-header nav{gap:18px}
+  .site-shell .hero{grid-template-columns:1fr;min-height:0}
+  .site-shell .hero-copy{padding:58px 8%}
+  .site-shell .hero-art{min-height:390px}
+  .site-shell .section-wrap{padding:70px 5%}
+  .site-shell .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+  .site-shell .product-photo{height:clamp(260px,38vw,340px)}
+  .site-shell .collection-feature,.site-shell .lookbook-section{grid-template-columns:1fr}
+  .site-shell .collection-art{min-height:390px}
+  .site-shell .collection-copy,.site-shell .lookbook-copy{padding:58px 8%}
+  .site-shell .contact-section{padding:70px 7%;gap:6%}
+}
