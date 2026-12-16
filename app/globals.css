@@ -5041,3 +5041,98 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
   background-size:140% 140%!important;
   animation:breezia-ambient-float 4s ease-in-out infinite alternate!important;
 }
+
+
+/* Customer account — refreshed Peach & Apricot animated ombre */
+.customer-account-page{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:linear-gradient(118deg,#fff2e7 0%,#ffe0c9 27%,#f7c7a7 54%,#f3ad86 78%,#ffead8 100%)!important;
+  background-size:240% 240%!important;
+  animation:customer-peach-drift 8s ease-in-out infinite alternate;
+}
+.customer-account-page:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 12% 18%,#fff9f0d9 0%,transparent 34%),
+    radial-gradient(ellipse at 88% 22%,#ef9d7280 0%,transparent 38%),
+    radial-gradient(ellipse at 58% 95%,#ffd4b4b8 0%,transparent 42%);
+  background-size:160% 160%;
+  animation:customer-peach-glow 6s ease-in-out infinite alternate;
+}
+.customer-account-header,.customer-account-footer{
+  position:relative;
+  z-index:1;
+  border-color:#d9a98e99;
+  color:#684638;
+}
+.customer-account-header>a:first-child{color:#50352d}
+.customer-account-header>a:last-child,.customer-account-footer a{color:#80513e}
+.customer-account-panel{
+  position:relative;
+  z-index:1;
+  border:1px solid #fff9;
+  border-radius:3px;
+  background:linear-gradient(145deg,#fffaf4f2,#fff0e5ed 58%,#ffe5d3ed);
+  box-shadow:0 24px 70px #8b51301c,0 5px 18px #8b513014;
+  backdrop-filter:blur(12px);
+  animation:customer-panel-arrive .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.customer-account-panel .eyebrow{color:#a9674d}
+.customer-account-panel h1{color:#49332b}
+.customer-account-panel h1 em,.customer-account-title h1 em{color:#c87552}
+.customer-account-intro,.customer-account-title p{color:#795f53}
+.customer-account-section{border-color:#e9cbb9}
+.customer-account-section h2{color:#563b30}
+.customer-account-form label{color:#91634f}
+.customer-account-form input{
+  border-color:#e7c4ad;
+  border-radius:2px;
+  background:#fffaf6;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.customer-account-form input:focus{
+  outline:none;
+  border-color:#c87955;
+  box-shadow:0 0 0 3px #eeb99555;
+  background:#fff;
+}
+.customer-account-form input[readonly]{background:#f8e9df;color:#80675b}
+.customer-account-form .dark-button{
+  background:linear-gradient(110deg,#a95e43,#d9855d 55%,#b96b4d);
+  background-size:180% 100%;
+  color:#fffaf5;
+  box-shadow:0 8px 20px #a75f4030;
+  transition:transform .25s ease,box-shadow .25s ease,background-position .35s ease;
+}
+.customer-account-form .dark-button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 25px #a75f4040;
+  background-position:100% 0;
+}
+.customer-account-switch{border-color:#e9cbb9}
+.customer-account-switch button,.customer-forgot-password{color:#a35f48}
+.customer-account-message{color:#4e7655}
+.customer-account-error{color:#a33e38}
+.customer-order-list article{border-color:#ecd4c5}
+.customer-order-list article>span{color:#a9674d}
+.customer-order-list small,.customer-account-section>p{color:#80685c}
+@keyframes customer-peach-drift{0%{background-position:0% 40%}100%{background-position:100% 60%}}
+@keyframes customer-peach-glow{0%{transform:translate3d(-1%,0,0) scale(1)}100%{transform:translate3d(1%,1%,0) scale(1.035)}}
+@keyframes customer-panel-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){
+  .customer-account-page{padding:0 14px}
+  .customer-account-header,.customer-account-footer{min-height:66px}
+  .customer-account-panel{margin:26px auto;padding:24px 18px}
+  .customer-account-panel h1{font-size:clamp(36px,10vw,48px)}
+  .customer-account-form .button{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .customer-account-page,.customer-account-page:before,.customer-account-panel{animation:none!important}
+  .customer-account-form input,.customer-account-form .dark-button{transition:none!important}
+}
