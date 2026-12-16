@@ -4902,3 +4902,131 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .admin-shared-content .admin-page{background:radial-gradient(ellipse at 95% 0%,#ffddc21c,transparent 38%),radial-gradient(ellipse at 0% 100%,#e5dff31c,transparent 35%),transparent!important}
 .breezia-page{background:radial-gradient(ellipse at 5% 5%,#f7cbd3 0%,transparent 35%),radial-gradient(ellipse at 95% 10%,#ffd2ae 0%,transparent 38%),radial-gradient(ellipse at 78% 88%,#f4e1bb 0%,transparent 32%),radial-gradient(ellipse at 18% 82%,#dcebdc 0%,transparent 28%),linear-gradient(140deg,#fff8f1,#ffede4 56%,#fff1df)!important}
 @media(max-width:700px){.admin-shared-shell,.breezia-page{background-attachment:scroll!important}}
+
+
+/* FATE & FOUND — complete colour-system refresh */
+:root{
+  --ink:#263b38;
+  --muted:#657873;
+  --rose:#df806e;
+  --pink:#f5d8ca;
+  --paper:#fffaf1;
+  --line:#e8d8c6;
+  --plum:#365b55;
+  --ff-cream:#fffaf1;
+  --ff-peach:#f7d9c3;
+  --ff-apricot:#f2b58e;
+  --ff-coral:#df806e;
+  --ff-sage:#c9d8c1;
+  --ff-teal:#477c75;
+  --ff-sky:#c8dfe0;
+  --ff-lilac:#dcd2e8;
+  --ff-deep:#263b38;
+}
+html{background:var(--ff-cream);color-scheme:light}
+body{background:var(--ff-cream);color:var(--ff-deep)}
+.site-shell,.guides-page,.style-archive-page,.customer-account-page,.shopping-bag-page,.policy-page,
+.admin-page,.admin-shared-shell,.admin-shared-content,.breezia-page{
+  background-color:var(--ff-cream)!important;
+  color:var(--ff-deep)!important;
+}
+.site-shell,.guides-page,.style-archive-page,.customer-account-page,.shopping-bag-page,.policy-page{
+  background-image:
+    radial-gradient(ellipse at 8% 4%,#f7d9c3a8 0,transparent 32%),
+    radial-gradient(ellipse at 94% 20%,#c9d8c180 0,transparent 30%),
+    radial-gradient(ellipse at 75% 88%,#dcd2e866 0,transparent 34%)!important;
+}
+.site-header,.announcement,.newsletter-section,.swap-section,.drawer,.product-modal{
+  background-color:var(--ff-cream)!important;color:var(--ff-deep)!important;
+}
+.announcement,.marquee{background:var(--ff-deep)!important;color:#fffaf1!important}
+.announcement span,.marquee b{color:var(--ff-apricot)!important}
+.site-header{border-color:var(--line)!important}
+.site-header nav a:hover,.footer-nav a:hover,.header-actions button:hover{color:var(--ff-coral)!important}
+.hero,.about-section,.contact-section,.guides-section,.archive-public-hero{
+  background:linear-gradient(125deg,var(--ff-peach),#fbe9d9 52%,var(--ff-sage))!important;
+}
+.hero-art,.collection-art,.lookbook-art{
+  background:linear-gradient(145deg,var(--ff-apricot),var(--ff-coral) 52%,var(--ff-sage))!important;
+}
+.hero-art:before,.hero-art:after{border-color:#fff9!important}
+.hero h1 em,h2 em,.empty-shop h3 em,.guides-section h2 em,.archive-public-hero h1 em,
+.admin-login h1 em{color:var(--ff-teal)!important}
+.eyebrow,.small-note,.hero-note,.hero-side-note{color:var(--ff-teal)!important}
+.hero-copy>p:not(.eyebrow),.section-subtitle,.product-info p,.product-description,
+.collection-copy>p:not(.eyebrow),.lookbook-copy>p:not(.eyebrow),.contact-section>div>p:not(.eyebrow),
+.newsletter-section>p:not(.eyebrow){color:var(--muted)!important}
+.button,.dark-button,.toast{background:var(--ff-deep)!important;color:var(--ff-cream)!important}
+.button:hover,.dark-button:hover{background:var(--ff-teal)!important}
+.outline-button,.text-button,.add-button{border-color:var(--ff-teal)!important;color:var(--ff-deep)!important}
+.text-button:hover,.outline-button:hover,.add-button:hover{background:var(--ff-sage)!important}
+.product-photo,.product-modal-image,.product-modal-gallery,.archive-look-cover,
+.admin-product-image{background:var(--ff-sky)!important}
+.heart{background:var(--ff-cream)!important;color:var(--ff-coral)!important}
+.sold-label{background:var(--ff-deep)!important;color:var(--ff-cream)!important}
+.collection-feature,.lookbook-section{background:var(--ff-sage)!important}
+.collection-frame,.lookbook-art{color:var(--ff-deep)!important}
+.collection-frame strong i,.lookbook-art em{color:#fffaf1!important}
+.swap-steps article{border-color:var(--ff-apricot)!important}
+.swap-steps article>span,.values{color:var(--ff-teal)!important}
+.swap-callout,.empty-shop{background:var(--ff-peach)!important}
+.faq-list details,.product-modal-copy dl,.drawer-items,.drawer-note{border-color:var(--line)!important}
+.faq-list summary:after{color:var(--ff-coral)!important}
+.contact-form label,.contact-detail span{color:var(--ff-teal)!important}
+.contact-form input,.contact-form select,.contact-form textarea{border-color:var(--ff-apricot)!important}
+.site-footer{background:var(--ff-deep)!important;color:var(--ff-cream)!important}
+.site-footer .footer-main>p{color:var(--ff-peach)!important}
+.site-footer .footer-legal{border-color:#66817a!important;color:#d3e0d5!important}
+.footer-social span{color:var(--ff-apricot)!important}
+.footer-social a:hover{color:var(--ff-sage)!important}
+.drawer-backdrop{background:#263b388c!important}
+.product-modal{background:var(--ff-cream)!important}
+.archive-public-header,.archive-public-footer{border-color:var(--line)!important}
+.archive-look-cover{color:var(--ff-teal)!important}
+.archive-look-cover small{background:var(--ff-cream)!important;color:var(--ff-deep)!important}
+.archive-look-copy>span{color:var(--ff-teal)!important}
+.archive-look-copy p,.archive-empty p{color:var(--muted)!important}
+
+/* Shared admin and Breezia surfaces */
+.admin-page,.admin-shared-shell,.breezia-page{
+  background-image:radial-gradient(ellipse at 8% 0%,#f7d9c3a0,transparent 34%),radial-gradient(ellipse at 95% 95%,#c9d8c180,transparent 34%)!important;
+}
+.admin-top{border-color:var(--line)!important}
+.admin-top a,.admin-product button,.admin-thumbs button{color:var(--ff-teal)!important}
+.admin-login,.admin-editor,.admin-inventory,.admin-card,.admin-panel,.breezia-card,
+.breezia-panel,.admin-shared-content>section,.admin-dashboard-card{
+  background-color:#fffdf7!important;border-color:var(--line)!important;color:var(--ff-deep)!important;
+}
+.admin-login h1,.admin-heading h1,.admin-heading h2,.admin-heading h3{color:var(--ff-deep)!important}
+.admin-login h1 em{color:var(--ff-coral)!important}
+.admin-login>p:not(.eyebrow),.admin-form small,.admin-hint,.admin-product-info span,.admin-product-info small{color:var(--muted)!important}
+.admin-login label,.admin-form label{color:var(--ff-teal)!important}
+.admin-login input,.admin-form input:not([type=file]):not([type=checkbox]),
+.admin-form select,.admin-form textarea{
+  border-color:var(--line)!important;background:#fffaf1!important;color:var(--ff-deep)!important;
+}
+.admin-login input:focus,.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus{
+  outline-color:var(--ff-teal)!important;border-color:var(--ff-teal)!important;
+}
+.admin-check input{accent-color:var(--ff-teal)!important}
+.admin-message{background:var(--ff-sage)!important;color:var(--ff-deep)!important}
+.admin-product-list,.admin-product{border-color:var(--line)!important}
+.admin-product-image{background:var(--ff-sky)!important}
+.admin-product-info strong{color:var(--ff-deep)!important}
+.admin-tabs,.archive-tabs{border-color:var(--line)!important}
+.archive-tabs button{color:var(--muted)!important}
+.archive-tabs button.active{border-color:var(--ff-coral)!important;color:var(--ff-deep)!important}
+:where(.admin-page,.admin-shared-shell,.breezia-page) button:not(.danger):not([aria-label="Close"]),
+:where(.admin-page,.admin-shared-shell,.breezia-page) .button{
+  accent-color:var(--ff-teal);
+}
+:where(.admin-page,.admin-shared-shell,.breezia-page) a:hover{color:var(--ff-coral)}
+:where(.admin-page,.admin-shared-shell,.breezia-page) input[type=checkbox],
+:where(.admin-page,.admin-shared-shell,.breezia-page) input[type=radio]{accent-color:var(--ff-teal)}
+:where(.admin-page,.admin-shared-shell,.breezia-page) table th{background:var(--ff-sage)!important;color:var(--ff-deep)!important}
+:where(.admin-page,.admin-shared-shell,.breezia-page) table td{border-color:var(--line)!important}
+::selection{background:var(--ff-sage);color:var(--ff-deep)}
+:focus-visible{outline-color:var(--ff-teal)}
+@media(prefers-reduced-motion:no-preference){
+  .site-header,.button,.product-photo img,.product-card,.arrival-card,.add-button,.text-button{transition:background-color .25s,color .25s,border-color .25s,transform .3s}
+}
