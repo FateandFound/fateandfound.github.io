@@ -5187,3 +5187,56 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
   .breezia-page,.breezia-page:before{animation:none!important}
   .breezia-page{background-position:50% 50%!important}
 }
+
+
+/* Homepage: slightly more compact New Arrivals and Recently Viewed sections */
+.site-shell .arrivals-section .product-grid,
+.site-shell .recent-section .product-grid{
+  width:100%;
+  max-width:1040px;
+  margin-inline:auto;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.site-shell .arrivals-section .product-card,
+.site-shell .recent-section .product-card{
+  min-width:0;
+  padding:8px 9px 12px;
+}
+.site-shell .arrivals-section .product-photo,
+.site-shell .recent-section .product-photo{
+  height:clamp(220px,22vw,290px);
+}
+.site-shell .arrivals-section .product-info,
+.site-shell .recent-section .product-info{
+  gap:7px;
+  padding:11px 2px 4px;
+}
+.site-shell .arrivals-section .product-info h3,
+.site-shell .recent-section .product-info h3{font-size:15px}
+.site-shell .arrivals-section .product-info p,
+.site-shell .recent-section .product-info p{font-size:9px}
+.site-shell .arrivals-section .product-info strong,
+.site-shell .recent-section .product-info strong{font-size:11px}
+.site-shell .arrivals-section> .section-title-row h2,
+.site-shell .recent-section>h2{font-size:clamp(29px,3.5vw,40px)}
+@media(max-width:600px){
+  .site-shell .arrivals-section .product-grid,
+  .site-shell .recent-section .product-grid{
+    max-width:100%;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px;
+  }
+  .site-shell .arrivals-section .product-card,
+  .site-shell .recent-section .product-card{padding:6px 6px 9px}
+  .site-shell .arrivals-section .product-photo,
+  .site-shell .recent-section .product-photo{height:clamp(135px,42vw,190px)}
+  .site-shell .arrivals-section .product-info,
+  .site-shell .recent-section .product-info{padding:8px 1px 3px}
+  .site-shell .arrivals-section .product-info h3,
+  .site-shell .recent-section .product-info h3{font-size:12px}
+  .site-shell .arrivals-section .product-info p,
+  .site-shell .recent-section .product-info p{font-size:8px}
+  .site-shell .arrivals-section .product-info strong,
+  .site-shell .recent-section .product-info strong{font-size:9px}
+}
