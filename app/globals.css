@@ -5025,3 +5025,19 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .site-shell .about-section h2{color:#302725}
 .site-shell .about-section > p:not(.eyebrow){color:#49383b}
 .site-shell .about-section .values{color:#74515a}
+
+
+/* Breezia must retain its dedicated blue ombre theme over the shared admin palette */
+.breezia-page{
+  background:linear-gradient(128deg,#eaf6ff 0%,#d5eaff 28%,#a9cff0 62%,#789fc9 100%)!important;
+  background-size:180% 180%!important;
+  animation:breezia-blue-drift 5s ease-in-out infinite alternate!important;
+}
+.breezia-page:before{
+  background:
+    radial-gradient(ellipse at 12% 12%,#ffffffc9 0%,transparent 34%),
+    radial-gradient(ellipse at 88% 24%,#4d7eae55 0%,transparent 38%),
+    radial-gradient(ellipse at 55% 100%,#b8dcf8aa 0%,transparent 42%)!important;
+  background-size:140% 140%!important;
+  animation:breezia-ambient-float 4s ease-in-out infinite alternate!important;
+}
