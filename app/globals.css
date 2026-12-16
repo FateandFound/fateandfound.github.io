@@ -4924,3 +4924,21 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .site-shell[data-ff-theme="peach-apricot"] .drawer,.site-shell[data-ff-theme="peach-apricot"] .product-modal{background:#fffaf1;color:#263b38}
 .seasonal-theme-preview[data-ff-theme="peach-apricot"]{background:linear-gradient(125deg,#f7d9c3,#f2b58e 52%,#c9d8c1);color:#263b38}
 .seasonal-theme-preview[data-ff-theme="peach-apricot"] strong{color:#263b38}
+
+
+/* Active default theme: Signature Rose / blush pink */
+.site-shell[data-ff-theme="rose"]{--paper:#fffaf7;--ink:#302725;--muted:#817572;--rose:#c88f9c;--pink:#f1dfe4;--line:#eadfdb;--plum:#72545b;background:var(--paper);color:var(--ink)}
+.site-shell[data-ff-theme="rose"] .announcement{background:#f0dce2;color:#72545b}
+.site-shell[data-ff-theme="rose"] .announcement span{color:#a86f7e}
+.site-shell[data-ff-theme="rose"] .site-header,.site-shell[data-ff-theme="rose"] .shop-section,.site-shell[data-ff-theme="rose"] .arrivals-section,.site-shell[data-ff-theme="rose"] .recent-section,.site-shell[data-ff-theme="rose"] .guides-section,.site-shell[data-ff-theme="rose"] .faq-section,.site-shell[data-ff-theme="rose"] .newsletter-section{background:#fffaf7;color:#302725}
+.site-shell[data-ff-theme="rose"] .hero,.site-shell[data-ff-theme="rose"] .about-section,.site-shell[data-ff-theme="rose"] .contact-section{background:#f6e9e9}
+.site-shell[data-ff-theme="rose"] .hero-art,.site-shell[data-ff-theme="rose"] .collection-art,.site-shell[data-ff-theme="rose"] .lookbook-art{background:linear-gradient(135deg,#e4c4cd,#f4e6e3 55%,#c99ba8)}
+.site-shell[data-ff-theme="rose"] .marquee{background:#ead5d8;color:#80616a}
+.site-shell[data-ff-theme="rose"] .marquee b,.site-shell[data-ff-theme="rose"] .hero h1 em,.site-shell[data-ff-theme="rose"] h2 em,.site-shell[data-ff-theme="rose"] .eyebrow,.site-shell[data-ff-theme="rose"] .small-note{color:#b77f8d}
+.site-shell[data-ff-theme="rose"] .product-card,.site-shell[data-ff-theme="rose"] .empty-shop{background:#f8efec}
+.site-shell[data-ff-theme="rose"] .collection-feature,.site-shell[data-ff-theme="rose"] .lookbook-section{background:#f1dfe4}
+.site-shell[data-ff-theme="rose"] .swap-callout{background:#f6e9e9}
+.site-shell[data-ff-theme="rose"] .site-footer{background:#302725;color:#fffaf7}
+.site-shell[data-ff-theme="rose"] .drawer,.site-shell[data-ff-theme="rose"] .product-modal{background:#fffaf7;color:#302725}
+.seasonal-theme-preview[data-ff-theme="rose"]{background:linear-gradient(135deg,#e4c4cd,#f4e6e3 55%,#c99ba8);color:#302725}
+.seasonal-theme-preview[data-ff-theme="rose"] strong{color:#72545b}
