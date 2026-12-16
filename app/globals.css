@@ -4750,3 +4750,11 @@
     pointer-events:auto;
   }
 }
+
+
+/* Mobile-only progressive loading for the main shop catalogue. */
+.mobile-load-more{display:none}
+@media(max-width:600px){
+  .site-shell .mobile-load-more{display:block;width:min(100%,320px);margin:24px auto 0;padding:14px 22px;border:1px solid #cda9b8;border-radius:999px;background:#fff;color:#69495a;font:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;}
+  .site-shell .mobile-load-more:active{transform:scale(.98)}
+}
