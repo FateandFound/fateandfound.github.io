@@ -4869,3 +4869,25 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 @keyframes ffOrbit{to{transform:rotate(360deg)}}@keyframes ffGentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.site-shell *, .site-shell *:before,.site-shell *:after,.guides-page *, .style-archive-page *, .customer-account-page *, .shopping-bag-page *, .policy-page *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 @media(max-width:600px){.site-shell .product-card:hover{transform:none}.site-shell .hero-art-inner{animation-duration:9s}.site-shell .site-header{backdrop-filter:blur(12px)}}
+
+
+/* Shared multicolour typography across the complete Fate & Found experience. */
+:root{--ff-green:#43866f;--ff-blue:#557eaa;--ff-lilac:#9274ae;--ff-coral:#d77e78;--ff-gold:#bd8b42;--ff-ink:#493a46}
+.site-shell,.guides-page,.style-archive-page,.customer-account-page,.shopping-bag-page,.policy-page{--ff-text:#493a46;--ff-link:#557eaa;--ff-green:#43866f;--ff-blue:#557eaa;--ff-lilac:#9274ae;--ff-coral:#d77e78}
+.site-shell h1,.site-shell h2,.site-shell h3,.guides-page h1,.guides-page h2,.guides-page h3,.style-archive-page h1,.style-archive-page h2,.style-archive-page h3,.customer-account-page h1,.customer-account-page h2,.shopping-bag-page h1,.shopping-bag-page h2,.policy-page h1,.policy-page h2{color:var(--ff-ink)}
+.site-shell h1 em,.site-shell h2 em,.site-shell .hero h1 em{background:linear-gradient(100deg,#d77e94 0%,#d99a61 28%,#43866f 54%,#557eaa 78%,#9274ae 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.site-shell .eyebrow,.site-shell .section-kicker,.guides-page .eyebrow,.style-archive-page .eyebrow{color:var(--ff-green)}
+.site-shell a:not(.dark-button):not(.outline-button),.guides-page a,.style-archive-page a,.customer-account-page a,.shopping-bag-page a,.policy-page a{color:var(--ff-blue)}
+.site-shell a:not(.dark-button):not(.outline-button):hover,.guides-page a:hover,.style-archive-page a:hover,.customer-account-page a:hover,.shopping-bag-page a:hover,.policy-page a:hover{color:var(--ff-coral)}
+.site-shell .price,.site-shell .product-price,.site-shell .sale-price{color:var(--ff-green)}
+.site-shell .product-brand,.site-shell .product-meta,.site-shell .muted,.guides-page .muted,.style-archive-page .muted{color:#82717e}
+.site-shell .category-tabs button[aria-pressed=true],.site-shell .filter-chip[aria-pressed=true]{color:#fff;background:var(--ff-blue);border-color:var(--ff-blue)}
+.site-shell .announcement,.site-shell .marquee{color:#66536d}
+.site-shell .site-footer a{color:#c7d9ed}
+.site-shell .site-footer a:hover{color:#b9e1ce}
+/* Keep dashboard and Breezia surfaces intact while giving their headings and accents a richer colour palette. */
+.admin-shell h1,.admin-shell h2,.admin-shell h3,.dashboard-shell h1,.dashboard-shell h2,.dashboard-shell h3,.breezia-shell h1,.breezia-shell h2,.breezia-shell h3{color:var(--ff-ink)}
+.admin-shell a,.dashboard-shell a,.breezia-shell a{color:var(--ff-blue)}
+.admin-shell .text-emerald-600,.dashboard-shell .text-emerald-600,.breezia-shell .text-emerald-600{color:var(--ff-green)}
+.admin-shell .text-blue-600,.dashboard-shell .text-blue-600,.breezia-shell .text-blue-600{color:var(--ff-blue)}
+@media(prefers-reduced-motion:reduce){.site-shell a,.guides-page a,.style-archive-page a,.customer-account-page a,.shopping-bag-page a,.policy-page a{transition:none}}
