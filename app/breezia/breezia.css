@@ -103,3 +103,65 @@
 .breezia-page .breezia-view-list .admin-product-image{height:190px;width:170px}
 @media(max-width:900px){.breezia-page .breezia-view-list .admin-product{grid-template-columns:130px minmax(0,1fr)}.breezia-page .breezia-view-list .admin-product-image{width:130px;height:150px}}
 @media(max-width:520px){.breezia-view-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.breezia-view-controls button{min-width:0}.breezia-page .breezia-view-compact .admin-product{grid-template-columns:58px minmax(0,1fr)}.breezia-page .breezia-view-compact .admin-product>button:not(.admin-product-image){grid-row:auto}.breezia-page .breezia-view-small .admin-product-image{height:190px}.breezia-page .breezia-view-medium .admin-product-image{height:240px}.breezia-page .breezia-view-gallery .admin-product-image{height:65vw}.breezia-page .breezia-view-list .admin-product{grid-template-columns:90px minmax(0,1fr)}.breezia-page .breezia-view-list .admin-product-image{width:90px;height:110px}}
+
+
+/* Breezia blue-hour theme: layered light/dark blue ombre and ambient motion */
+.breezia-page{
+  position:relative;
+  isolation:isolate;
+  background:linear-gradient(128deg,#eaf6ff 0%,#d5eaff 28%,#a9cff0 62%,#789fc9 100%);
+  background-size:180% 180%;
+  animation:breezia-blue-drift 22s ease-in-out infinite alternate;
+}
+.breezia-page:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.72;
+  background:
+    radial-gradient(ellipse at 12% 12%,#ffffffc9 0%,transparent 34%),
+    radial-gradient(ellipse at 88% 24%,#4d7eae55 0%,transparent 38%),
+    radial-gradient(ellipse at 55% 100%,#b8dcf8aa 0%,transparent 42%);
+  background-size:140% 140%;
+  animation:breezia-ambient-float 18s ease-in-out infinite alternate;
+}
+.breezia-page .admin-editor,
+.breezia-page .admin-inventory,
+.breezia-page .admin-login{
+  background:linear-gradient(145deg,#fafdffef 0%,#eaf5ffed 100%);
+  border-color:#c3dcf2;
+  box-shadow:0 20px 55px #234e7830, inset 0 1px 0 #ffffff;
+  backdrop-filter:blur(12px);
+}
+.breezia-page .admin-editor,
+.breezia-page .admin-inventory{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.breezia-page .admin-editor:hover,
+.breezia-page .admin-inventory:hover{transform:translateY(-3px);border-color:#8fb8df;box-shadow:0 25px 65px #234e7838,inset 0 1px 0 #ffffff}
+.breezia-page .admin-product{
+  border-color:#c8def1;
+  background:linear-gradient(135deg,#ffffff 0%,#f0f7ff 100%);
+  box-shadow:0 8px 24px #315d8520;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.breezia-page .admin-product:hover{transform:translateY(-3px);border-color:#91b8dd;box-shadow:0 16px 34px #244f782b}
+.breezia-page .dark-button{background:linear-gradient(115deg,#83b9e6 0%,#315f91 100%)!important;box-shadow:0 8px 20px #315f9133}
+.breezia-page .outline-button,
+.breezia-page .admin-product button{transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.breezia-page .outline-button:hover,
+.breezia-page .admin-product button:hover{background:#e3f1ff!important;border-color:#78a8d4!important;transform:translateY(-1px)}
+.breezia-page .admin-heading{border-color:#c7def1}
+.breezia-page .admin-heading h1,
+.breezia-page .admin-heading h2{color:#23486d}
+.breezia-page .eyebrow{color:#477eaf}
+.breezia-page .admin-message{background:linear-gradient(110deg,#dceeff,#c3def6);color:#315d86}
+.breezia-page .breezia-photo-preview{background:linear-gradient(145deg,#f7fbff,#dcecff);border-color:#b9d4ee}
+.breezia-page .breezia-gallery{background:linear-gradient(145deg,#fafdff,#e5f1fc)}
+@keyframes breezia-blue-drift{0%{background-position:0% 20%}100%{background-position:100% 80%}}
+@keyframes breezia-ambient-float{0%{transform:translate3d(-1.5%,0,0) scale(1)}100%{transform:translate3d(1.5%,1%,0) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){
+  .breezia-page,.breezia-page:before{animation:none!important}
+  .breezia-page .admin-editor,.breezia-page .admin-inventory,.breezia-page .admin-product,
+  .breezia-page .outline-button,.breezia-page .admin-product button{transition:none!important}
+}
