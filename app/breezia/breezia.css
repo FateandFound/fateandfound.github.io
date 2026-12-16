@@ -165,3 +165,36 @@
   .breezia-page .admin-editor,.breezia-page .admin-inventory,.breezia-page .admin-product,
   .breezia-page .outline-button,.breezia-page .admin-product button{transition:none!important}
 }
+
+
+/* Breezia page scrolling: keep the document as the vertical scroll container. */
+html:has(.breezia-page),
+body:has(.breezia-page){
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+}
+.breezia-page{
+  display:block!important;
+  width:100%;
+  height:auto!important;
+  min-height:100vh!important;
+  min-height:100svh!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  overscroll-behavior: auto!important;
+}
+.breezia-page .admin-content,
+.breezia-page .admin-editor,
+.breezia-page .admin-inventory,
+.breezia-page .admin-form,
+.breezia-page .admin-product-list{
+  max-height:none;
+  overflow:visible;
+}
+@media(max-width:900px){
+  .breezia-page .admin-content{height:auto!important;min-height:0!important}
+}
