@@ -4850,7 +4850,7 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .site-shell .drawer,.site-shell .product-modal{border:1px solid #f0d9d9;box-shadow:0 24px 80px #56343a30}
 .site-shell .drawer-backdrop,.site-shell .product-modal-backdrop{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .site-shell .toast{background:linear-gradient(110deg,#493039,#815260);border:1px solid #ffffff22;border-radius:3px}
-.site-shell .founder-home-intro{background:linear-gradient(115deg,#f7dfe2,#ffe7d4)}
+.site-shell .founder-home-intro{background:linear-gradient(115deg,#f8e9ed 0%,#f3dfe5 52%,#ecd3dc 100%)}
 .site-shell .founder-home-photo{box-shadow:0 20px 45px #8d5c6325}
 .site-shell .founder-home-photo img{transition:transform .6s}
 .site-shell .founder-home-photo:hover img{transform:scale(1.04)}
@@ -4945,7 +4945,7 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 
 
 /* Homepage personal introduction — Signature Rose editorial treatment */
-.founder-home-intro{position:relative;isolation:isolate;overflow:hidden;padding:clamp(58px,8vw,112px) clamp(22px,8vw,10%);background:linear-gradient(135deg,#fff9f7 0%,#f7e9e8 48%,#f2dfdf 100%)}
+.founder-home-intro{position:relative;isolation:isolate;overflow:hidden;padding:clamp(58px,8vw,112px) clamp(22px,8vw,10%);background:linear-gradient(135deg,#fff8fa 0%,#f8e9ed 48%,#f1dfe4 100%)}
 .founder-home-inner{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,.88fr) minmax(0,1.12fr);gap:clamp(38px,7vw,100px);align-items:center}
 .founder-home-photo-wrap{position:relative;max-width:440px;width:100%;padding:0 18px 28px 0}
 .founder-home-photo{position:relative;height:clamp(340px,43vw,540px);background:linear-gradient(145deg,#eed9d9,#e6c9ca);overflow:hidden;box-shadow:18px 18px 0 #d9b8bc55}
