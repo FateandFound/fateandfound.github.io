@@ -5136,3 +5136,54 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
   .customer-account-page,.customer-account-page:before,.customer-account-panel{animation:none!important}
   .customer-account-form input,.customer-account-form .dark-button{transition:none!important}
 }
+
+
+/* Breezia — high-contrast ice-blue to midnight-blue animated ombre */
+.breezia-page{
+  position:relative!important;
+  isolation:isolate!important;
+  background:linear-gradient(118deg,
+    #f2fbff 0%,
+    #c9eaff 15%,
+    #78b9ed 32%,
+    #347fc2 49%,
+    #174d8b 67%,
+    #092d60 84%,
+    #031638 100%
+  )!important;
+  background-size:320% 320%!important;
+  animation:breezia-midnight-ombre 5s ease-in-out infinite alternate!important;
+}
+.breezia-page:before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 8% 12%,#ffffffed 0%,#e5f6ffb8 15%,transparent 39%),
+    radial-gradient(ellipse at 88% 18%,#061d49e8 0%,#0b3976a8 25%,transparent 52%),
+    radial-gradient(ellipse at 72% 92%,#020f2edb 0%,transparent 44%),
+    radial-gradient(ellipse at 35% 65%,#80caff88 0%,transparent 43%)!important;
+  background-size:180% 180%!important;
+  animation:breezia-midnight-glow 4s ease-in-out infinite alternate!important;
+  opacity:1!important;
+}
+.breezia-page .admin-shared-content,
+.breezia-page .admin-page{
+  position:relative;
+  z-index:1;
+}
+@keyframes breezia-midnight-ombre{
+  0%{background-position:0% 15%}
+  50%{background-position:65% 85%}
+  100%{background-position:100% 20%}
+}
+@keyframes breezia-midnight-glow{
+  0%{transform:translate3d(-2%,0,0) scale(1);filter:brightness(1)}
+  100%{transform:translate3d(2%,1%,0) scale(1.04);filter:brightness(1.13)}
+}
+@media(prefers-reduced-motion:reduce){
+  .breezia-page,.breezia-page:before{animation:none!important}
+  .breezia-page{background-position:50% 50%!important}
+}
