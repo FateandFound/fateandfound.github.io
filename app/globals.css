@@ -4611,3 +4611,17 @@
   .site-shell .shop-filters select{width:100%;min-width:0;min-height:44px;padding:0 10px;font-size:11px}
   .site-shell .shop-filters .text-button{grid-column:1/-1;justify-self:start}
 }
+
+
+/* Mobile storefront product cards: two items per row. */
+@media(max-width:600px){
+  .site-shell .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .site-shell .product-card{min-width:0;padding:7px 7px 11px;border-radius:15px}
+  .site-shell .product-photo{width:100%;height:clamp(150px,48vw,220px)}
+  .site-shell .product-info{gap:6px;padding:9px 2px 5px}
+  .site-shell .product-info h3{font-size:13px;overflow-wrap:anywhere}
+  .site-shell .product-info p{font-size:8px;line-height:1.5}
+  .site-shell .product-info strong{font-size:10px;white-space:nowrap}
+  .site-shell .product-description,.site-shell .product-condition-note{padding:0 2px;font-size:8px;line-height:1.5}
+  .site-shell .add-button{width:100%;margin:8px 0 0;padding:10px 5px;font-size:8px}
+}
