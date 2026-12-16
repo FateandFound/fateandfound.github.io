@@ -1,4 +1,4 @@
-export type SeasonalTheme = "rose" | "ivory" | "midnight" | "new-year" | "waitangi" | "easter" | "anzac" | "kings-birthday" | "matariki" | "labour-day" | "christmas";
+export type SeasonalTheme = "rose" | "ivory" | "midnight" | "new-year" | "waitangi" | "easter" | "anzac" | "kings-birthday" | "matariki" | "labour-day" | "christmas" | "peach-apricot";
 
 const matarikiDates: Record<number, string> = {
   2022:"06-24",2023:"07-14",2024:"06-28",2025:"06-20",2026:"07-10",
@@ -91,5 +91,5 @@ export const seasonalThemeLabels: Record<SeasonalTheme,string> = {
   rose:"Signature rose",ivory:"Soft ivory",midnight:"Midnight editorial",
   "new-year":"New Year","waitangi":"Waitangi Day","easter":"Easter",
   anzac:"ANZAC Day","kings-birthday":"King's Birthday","matariki":"Matariki",
-  "labour-day":"Labour Day",christmas:"Christmas"
+  "labour-day":"Labour Day",christmas:"Christmas","peach-apricot":"Peach & Apricot"
 };
