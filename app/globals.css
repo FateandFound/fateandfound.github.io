@@ -4969,3 +4969,17 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .founder-home-watermark{position:absolute;right:-3%;bottom:-22%;z-index:-1;color:#b77f8d0d;font:clamp(150px,24vw,330px)/1 'Playfair Display',serif;pointer-events:none}
 @media(max-width:700px){.founder-home-intro{padding:58px 22px 66px}.founder-home-inner{grid-template-columns:1fr;gap:38px}.founder-home-photo-wrap{max-width:100%;padding-right:12px}.founder-home-photo{height:min(112vw,440px);max-height:440px}.founder-home-copy h2{font-size:clamp(37px,10vw,52px)}.founder-home-message{font-size:14px;line-height:1.9}.founder-home-watermark{right:-5%;bottom:-9%;font-size:190px}}
 @media(prefers-reduced-motion:reduce){.founder-home-photo img,.founder-home-link{transition:none}}
+
+
+/* Keep Peach & Apricot exclusive to its own selectable theme. */
+body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:has(.customer-account-page),body:has(.shopping-bag-page),body:has(.policy-page){background:#fffaf7!important}
+.site-shell:not([data-ff-theme="peach-apricot"]),.guides-page,.style-archive-page,.customer-account-page,.shopping-bag-page,.policy-page{background:var(--paper,#fffaf7)!important}
+.site-shell:not([data-ff-theme="peach-apricot"]):before,.guides-page:before,.style-archive-page:before,.customer-account-page:before,.shopping-bag-page:before,.policy-page:before{background:none!important;opacity:0!important}
+.site-shell:not([data-ff-theme="peach-apricot"]) .announcement{background:var(--pink,#f1dfe4)!important;color:var(--plum,#72545b)!important}
+.site-shell:not([data-ff-theme="peach-apricot"]) .hero{background:var(--pink,#f1dfe4)!important}
+.site-shell:not([data-ff-theme="peach-apricot"]) .hero-art,.site-shell:not([data-ff-theme="peach-apricot"]) .collection-art,.site-shell:not([data-ff-theme="peach-apricot"]) .lookbook-art{background:linear-gradient(135deg,#e4c4cd,#f4e6e3 55%,#c99ba8)!important}
+.site-shell:not([data-ff-theme="peach-apricot"]) .marquee{background:var(--pink,#f1dfe4)!important;color:var(--plum,#72545b)!important}
+.site-shell:not([data-ff-theme="peach-apricot"]) .collection-feature,.site-shell:not([data-ff-theme="peach-apricot"]) .lookbook-section{background:var(--pink,#f1dfe4)!important}
+.site-shell:not([data-ff-theme="peach-apricot"]) .swap-callout{background:var(--pink,#f1dfe4)!important}
+.admin-shared-shell,.breezia-page{background:linear-gradient(145deg,#fffaf7,#f6e9e9 58%,#fffaf7)!important}
+.admin-shared-content .admin-page{background:transparent!important}
