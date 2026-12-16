@@ -4942,3 +4942,30 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .site-shell[data-ff-theme="rose"] .drawer,.site-shell[data-ff-theme="rose"] .product-modal{background:#fffaf7;color:#302725}
 .seasonal-theme-preview[data-ff-theme="rose"]{background:linear-gradient(135deg,#e4c4cd,#f4e6e3 55%,#c99ba8);color:#302725}
 .seasonal-theme-preview[data-ff-theme="rose"] strong{color:#72545b}
+
+
+/* Homepage personal introduction — Signature Rose editorial treatment */
+.founder-home-intro{position:relative;isolation:isolate;overflow:hidden;padding:clamp(58px,8vw,112px) clamp(22px,8vw,10%);background:linear-gradient(135deg,#fff9f7 0%,#f7e9e8 48%,#f2dfdf 100%)}
+.founder-home-inner{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,.88fr) minmax(0,1.12fr);gap:clamp(38px,7vw,100px);align-items:center}
+.founder-home-photo-wrap{position:relative;max-width:440px;width:100%;padding:0 18px 28px 0}
+.founder-home-photo{position:relative;height:clamp(340px,43vw,540px);background:linear-gradient(145deg,#eed9d9,#e6c9ca);overflow:hidden;box-shadow:18px 18px 0 #d9b8bc55}
+.founder-home-photo:after{content:"";position:absolute;inset:14px;border:1px solid #fff9;pointer-events:none}
+.founder-home-photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.founder-home-photo-wrap:hover .founder-home-photo img{transform:scale(1.035)}
+.founder-home-photo span{display:grid;place-items:center;height:100%;font:clamp(64px,8vw,100px) 'Playfair Display',serif;color:#a77c83}
+.founder-home-photo-caption{position:absolute;right:0;bottom:0;padding:11px 15px;background:#fffaf7;color:#927078;font-size:8px;letter-spacing:.17em}
+.founder-home-copy{position:relative;z-index:1;max-width:610px}
+.founder-home-copy>.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;color:#9e737d}
+.founder-home-copy>.eyebrow span{font-size:17px;color:#c58d98}
+.founder-home-copy h2{font:400 clamp(38px,5vw,65px)/1.08 'Playfair Display',serif;letter-spacing:-.035em;margin:0 0 26px;color:#382d2d}
+.founder-home-copy h2 em{color:#b77f8d;font-weight:400}
+.founder-home-rule{width:66px;height:1px;background:#c18d97;margin:0 0 25px}
+.founder-home-copy h3{font:400 27px 'Playfair Display',serif;margin:0 0 5px;color:#3b3030}
+.founder-home-role{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a2767e;margin:0 0 22px}
+.founder-home-message{max-width:570px;color:#716361;font-size:clamp(14px,1.2vw,16px);line-height:2;white-space:pre-line;margin:0 0 28px}
+.founder-home-link{display:inline-flex;align-items:center;gap:18px;padding:13px 0;border-bottom:1px solid #bd8993;color:#76535c;text-decoration:none;text-transform:uppercase;font-size:9px;letter-spacing:.16em;transition:gap .25s ease,color .25s ease}
+.founder-home-link:hover{gap:26px;color:#a65f72}
+.founder-home-link span{font-size:16px}
+.founder-home-watermark{position:absolute;right:-3%;bottom:-22%;z-index:-1;color:#b77f8d0d;font:clamp(150px,24vw,330px)/1 'Playfair Display',serif;pointer-events:none}
+@media(max-width:700px){.founder-home-intro{padding:58px 22px 66px}.founder-home-inner{grid-template-columns:1fr;gap:38px}.founder-home-photo-wrap{max-width:100%;padding-right:12px}.founder-home-photo{height:min(112vw,440px);max-height:440px}.founder-home-copy h2{font-size:clamp(37px,10vw,52px)}.founder-home-message{font-size:14px;line-height:1.9}.founder-home-watermark{right:-5%;bottom:-9%;font-size:190px}}
+@media(prefers-reduced-motion:reduce){.founder-home-photo img,.founder-home-link{transition:none}}
