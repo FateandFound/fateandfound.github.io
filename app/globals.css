@@ -5012,3 +5012,9 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
   .founder-home-message{font-size:14px;line-height:1.85}
   .founder-home-watermark{right:-4%;bottom:-6%;font-size:150px}
 }
+
+
+/* Show the complete founder portrait in the existing tall editorial frame. */
+.founder-home-photo{aspect-ratio:3/4!important;background:#fffaf7!important;overflow:hidden!important}
+.founder-home-photo img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important}
+@media(max-width:700px){.founder-home-photo{aspect-ratio:3/4!important;height:auto!important;max-height:520px!important}.founder-home-photo img{object-fit:contain!important}}
