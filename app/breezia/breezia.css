@@ -111,7 +111,7 @@
   isolation:isolate;
   background:linear-gradient(128deg,#eaf6ff 0%,#d5eaff 28%,#a9cff0 62%,#789fc9 100%);
   background-size:180% 180%;
-  animation:breezia-blue-drift 22s ease-in-out infinite alternate;
+  animation:breezia-blue-drift 5s ease-in-out infinite alternate;
 }
 .breezia-page:before{
   content:"";
@@ -125,7 +125,7 @@
     radial-gradient(ellipse at 88% 24%,#4d7eae55 0%,transparent 38%),
     radial-gradient(ellipse at 55% 100%,#b8dcf8aa 0%,transparent 42%);
   background-size:140% 140%;
-  animation:breezia-ambient-float 18s ease-in-out infinite alternate;
+  animation:breezia-ambient-float 4s ease-in-out infinite alternate;
 }
 .breezia-page .admin-editor,
 .breezia-page .admin-inventory,
