@@ -55,3 +55,5 @@
 .workspace-editor-panel:fullscreen .workspace-share-panel,.workspace-editor-panel.workspace-editor-fullscreen .workspace-share-panel{max-width:1050px;margin-left:auto;margin-right:auto}
 .workspace-editor-panel:fullscreen .workspace-paper:focus,.workspace-editor-panel.workspace-editor-fullscreen .workspace-paper:focus{outline:none}
 @media(max-width:700px){.workspace-editor-panel:fullscreen,.workspace-editor-panel.workspace-editor-fullscreen{padding:12px}.workspace-editor-panel:fullscreen .workspace-paper,.workspace-editor-panel.workspace-editor-fullscreen .workspace-paper{padding:22px 16px;min-height:calc(100vh - 240px)}}
+
+.workspace-editor-panel.workspace-editor-fullscreen:not(:fullscreen){position:fixed;inset:0;z-index:9999;overflow:auto;width:100vw;height:100vh;box-sizing:border-box}
