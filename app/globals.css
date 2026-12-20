@@ -5262,3 +5262,34 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
     max-height:calc(100dvh - 100px)!important;
   }
 }
+
+
+/* Partnerships & collaborations */
+.partnerships-page{min-height:100vh;background:#fbf6f2;color:#302725}
+.partnerships-header,.partnerships-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 7%;border-bottom:1px solid #eadfdb;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.partnerships-header a:first-child,.partnerships-footer span{font:15px 'Playfair Display',serif;letter-spacing:.04em}
+.partnerships-hero{padding:100px 20px 90px;text-align:center;background:linear-gradient(135deg,#f4e4e5,#f8efec 55%,#ead5d8)}
+.partnerships-hero h1{font:400 clamp(48px,8vw,86px)/1.02 'Playfair Display',serif;letter-spacing:-.045em;margin:16px 0}
+.partnerships-hero h1 em,.partnerships-section h2 em{color:#b77f8d;font-weight:400}
+.partnerships-hero>p:last-child{max-width:620px;margin:22px auto 0;color:#817572;font-size:12px;line-height:2}
+.partnerships-content{max-width:1100px;margin:0 auto;padding:85px 7%}
+.partnerships-intro{text-align:center;max-width:760px;margin:0 auto 60px}
+.partnerships-intro h2,.partnerships-section h2{font:400 clamp(34px,5vw,52px)/1.1 'Playfair Display',serif;margin:0 0 18px}
+.partnerships-intro p,.partnerships-card p,.partnerships-section>p{color:#817572;font-size:11px;line-height:2}
+.partnerships-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.partnerships-card{padding:30px;background:#fffaf7;border:1px solid #eadfdb;border-radius:18px}
+.partnerships-card>span{font:italic 24px 'Playfair Display',serif;color:#bd8b95}
+.partnerships-card h3{font:25px 'Playfair Display',serif;font-weight:400;margin:16px 0 9px}
+.partnerships-card p{margin:0}
+.partnerships-cta{margin:70px 0;padding:48px 35px;text-align:center;background:#f2e5e2;border-radius:22px}
+.partnerships-cta h2{font:400 clamp(32px,4vw,46px)/1.1 'Playfair Display',serif;margin:0 0 14px}
+.partnerships-cta p{max-width:580px;margin:0 auto 25px;color:#817572;font-size:11px;line-height:1.9}
+.partnerships-logos{padding-top:65px;border-top:1px solid #eadfdb;text-align:center}
+.partnerships-logos>p{max-width:600px;margin:0 auto 30px;color:#817572;font-size:11px;line-height:1.9}
+.partnership-logo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.partnership-logo-card{min-height:125px;padding:18px;display:grid;place-items:center;background:#fffaf7;border:1px solid #eadfdb;border-radius:14px}
+.partnership-logo-card img{display:block;max-width:100%;max-height:76px;object-fit:contain}
+.partnership-logo-card span{font-size:9px;letter-spacing:.1em;color:#817572}
+.partnership-logo-empty{padding:30px;border:1px dashed #cdb8b5;border-radius:14px;color:#817572;font-size:10px;line-height:1.8}
+.partnerships-footer{border-top:1px solid #eadfdb;border-bottom:0}
+@media(max-width:650px){.partnerships-hero{padding:75px 7%}.partnerships-content{padding:65px 6%}.partnerships-grid{grid-template-columns:1fr}.partnerships-card{padding:25px}.partnerships-cta{padding:38px 22px;margin:50px 0}.partnership-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.partnerships-header,.partnerships-footer{padding:20px 6%;font-size:8px}}
