@@ -5305,3 +5305,152 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .site-shell .swap-parking-note strong{color:var(--ink)}
 .site-shell .swap-location .button{flex-shrink:0}
 @media(max-width:600px){.site-shell .swap-location{align-items:flex-start;flex-direction:column;gap:20px}.site-shell .swap-location .button{width:100%;justify-content:space-between}}
+
+
+/* Partnership pages — animated blush pink to apricot ombre refresh */
+.partnerships-page,.partnership-enquiry-page{
+  --part-ink:#49343a;--part-muted:#806b6c;--part-rose:#b86f83;--part-apricot:#d9825c;
+  min-height:100vh;color:var(--part-ink);
+  background:linear-gradient(125deg,#fff6f5 0%,#f8e2e8 25%,#f6d6cb 52%,#f8c9ad 76%,#fff0e4 100%);
+  background-size:240% 240%;animation:partnership-ombre-drift 16s ease-in-out infinite alternate;
+}
+.partnerships-header,.partnerships-footer,.partnership-enquiry-header,.partnership-enquiry-footer{
+  position:relative;z-index:2;border-color:#b9828060;color:#63484a;
+  backdrop-filter:blur(12px);background:#fff8f48a;
+}
+.partnerships-header nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px)}
+.partnerships-header a,.partnerships-footer a,.partnership-enquiry-header>a:last-child,.partnership-enquiry-footer a{transition:color .2s ease}
+.partnerships-header a:hover,.partnerships-footer a:hover,.partnership-enquiry-header>a:last-child:hover,.partnership-enquiry-footer a:hover{color:#bd6e76}
+.partnerships-hero{
+  position:relative;isolation:isolate;overflow:hidden;min-height:590px;padding:clamp(90px,12vw,155px) 20px 110px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(118deg,#f8e3e9e8 0%,#f4d1d0df 48%,#f5c19fe8 100%);
+}
+.partnerships-hero:before,.partnerships-hero:after{
+  content:"";position:absolute;z-index:-1;border:1px solid #fff9;border-radius:44% 56% 61% 39%;
+  width:clamp(260px,38vw,510px);height:clamp(260px,38vw,510px);animation:partnership-orbit 32s linear infinite;
+}
+.partnerships-hero:before{left:-12%;top:-28%;transform:rotate(22deg)}
+.partnerships-hero:after{right:-13%;bottom:-35%;width:clamp(300px,43vw,570px);height:clamp(300px,43vw,570px);animation-direction:reverse}
+.partnerships-hero h1{position:relative;z-index:1;color:#503943;text-shadow:0 3px 30px #fff6}
+.partnerships-hero h1 em,.partnerships-intro h2 em,.partnerships-cta h2 em,.partnerships-logos h2 em{color:#bd7184}
+.partnerships-hero>p:last-of-type{position:relative;z-index:1;max-width:640px;color:#765c5b;font-size:13px}
+.partnerships-hero-link{position:relative;z-index:1;display:inline-flex;gap:36px;align-items:center;margin-top:32px;padding:15px 21px;border:1px solid #9e6570;border-radius:40px;color:#69434b;font-size:9px;letter-spacing:.13em;text-transform:uppercase;transition:transform .25s,background .25s}
+.partnerships-hero-link:hover{transform:translateY(-3px);background:#fff8f5a8}
+.partnerships-content{max-width:1160px;padding:clamp(65px,9vw,115px) 6%}
+.partnerships-intro{max-width:790px;margin-bottom:70px}
+.partnerships-intro h2{color:#503943}
+.partnerships-intro>p:last-child{max-width:680px;margin:22px auto 0;color:#755f60;font-size:13px;line-height:2}
+.partnerships-grid{gap:20px}
+.partnerships-card{
+  position:relative;isolation:isolate;overflow:hidden;min-height:225px;padding:clamp(26px,4vw,40px);
+  border:1px solid #fff9;border-radius:24px;background:linear-gradient(145deg,#fffaf5e8,#fbe9e8d9 58%,#f7d8c8e8);
+  box-shadow:0 18px 45px #8b59631a;transition:transform .35s,box-shadow .35s,border-color .35s;
+}
+.partnerships-card:hover{transform:translateY(-6px);box-shadow:0 24px 55px #8b596329;border-color:#fff}
+.partnerships-card>span{color:#b76f83}
+.partnerships-card h3{color:#523b40;font-size:28px}
+.partnerships-card p{max-width:430px;color:#796364;font-size:12px}
+.partnerships-card i{position:absolute;right:24px;bottom:12px;color:#d99583;font-size:48px;font-style:normal;opacity:.55}
+.partnerships-cta{
+  position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:28px;
+  margin:clamp(65px,9vw,110px) 0;padding:clamp(35px,6vw,70px);border:1px solid #fff9;border-radius:30px;
+  text-align:left;background:linear-gradient(118deg,#f7dfe7 0%,#f4cfc9 50%,#f6c29f 100%);
+  box-shadow:0 24px 65px #9b5d591a;
+}
+.partnerships-cta-copy{position:relative;z-index:1}
+.partnerships-cta h2{color:#503943;font-size:clamp(35px,4vw,52px)}
+.partnerships-cta p:not(.eyebrow){max-width:500px;margin:17px 0 26px;color:#765d5c;font-size:12px;line-height:1.9}
+.partnerships-cta-button{border-radius:40px;background:#49343a;color:#fff8f3;box-shadow:0 10px 25px #6f41422b;transition:transform .25s,background .25s}
+.partnerships-cta-button:hover{transform:translateY(-3px);background:#8f5260}
+.partnerships-cta-art{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid #fff9;border-radius:48% 48% 22px 22px;background:linear-gradient(150deg,#fff8f2a8,#e9a78c99);box-shadow:inset 0 0 55px #fff7}
+.partnerships-cta-art span{font:clamp(58px,8vw,100px)/1 'Playfair Display',serif;color:#895665;letter-spacing:-.08em}
+.partnerships-cta-art small{margin-top:18px;color:#835d5a;font-size:8px;letter-spacing:.24em}
+.partnerships-logos{border-color:#d7a9a0}
+.partnerships-logos h2{color:#503943}
+.partnerships-logos>p{color:#765f60;font-size:12px}
+.partnership-logo-card{background:#fffaf5d9;border-color:#fff;border-radius:18px}
+.partnership-logo-empty{border-color:#c58e8b;color:#765f60;background:#fff8f477}
+.partnerships-footer{margin-top:0}
+
+.partnership-enquiry-header{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px clamp(20px,7vw,100px);border-bottom:1px solid #b9828060}
+.partnership-wordmark,.partnership-enquiry-footer>span{font:16px 'Playfair Display',serif;letter-spacing:.06em;color:#503943}
+.partnership-enquiry-header>a:last-child{font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.partnership-enquiry-hero{padding:clamp(65px,9vw,105px) 20px 55px;text-align:center}
+.partnership-enquiry-hero h1{margin:0;color:#503943;font:400 clamp(46px,7vw,76px)/1.04 'Playfair Display',serif;letter-spacing:-.045em}
+.partnership-enquiry-hero h1 em{color:#bd7184;font-weight:400}
+.partnership-enquiry-hero>p:last-child{max-width:650px;margin:22px auto 0;color:#765f60;font-size:13px;line-height:1.9}
+.partnership-enquiry-layout{max-width:1180px;margin:0 auto;padding:35px 6% 100px;display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr);gap:clamp(35px,7vw,90px);align-items:start}
+.partnership-enquiry-aside{position:sticky;top:35px;padding:32px 0}
+.partnership-enquiry-aside h2{max-width:400px;margin:0 0 18px;color:#503943;font:400 clamp(35px,4vw,48px)/1.08 'Playfair Display',serif}
+.partnership-enquiry-aside h2 em{color:#c47d68;font-weight:400}
+.partnership-enquiry-aside>p:not(.eyebrow){color:#765f60;font-size:12px;line-height:1.9}
+.enquiry-aside-note{display:flex;gap:16px;align-items:flex-start;margin-top:26px;padding-top:18px;border-top:1px solid #b9828060}
+.enquiry-aside-note span{font:italic 22px 'Playfair Display',serif;color:#bd7184}
+.enquiry-aside-note p{margin:2px 0 0;color:#765f60;font-size:11px;line-height:1.8}
+.enquiry-back-link{display:inline-block;margin-top:35px;color:#925866;font-size:9px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #bd8790;padding-bottom:7px}
+.partnership-enquiry-form{display:grid;gap:20px;padding:clamp(25px,4vw,48px);border:1px solid #fff;border-radius:28px;background:linear-gradient(145deg,#fffaf7f2,#fff0e9ed 55%,#fbe1d7ed);box-shadow:0 25px 75px #89574c20;backdrop-filter:blur(14px)}
+.enquiry-form-heading{padding-bottom:10px;border-bottom:1px solid #ecd1c8}
+.enquiry-form-heading h2{margin:0;color:#503943;font:400 36px/1.1 'Playfair Display',serif}
+.enquiry-form-heading h2 em{color:#c47d68;font-weight:400}
+.enquiry-form-heading>p:last-child{margin:10px 0 0;color:#896e67;font-size:10px}
+.partnership-enquiry-form label{display:grid;gap:9px;color:#805c5b;font-size:9px;letter-spacing:.12em}
+.partnership-enquiry-form input,.partnership-enquiry-form select,.partnership-enquiry-form textarea{
+  width:100%;min-height:48px;padding:13px 14px;border:1px solid #e6c6bd;border-radius:12px;
+  background:#fffaf7;color:#49343a;font:12px 'DM Sans',sans-serif;letter-spacing:0;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.partnership-enquiry-form textarea{resize:vertical;line-height:1.7}
+.partnership-enquiry-form input:focus,.partnership-enquiry-form select:focus,.partnership-enquiry-form textarea:focus{border-color:#c47d68;box-shadow:0 0 0 3px #e6a98c35;background:#fff}
+.enquiry-form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.partnership-submit-button{justify-content:space-between;width:100%;min-height:52px;padding:16px 20px;border-radius:14px;background:linear-gradient(105deg,#9f596d,#c87875 52%,#d8875f);color:#fffaf5;box-shadow:0 10px 25px #a45e5730;transition:transform .2s,filter .2s}
+.partnership-submit-button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
+.partnership-submit-button:disabled{opacity:.65;cursor:wait}
+.partnership-form-success,.partnership-form-message{margin:0;padding:13px 15px;border-radius:12px;background:#fff7f1;color:#526b50;font-size:11px;line-height:1.7}
+.partnership-form-message{color:#9b4e43}
+.partnership-form-privacy{margin:0;color:#927b73;font-size:9px;line-height:1.7;text-align:center}
+.partnership-enquiry-footer{min-height:80px;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px clamp(20px,7vw,100px);border-top:1px solid #b9828060;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+
+.site-shell .contact-section{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:0 clamp(12px,2.5vw,38px);padding:clamp(65px,8vw,110px) clamp(24px,8vw,110px);
+  border:1px solid #fff9;border-radius:32px;
+  background:linear-gradient(125deg,#f8e3e9 0%,#f5d4d0 48%,#f6c5a6 100%)!important;
+}
+.site-shell .contact-section:before{content:"";position:absolute;z-index:-1;right:-130px;top:-170px;width:420px;height:420px;border:1px solid #fff9;border-radius:44% 56% 58% 42%;pointer-events:none}
+.site-shell .contact-section h2{color:#503943}
+.site-shell .contact-section h2 em{color:#bd7184}
+.site-shell .contact-section>div>p:not(.eyebrow){max-width:420px;color:#765f60;font-size:12px;line-height:1.9}
+.site-shell .contact-detail{color:#503943}
+.site-shell .contact-detail span{color:#8c6866}
+.site-shell .contact-form{position:relative;z-index:1;padding:clamp(22px,3vw,36px);border:1px solid #fff;border-radius:24px;background:#fffaf5d9;box-shadow:0 18px 50px #8d5a501a}
+.site-shell .contact-form label{color:#805c5b}
+.site-shell .contact-form input,.site-shell .contact-form select,.site-shell .contact-form textarea{background:#fffaf7;border:1px solid #e6c6bd;border-radius:11px;padding:12px;color:#49343a}
+.site-shell .contact-form input:focus,.site-shell .contact-form select:focus,.site-shell .contact-form textarea:focus{border-color:#c47d68;box-shadow:0 0 0 3px #e6a98c35}
+.site-shell .contact-form .dark-button{border-radius:12px;background:linear-gradient(105deg,#9f596d,#c87875 52%,#d8875f);color:#fffaf5}
+@keyframes partnership-ombre-drift{0%{background-position:0% 45%}100%{background-position:100% 55%}}
+@keyframes partnership-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:760px){
+  .partnerships-hero{min-height:500px;padding:78px 7%}
+  .partnerships-content{padding:65px 6%}
+  .partnerships-cta{grid-template-columns:1fr}
+  .partnerships-cta-art{min-height:165px}
+  .partnership-enquiry-layout{grid-template-columns:1fr;padding:20px 6% 70px;gap:20px}
+  .partnership-enquiry-aside{position:static;padding:15px 0}
+  .enquiry-form-row{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .partnerships-header nav{gap:12px}
+  .partnerships-header nav a{font-size:8px}
+  .partnership-enquiry-header{padding:17px 6%;align-items:flex-start}
+  .partnership-enquiry-header>a:last-child{text-align:right;max-width:150px;line-height:1.6}
+  .partnership-enquiry-hero{padding:60px 7% 35px}
+  .partnership-enquiry-form{padding:23px 18px;border-radius:22px}
+  .enquiry-form-heading h2{font-size:31px}
+  .partnership-enquiry-footer{flex-wrap:wrap;padding:20px 6%;font-size:8px}
+  .partnerships-footer{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .partnerships-page,.partnership-enquiry-page,.partnerships-hero:before,.partnerships-hero:after,
+  .partnerships-card,.partnerships-hero-link,.partnerships-cta-button{animation:none!important;transition:none!important}
+}
