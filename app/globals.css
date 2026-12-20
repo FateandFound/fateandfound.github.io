@@ -5454,3 +5454,11 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
   .partnerships-page,.partnership-enquiry-page,.partnerships-hero:before,.partnerships-hero:after,
   .partnerships-card,.partnerships-hero-link,.partnerships-cta-button{animation:none!important;transition:none!important}
 }
+
+
+/* Support hub enquiry hierarchy */
+.admin-sector-card-business-wide{grid-column:1/-1;min-height:125px;background:linear-gradient(125deg,#fff7f5 0%,#fffaf6 55%,#f9eee9 100%);border-color:#e8cfd0}
+.admin-sector-card-business-wide>strong{font-size:21px}
+.admin-sector-card-customer-half{grid-column:span 1;min-height:118px;padding:16px;gap:9px}
+.admin-sector-card-customer-half>strong{font-size:16px}
+@media(max-width:760px){.admin-sector-card-business-wide,.admin-sector-card-customer-half{grid-column:1/-1}}
