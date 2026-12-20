@@ -5464,58 +5464,20 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 @media(max-width:760px){.admin-sector-card-business-wide,.admin-sector-card-customer-half{grid-column:1/-1}}
 
 
-/* Fate & Found — blush/apricot woodland atmosphere */
+/* Fate & Found — blush pink and apricot ombre footer */
 .site-footer{
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  background:linear-gradient(118deg,#f5dfe5 0%,#f8e7df 48%,#f7d7bf 100%);
+  background:linear-gradient(115deg,#f8e5eb 0%,#f4d7df 28%,#f6d2c4 62%,#f8c9a9 100%);
   color:#674d50;
 }
-.site-footer .footer-main{position:relative;z-index:2;padding-bottom:24px}
+.site-footer .footer-main{position:relative;z-index:1;padding-bottom:24px}
 .site-footer .footer-main>p{color:#8a6268}
 .site-footer .footer-nav a,
 .site-footer .footer-social a{color:#704f54;transition:color .2s ease,transform .2s ease}
 .site-footer .footer-nav a:hover,
 .site-footer .footer-social a:hover{color:#a65f72;transform:translateX(3px)}
 .site-footer .footer-social span{color:#9b7377}
-.site-footer .footer-legal{position:relative;z-index:2;border-top:1px solid #d8b7b4;color:#795c5d}
-.footer-fauna{display:block;position:relative;z-index:1;width:100%;height:clamp(76px,10vw,125px);margin:-2px auto -3px;color:#a66f79;opacity:.62;overflow:visible}
-.footer-deer{fill:currentColor}
-.footer-deer-two{opacity:.78}
-.footer-deer-three{opacity:.9}
-
-/* A flock with real wing beats and independent flight paths */
-.ff-wildlife{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}
-.ff-bird-flight{position:absolute;left:0;top:0;width:58px;height:38px;will-change:transform;animation:ff-bird-flight 36s linear infinite}
-.ff-bird-flight svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px #8d687022)}
-.ff-bird-body,.ff-bird-tail,.ff-bird-wing{fill:#80666a}
-.ff-bird-body{opacity:.95}
-.ff-bird-tail{opacity:.8}
-.ff-bird-wing{transform-box:fill-box}
-.ff-bird-wing-left{transform-origin:100% 100%;animation:ff-wing-left .48s ease-in-out infinite alternate}
-.ff-bird-wing-right{transform-origin:0% 100%;animation:ff-wing-right .48s ease-in-out infinite alternate}
-.ff-bird-flight-1{top:16vh;animation-duration:38s;animation-delay:-25s;width:52px;opacity:.7}
-.ff-bird-flight-2{top:29vh;animation-duration:46s;animation-delay:-11s;width:40px;opacity:.56}
-.ff-bird-flight-3{top:11vh;animation-duration:43s;animation-delay:-34s;width:62px;opacity:.76}
-.ff-bird-flight-4{top:42vh;animation-duration:52s;animation-delay:-19s;width:34px;opacity:.48}
-@keyframes ff-bird-flight{
-  0%{transform:translate3d(-12vw,0,0) rotate(-4deg)}
-  18%{transform:translate3d(12vw,-2vh,0) rotate(1deg)}
-  43%{transform:translate3d(48vw,1.5vh,0) rotate(-2deg)}
-  68%{transform:translate3d(78vw,-2vh,0) rotate(2deg)}
-  100%{transform:translate3d(116vw,-.5vh,0) rotate(-3deg)}
-}
-@keyframes ff-wing-left{from{transform:rotate(25deg) scaleY(.55)}to{transform:rotate(-24deg) scaleY(1.08)}}
-@keyframes ff-wing-right{from{transform:rotate(-25deg) scaleY(.55)}to{transform:rotate(24deg) scaleY(1.08)}}
-@media(max-width:600px){
-  .ff-bird-flight-1{top:18vh;width:39px}
-  .ff-bird-flight-2{top:33vh;width:31px}
-  .ff-bird-flight-3{top:12vh;width:46px}
-  .ff-bird-flight-4{top:46vh;width:27px}
-  .footer-fauna{height:75px}
-}
-@media(prefers-reduced-motion:reduce){
-  .ff-wildlife{display:none}
-  .site-footer .footer-nav a,.site-footer .footer-social a{transition:none}
-}
+.site-footer .footer-legal{position:relative;z-index:1;border-top:1px solid #d8b7b4;color:#795c5d}
+@media(prefers-reduced-motion:reduce){.site-footer .footer-nav a,.site-footer .footer-social a{transition:none}}
