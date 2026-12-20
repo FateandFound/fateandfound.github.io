@@ -5,6 +5,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Fate & Found — Pre-loved, Re-loved",
   description: "Discover pre-loved clothing, thoughtful op shopping and the Fate & Found community swap shop. Bring, swap and love.",
+  verification: {
+    google: "s5cn5mwcJuVo69F2FcGf-BPetMw947Artpldk4Ba4H4",
+  },
   openGraph: {
     title: "Fate & Found — Pre-loved, Re-loved",
     description: "Good clothes deserve another life. Discover Fate & Found.",
