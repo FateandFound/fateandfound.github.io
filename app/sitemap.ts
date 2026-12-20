@@ -9,13 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1.0 },
     { path: "/style-archive/", priority: 0.8 },
     { path: "/guides/", priority: 0.7 },
-    { path: "/policies/", priority: 0.5 },
-    { path: "/bag/", priority: 0.4 },
-    { path: "/account/", priority: 0.4 },
+    { path: "/policies/", priority: 0.6 },
+    { path: "/returns/", priority: 0.5 },
   ];
 
   return pages.map(({ path, priority }) => ({
     url: new URL(path, siteUrl).toString(),
+    lastModified: new Date(),
     changeFrequency: "weekly",
     priority,
   }));
