@@ -5503,3 +5503,10 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
   border-top-color:#d9b5b5 !important;
   color:#795b60 !important;
 }
+
+
+/* Laptop and desktop shop pagination: reveal products in groups of eight. */
+.site-shell .desktop-load-more{display:block;width:min(100%,320px);margin:24px auto 0;padding:14px 22px;border:1px solid #cda9b8;border-radius:999px;background:#fff;color:#69495a;font:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;}
+.site-shell .desktop-load-more:active{transform:scale(.98)}
+.site-shell .desktop-view-less{margin-top:10px;background:transparent}
+@media(max-width:600px){.site-shell .desktop-load-more{display:none}}
