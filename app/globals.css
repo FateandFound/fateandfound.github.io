@@ -5293,3 +5293,15 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .partnership-logo-empty{padding:30px;border:1px dashed #cdb8b5;border-radius:14px;color:#817572;font-size:10px;line-height:1.8}
 .partnerships-footer{border-top:1px solid #eadfdb;border-bottom:0}
 @media(max-width:650px){.partnerships-hero{padding:75px 7%}.partnerships-content{padding:65px 6%}.partnerships-grid{grid-template-columns:1fr}.partnerships-card{padding:25px}.partnerships-cta{padding:38px 22px;margin:50px 0}.partnership-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.partnerships-header,.partnerships-footer{padding:20px 6%;font-size:8px}}
+
+
+/* Swap Shop public location details */
+.site-shell .swap-location{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:38px;padding:clamp(24px,4vw,42px);border:1px solid #efdce3;border-radius:26px;background:linear-gradient(135deg,#fff,#fff5f8)}
+.site-shell .swap-location .eyebrow{margin-bottom:12px}
+.site-shell .swap-location h3{margin:0;font:400 clamp(27px,3vw,38px)/1.15 'Playfair Display',serif;color:#493542}
+.site-shell .swap-location h3 em{color:#b77f8d;font-weight:400}
+.site-shell .swap-location-address{font-size:13px;line-height:1.9;color:var(--ink);margin:17px 0 10px}
+.site-shell .swap-parking-note{max-width:560px;margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.site-shell .swap-parking-note strong{color:var(--ink)}
+.site-shell .swap-location .button{flex-shrink:0}
+@media(max-width:600px){.site-shell .swap-location{align-items:flex-start;flex-direction:column;gap:20px}.site-shell .swap-location .button{width:100%;justify-content:space-between}}
