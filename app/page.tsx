@@ -64,7 +64,6 @@ export default function Home() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedProduct, zoomedImageUrl]);
-  const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
   const [siteSettings,setSiteSettings] = useState({theme:"rose",sparkles_enabled:true,music_enabled:false,youtube_playlist_url:""});
   const [automaticTheme,setAutomaticTheme] = useState("rose");
   const [homepageVideos,setHomepageVideos] = useState<Array<{id:string;title:string;caption:string|null;video_url:string;video_type:string}>>([]);
@@ -141,14 +140,11 @@ export default function Home() {
   useEffect(() => {
     try {
       const storedSaved = JSON.parse(localStorage.getItem("ff-saved") || "[]");
-      const storedViewed = JSON.parse(localStorage.getItem("ff-recently-viewed") || "[]");
       if (Array.isArray(storedSaved)) setSaved(storedSaved.filter((id): id is string => typeof id === "string"));
-      if (Array.isArray(storedViewed)) setRecentlyViewed(storedViewed.filter((id): id is string => typeof id === "string"));
     } catch { /* Ignore invalid local browser storage. */ }
   }, []);
 
   useEffect(() => { localStorage.setItem("ff-saved", JSON.stringify(saved)); }, [saved]);
-  useEffect(() => { localStorage.setItem("ff-recently-viewed", JSON.stringify(recentlyViewed)); }, [recentlyViewed]);
 
   useEffect(() => {
     if (!supabase) return;
@@ -295,9 +291,7 @@ export default function Home() {
   const viewProduct = (product: Product) => {
     setSelectedProduct(product);
     setGalleryIndex(0);
-    setRecentlyViewed(current => [product.id, ...current.filter(id => id !== product.id)].slice(0, 8));
   };
-  const recentProducts = recentlyViewed.map(id => products.find(product => product.id === id)).filter((product): product is Product => Boolean(product));
 
   const playlistId = siteSettings.youtube_playlist_url.match(/(?:list=)([A-Za-z0-9_-]+)/)?.[1] || "";
   const youtubeId = (url:string) => url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)?.[1] || "";
@@ -316,7 +310,7 @@ export default function Home() {
           <div className="discover-dropdown">
             <a href="#collections">Collections</a>
             <a href="#about">Our Story</a>
-            <a href="/style-archive/">The Style Archive</a>
+            <a href="/style-archive/">The Fate &amp; Found Lookbook</a>
             <a href="/meet-the-founder/">Meet the Founder</a>
             <a href="/partnerships/">Partnerships &amp; Collaborations</a>
           </div>
@@ -352,14 +346,11 @@ export default function Home() {
     </section>
 
     {products.length > 0 && <section className="section-wrap arrivals-section" id="new-arrivals"><div className="section-title-row"><div><p className="eyebrow">JUST FOUND</p><h2>New <em>arrivals.</em></h2><p className="section-subtitle">The latest pieces added to the Fate & Found edit.</p></div></div><div className="product-grid">{products.slice(0,4).map(p=><article className="product-card" key={`new-${p.id}`}><button className="arrival-card" onClick={()=>viewProduct(p)}><div className="product-photo">{p.image?<img src={p.image} alt={p.name}/>:<span>FATE & FOUND<br/>PRODUCT PHOTO</span>}{p.status==="sold"&&<span className="sold-label">SOLD</span>}</div><div className="product-info"><div><h3>{p.name}</h3><p>{p.category} · Size {p.size}{p.brand ? ` · ${p.brand}` : ""}</p></div><strong>${p.price.toFixed(2)}</strong></div><span className="text-button">View item ↗</span></button></article>)}</div></section>}
-    {recentProducts.length > 0 && <section className="section-wrap recent-section"><p className="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently <em>viewed.</em></h2><div className="product-grid">{recentProducts.map(p=><article className="product-card" key={`recent-${p.id}`}><button className="arrival-card" onClick={()=>viewProduct(p)}><div className="product-photo">{p.image?<img src={p.image} alt={p.name}/>:<span>FATE & FOUND<br/>PRODUCT PHOTO</span>}</div><div className="product-info"><div><h3>{p.name}</h3><p>Size {p.size}</p></div><strong>${p.price.toFixed(2)}</strong></div></button></article>)}</div></section>}
     {founderPreview?.intro?.trim() && <section className="founder-home-intro" aria-label="A personal introduction"><div className="founder-home-inner"><div className="founder-home-photo-wrap"><div className="founder-home-photo">{founderPreview.photo?<img src={founderPreview.photo} alt={founderPreview.name||"Fate & Found founder"}/>:<span>F&amp;F</span>}</div><span className="founder-home-photo-caption">THE PERSON BEHIND FATE &amp; FOUND</span></div><div className="founder-home-copy"><p className="eyebrow">A PERSONAL INTRODUCTION <span>✳</span></p><h2>More than a shop.<br/><em>A story with a person behind it.</em></h2><div className="founder-home-rule" aria-hidden="true"/><h3>{founderPreview.name}</h3><p className="founder-home-role">{founderPreview.title}</p><p className="founder-home-message">{founderPreview.intro}</p><a className="founder-home-link" href="/meet-the-founder/">A little more about me <span aria-hidden="true">↗</span></a></div><span className="founder-home-watermark" aria-hidden="true">F&amp;F</span></div></section>}
 
     {false && (<section className="collection-feature" id="collections"><div className="collection-art"><div className="collection-frame"><span>FATE & FOUND</span><strong>THE<br/>PRE-LOVED<br/><i>EDIT</i></strong><small>ONE-OF-A-KIND FINDS</small></div></div><div className="collection-copy"><p className="eyebrow">A NEW WAY TO LOOK AT OLD FAVOURITES</p><h2>Style that<br/>comes <em>around.</em></h2><p>We believe the best wardrobe is one that keeps evolving. Explore individual pre-loved finds and give good clothing another chance to be loved.</p><a className="button outline-button" href="#shop">Discover the shop ↗</a></div></section>)}
 
     <section className="swap-section section-wrap" id="swap"><div className="section-title-row"><div><p className="eyebrow">THE FATE & FOUND SWAP SHOP</p><h2>Bring. Swap. <em>Love.</em></h2><p className="section-subtitle">A simple cycle that keeps good clothing moving.</p></div></div><div className="swap-steps"><article><span>01</span><h3>Bring</h3><p>Bring in clean, wearable clothing that is ready for another person to enjoy.</p></article><article><span>02</span><h3>Swap</h3><p>Our swap process helps make exchanging pieces clear and fair. The exact acceptance and credit rules will be published before swaps open.</p></article><article><span>03</span><h3>Love</h3><p>Choose a pre-loved find, take it home, and give it a whole new story.</p></article></div><div className="swap-callout"><p>Interested in swapping?</p><a className="text-button" href="#contact" onClick={()=>setFormType("Clothing swap enquiry")}>Ask us about the swap shop ↗</a></div></section>
-
-    <section className="lookbook-section" id="lookbook"><div className="lookbook-art"><span>THE STYLE JOURNAL</span><strong>Wear it<br/><em>your way.</em></strong><small>INSPIRED BY PRE-LOVED</small></div><div className="lookbook-copy"><p className="eyebrow">THE FATE & FOUND LOOKBOOK</p><h2>Make it<br/><em>your own.</em></h2><p>Outfit inspiration, styling ideas and ways to bring pre-loved pieces into your everyday wardrobe. The lookbook will grow alongside our store collection.</p><a className="button outline-button" href="/style-archive/">Explore The Style Archive ↗</a></div></section>
 
     <section className="guides-section section-wrap" id="guides"><p className="eyebrow">SHOP WITH CONFIDENCE</p><h2>Helpful <em>guides.</em></h2><p className="guides-intro">Understand the fit and condition of every pre-loved find before it becomes yours.</p><div className="guide-link-grid"><a href="/guides/#size-guide"><strong>Clothing size guide</strong><span>Labels, fit and garment measurements ↗</span></a><a href="/guides/#condition-guide"><strong>Condition guide</strong><span>What each condition grade means ↗</span></a></div></section>
 
