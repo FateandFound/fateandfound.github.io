@@ -5481,3 +5481,25 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .site-footer .footer-social span{color:#9b7377}
 .site-footer .footer-legal{position:relative;z-index:1;border-top:1px solid #d8b7b4;color:#795c5d}
 @media(prefers-reduced-motion:reduce){.site-footer .footer-nav a,.site-footer .footer-social a{transition:none}}
+
+/* FINAL OVERRIDE: keep the public storefront footer blush/apricot in every seasonal theme. */
+.site-shell .site-footer,
+.site-shell[data-ff-theme] .site-footer,
+.site-footer {
+  background: linear-gradient(112deg,#f9e8ed 0%,#f4d7e0 30%,#f5d0c2 66%,#f8c49f 100%) !important;
+  background-color: #f4d7e0 !important;
+  color: #62464d !important;
+}
+.site-shell .site-footer .footer-main>p,
+.site-footer .footer-main>p { color:#805d64 !important; }
+.site-shell .site-footer .footer-nav a,
+.site-shell .site-footer .footer-social a,
+.site-footer .footer-nav a,
+.site-footer .footer-social a { color:#704e56 !important; }
+.site-shell .site-footer .footer-social span,
+.site-footer .footer-social span { color:#936d70 !important; }
+.site-shell .site-footer .footer-legal,
+.site-footer .footer-legal {
+  border-top-color:#d9b5b5 !important;
+  color:#795b60 !important;
+}
