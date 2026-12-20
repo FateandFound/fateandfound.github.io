@@ -318,6 +318,7 @@ export default function Home() {
             <a href="#about">Our Story</a>
             <a href="/style-archive/">The Style Archive</a>
             <a href="/meet-the-founder/">Meet the Founder</a>
+            <a href="/partnerships/">Partnerships &amp; Collaborations</a>
           </div>
         </details>
       </nav>
