@@ -13,7 +13,6 @@ export default function EnquiriesAdmin(){
  const isPartnership=(item:Enquiry)=>/partnership|collaboration/i.test(item.enquiry_type||"");
  const categoryItems=items.filter(item=>category==="partnership"?isPartnership(item):!isPartnership(item));
  const shown=filter==="active"?categoryItems.filter(x=>x.status!=="resolved"):filter==="all"?categoryItems:categoryItems.filter(x=>x.status==="resolved");
- const pageTitle=category==="partnership"?"Business Collaborations":"Customer enquiries";
  if(!ready)return <main className="admin-page"><p>Loading enquiries…</p></main>;
  if(!allowed)return <main className="admin-page"><section className="admin-login"><h1>Customer enquiries</h1><p>{message||"Sign in through the main admin dashboard first."}</p><a className="button dark-button" href="/admin/">Go to admin dashboard</a></section></main>;
  return <main className="admin-page admin-orders-page"><div className="admin-top"><a href="/admin/">← Dashboard</a><span>FATE &amp; FOUND · {category==="partnership"?"BUSINESS COLLABORATIONS":"CUSTOMER ENQUIRIES"}</span><button className="text-button" onClick={()=>void load()}>Refresh ↻</button></div>
