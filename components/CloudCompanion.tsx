@@ -1,0 +1,33 @@
+"use client";
+
+import { useState } from "react";
+import CloudMascot from "@/components/CloudMascot";
+
+export default function CloudCompanion() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="ff-cloud-companion">
+      {open && (
+        <section className="ff-cloud-message" id="ff-cloud-message" role="dialog" aria-label="Your Fate and Found cloud companion">
+          <button type="button" className="ff-cloud-message-close" onClick={() => setOpen(false)} aria-label="Close cloud message">×</button>
+          <p className="ff-cloud-message-eyebrow">A LITTLE HELLO FROM THE CLOUD</p>
+          <h2>Well, hello there!</h2>
+          <p>I'm here to help you find something lovely. Take a look around and see what catches your eye.</p>
+          <a href="#shop" onClick={() => setOpen(false)}>Explore the edit <span aria-hidden="true">↗</span></a>
+        </section>
+      )}
+      <button
+        type="button"
+        className="ff-cloud-companion-trigger"
+        aria-label={open ? "Close your cloud companion" : "Open your cloud companion"}
+        aria-expanded={open}
+        aria-controls="ff-cloud-message"
+        onClick={() => setOpen(value => !value)}
+      >
+        <span className="ff-cloud-companion-sparkle" aria-hidden="true">✧</span>
+        <CloudMascot className="ff-cloud-companion-art" decorative />
+      </button>
+    </div>
+  );
+}
