@@ -346,10 +346,6 @@ export default function Home() {
           <span>PRE-LOVED FASHION</span><i aria-hidden="true">✳</i><span>ONE-OFF FINDS</span><i aria-hidden="true">✳</i><span>PALMERSTON NORTH</span>
         </div>
       </div>
-      <div className="ff-home-hero-art" aria-label="Fate & Found logo">
-        <div className="ff-home-hero-art-halo" aria-hidden="true"/>
-        <img className="ff-home-hero-logo" src="/logo.svg" alt="Fate &amp; Found logo"/>
-      </div>
     </section>
     <div className="ff-home-trust-strip" aria-label="About Fate and Found">
       <span>Pre-loved fashion</span><i aria-hidden="true">✧</i><span>One-off pieces</span><i aria-hidden="true">✧</i><span>Community-minded style</span>
