@@ -8,6 +8,7 @@ export default function CloudCompanion() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) return null;
+  const shopHref = pathname === "/" ? "#shop" : "/#shop";
 
   return (
     <div className="ff-cloud-companion">
@@ -17,7 +18,7 @@ export default function CloudCompanion() {
           <p className="ff-cloud-message-eyebrow">A LITTLE HELLO FROM THE CLOUD</p>
           <h2>Well, hello there!</h2>
           <p>I'm here to help you find something lovely. Take a look around and see what catches your eye.</p>
-          <a href="#shop" onClick={() => setOpen(false)}>Explore the edit <span aria-hidden="true">↗</span></a>
+          <a href={shopHref} onClick={() => setOpen(false)}>Explore the edit <span aria-hidden="true">↗</span></a>
         </section>
       )}
       <button
