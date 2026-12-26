@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import CloudMascot from "@/components/CloudMascot";
 
 export default function CloudCompanion() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) return null;
 
   return (
     <div className="ff-cloud-companion">
