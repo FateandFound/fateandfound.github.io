@@ -2017,3 +2017,74 @@
   .site-shell .founder-home-photo img,.site-shell .guide-link-grid a,
   .site-shell .faq-section .faq-list details p{animation:none!important;transition-duration:.01ms!important}
 }
+
+
+/* Restore the original Fate & Found logo as the centrepiece of the homepage. */
+.site-shell .ff-home-hero-campaign.ff-home-logo-hero{
+  display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(22px,3vw,34px);min-height:clamp(500px,66vw,690px);
+  padding:clamp(44px,6vw,78px) 6% 34px;text-align:center;
+  background:linear-gradient(145deg,#fff8fb 0%,#f7e5ed 52%,#f2d9df 100%)!important;
+}
+.site-shell .ff-home-logo-hero .ff-cloud-wordmark-wrap{width:100%;display:flex;flex-direction:column;align-items:center}
+.site-shell .ff-home-logo-hero .ff-cloud-wordmark-kicker{margin:0 0 22px;color:#986e7e;font-size:9px;letter-spacing:.27em}
+.site-shell .ff-home-logo-hero .ff-home-logo-title{display:grid;place-items:center;margin:0;line-height:0}
+.site-shell .ff-home-logo-hero .ff-home-logo-title img{
+  display:block;width:clamp(245px,31vw,390px);height:auto;max-width:78vw;
+  filter:drop-shadow(0 18px 24px rgba(111,69,88,.13));
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s ease;
+}
+.site-shell .ff-home-logo-hero .ff-home-logo-title img:hover{transform:translateY(-4px) scale(1.015);filter:drop-shadow(0 23px 28px rgba(111,69,88,.17))}
+.site-shell .ff-home-logo-hero .ff-cloud-wordmark-tagline{margin:0;color:#81596c;font:italic clamp(18px,2vw,24px) 'Playfair Display',Georgia,serif}
+.site-shell .ff-home-logo-hero .ff-home-campaign-foot{max-width:900px;line-height:2;row-gap:5px}
+@media(max-width:700px){
+  .site-shell .ff-home-hero-campaign.ff-home-logo-hero{min-height:0;gap:23px;padding:47px 5% 29px}
+  .site-shell .ff-home-logo-hero .ff-cloud-wordmark-kicker{font-size:7px;letter-spacing:.18em;margin-bottom:17px}
+  .site-shell .ff-home-logo-hero .ff-home-logo-title img{width:min(72vw,320px);max-width:100%}
+  .site-shell .ff-home-logo-hero .ff-cloud-wordmark-tagline{font-size:19px}
+  .site-shell .ff-home-logo-hero .ff-home-campaign-foot{font-size:6px;gap:8px}
+}
+
+/* Founder story: rounded editorial frame, clearer rose contrast and subtle motion. */
+.story-page-v2{background:#fff9fb!important;color:#382b34}
+.story-v2-header{background:rgba(255,250,252,.94)!important;backdrop-filter:blur(12px)}
+.story-v2-hero{background:linear-gradient(125deg,#fff3f7 0%,#f6e1e9 58%,#f1d8d0 100%)!important}
+.story-v2-portrait-frame{
+  border:1px solid #fff!important;border-radius:22px!important;overflow:hidden;
+  background:#f7e5ec!important;box-shadow:0 25px 70px rgba(121,84,91,.17)!important;
+  transform:rotate(.6deg)!important;
+}
+.story-v2-portrait-frame:before{inset:18px!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:13px;z-index:2}
+.story-v2-portrait-frame img{object-position:center 38%!important;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.story-v2-portrait-frame:hover img{transform:scale(1.035)}
+.story-v2-intro{
+  background:linear-gradient(135deg,#fffafd 0%,#fff2f6 100%)!important;
+  border-top:1px solid #f0dce4;border-bottom:1px solid #f0dce4;
+}
+.story-v2-index{
+  background:#fff7fa!important;border-bottom:1px solid #edd6e0!important;
+}
+.story-v2-index a{transition:color .2s,transform .2s}
+.story-v2-index a:hover{color:#a96883!important;transform:translateY(-2px)}
+.story-v2-chapter{
+  border-bottom:1px solid #edd9e1!important;
+  background:linear-gradient(105deg,#fff8fb 0%,#fffdfd 100%)!important;
+}
+.story-v2-chapter.is-founder-chapter{background:linear-gradient(115deg,#f7e5ec 0%,#fff9fb 82%)!important}
+.story-v2-chapter-content h2{color:#493744!important}
+.story-v2-chapter-content>p{color:#68545f!important}
+.story-v2-founder-meta{border-left-color:#c58da4!important}
+.story-v2-end{
+  background:linear-gradient(125deg,#fff0f5 0%,#f6dce5 58%,#f1d1dc 100%)!important;
+}
+.story-v2-end>a{border-radius:999px!important}
+.story-v2-footer{background:#f6dce5!important}
+@media(max-width:620px){
+  .story-v2-header{padding-inline:5%!important}
+  .story-v2-portrait-frame{border-radius:18px!important}
+  .story-v2-chapter-content>p{font-size:12px!important;line-height:1.9!important}
+  .story-v2-index{flex-wrap:wrap;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-v2-portrait-frame img,.story-v2-index a,.ff-home-logo-hero img{transition:none!important}
+}
