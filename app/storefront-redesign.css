@@ -602,9 +602,9 @@ html[data-ff-welcome-seen="true"] .ff-welcome-intro{display:none!important}
 .site-shell .product-description,.site-shell .product-condition-note{overflow-wrap:anywhere}
 .site-shell .shop-tools{min-width:0;flex-wrap:wrap}
 .site-shell .sort-box{flex:0 0 auto}
-.site-shell .shop-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
-.site-shell .shop-filters label{min-width:0}
-.site-shell .shop-filters select{width:100%;min-width:0}
+.site-shell .shop-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+.site-shell .shop-filters label{display:grid;gap:7px;min-width:0}
+.site-shell .shop-filters select{width:100%;min-width:0;max-width:none}
 .site-shell .site-header nav{min-width:0}
 .site-shell .discover-dropdown{max-width:calc(100vw - 28px)}
 .site-shell :is(.homepage-video-section,.founder-home-intro,.swap-section,.guides-section,.faq-section,.contact-section){scroll-margin-top:100px}
@@ -664,7 +664,8 @@ html[data-ff-welcome-seen="true"] .ff-welcome-intro{display:none!important}
   .site-shell .product-info p{font-size:8px;line-height:1.5}
   .site-shell .product-info>strong{font-size:10px}
   .site-shell .product-description,.site-shell .product-condition-note{font-size:9px;line-height:1.6}
-  .site-shell .shop-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:13px}
+  .site-shell .shop-filters{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:13px}
+  .site-shell .shop-filters.mobile-open{display:grid}
   .site-shell .shop-filters label{font-size:7px}
   .site-shell .shop-filters select{font-size:10px;padding:9px 8px}
   .site-shell .add-button{min-height:39px;padding:10px 7px;font-size:8px;letter-spacing:.07em}
