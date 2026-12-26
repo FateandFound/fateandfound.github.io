@@ -33,6 +33,10 @@ export default function Home() {
   const [mobileVisibleCount, setMobileVisibleCount] = useState(6);
   const [desktopVisibleCount, setDesktopVisibleCount] = useState(8);
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const [homepageSlideIndex, setHomepageSlideIndex] = useState(0);
+  const [homepageSlideshowPaused, setHomepageSlideshowPaused] = useState(false);
+  const homepageFeaturedProducts = useMemo(() => products.filter(product => product.is_featured && product.status === "available" && Boolean(product.images?.[0])), [products]);
+  const activeHomepageProduct = homepageFeaturedProducts.length ? homepageFeaturedProducts[homepageSlideIndex % homepageFeaturedProducts.length] : null;
   const [saved, setSaved] = useState<string[]>([]);
   const { bag, setBag, bagLoaded } = useShoppingBag();
   const [panel, setPanel] = useState<"saved" | "bag" | null>(null);
@@ -177,6 +181,16 @@ export default function Home() {
     if (sort === "price-high") result.sort((a,b) => b.price-a.price);
     return result;
   }, [products, query, category, sort, sizeFilter, conditionFilter, brandFilter, colourFilter, materialFilter, patternFilter, availabilityFilter]);
+
+  useEffect(() => {
+    if (homepageFeaturedProducts.length < 2 || homepageSlideshowPaused) return;
+    const timer = window.setInterval(() => setHomepageSlideIndex(index => (index + 1) % homepageFeaturedProducts.length), 5200);
+    return () => window.clearInterval(timer);
+  }, [homepageFeaturedProducts.length, homepageSlideshowPaused]);
+
+  useEffect(() => {
+    if (homepageSlideIndex >= homepageFeaturedProducts.length) setHomepageSlideIndex(0);
+  }, [homepageFeaturedProducts.length, homepageSlideIndex]);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 600px)");
@@ -345,28 +359,30 @@ export default function Home() {
       </button>
     </header>
 
-    <section className="ff-home-hero ff-home-hero-editorial" aria-labelledby="ff-home-hero-title">
-      <div className="ff-home-hero-copy">
-        <p className="eyebrow">FATE &amp; FOUND — THE ART OF FINDING</p>
-        <span className="ff-home-hero-kicker">PRE-LOVED · RE-LOVED · RE-IMAGINED</span>
-        <h1 id="ff-home-hero-title">Good style.<br/><em>Second stories.</em></h1>
-        <p className="ff-home-hero-tagline">Lovely things find their way.</p>
-        <p className="ff-home-hero-description">Discover pre-loved pieces with more stories to tell. Find something special, give good clothing another chapter, and make it yours.</p>
-        <div className="ff-home-hero-actions">
-          <a href="#shop" className="ff-home-hero-primary">Explore the collection <span aria-hidden="true">↗</span></a>
-          <a href="#swap" className="ff-home-hero-secondary">Discover the Swap Shop <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="ff-home-hero-proof" aria-label="Fate and Found values">
-          <span>THOUGHTFULLY FOUND</span><i aria-hidden="true">✳</i><span>ONE-OFF PIECES</span><i aria-hidden="true">✳</i><span>GIVE GOOD CLOTHING ANOTHER CHAPTER</span>
-        </div>
+    <section className="ff-home-hero ff-home-hero-editorial ff-home-hero-campaign" aria-labelledby="ff-home-hero-title">
+      <div className="ff-cloud-wordmark-wrap">
+        <p className="ff-cloud-wordmark-kicker">PRE-LOVED · RE-LOVED · RE-IMAGINED</p>
+        <h1 id="ff-home-hero-title" className="ff-cloud-wordmark" aria-label="Fate and Found"><span>FATE</span><i aria-hidden="true">&amp;</i><span>FOUND</span></h1>
+        <p className="ff-cloud-wordmark-tagline">Lovely things find their way.</p>
       </div>
-      <div className="ff-home-hero-art" aria-label="Fate and Found cloud mascot">
-        <span className="ff-home-hero-orbit ff-orbit-one" aria-hidden="true"></span>
-        <span className="ff-home-hero-orbit ff-orbit-two" aria-hidden="true"></span>
-        <CloudMascot className="ff-home-hero-cloud" />
-        <span className="ff-home-hero-stamp">A LOVELY<br/>LITTLE FIND</span>
-        <span className="ff-home-hero-art-note">A wardrobe with another chapter.</span>
+      <div className="ff-home-featured-carousel" aria-label="Featured clothing slideshow" aria-roledescription="carousel">
+        <div className="ff-home-featured-heading"><span>THE LATEST FINDS</span><span>AN EDIT OF ONE-OFF PIECES</span></div>
+        {activeHomepageProduct ? <div className="ff-home-featured-slide" key={activeHomepageProduct.id}>
+          <a className="ff-home-featured-photo" href="#shop" aria-label={"Shop "+activeHomepageProduct.name}>
+            <img src={activeHomepageProduct.images[0]} alt={activeHomepageProduct.name} />
+          </a>
+          <div className="ff-home-featured-details">
+            <div><span className="ff-home-featured-category">{activeHomepageProduct.category} · {activeHomepageProduct.size}</span><h2>{activeHomepageProduct.name}</h2><p>{activeHomepageProduct.brand || "A one-off pre-loved find"}</p></div>
+            <strong>{"$"+activeHomepageProduct.price.toFixed(2)}</strong>
+          </div>
+          <div className="ff-home-featured-controls">
+            <div className="ff-home-featured-dots" aria-label="Choose featured item">{homepageFeaturedProducts.map((product,index)=><button key={product.id} type="button" className={index===homepageSlideIndex?"active":""} onClick={()=>setHomepageSlideIndex(index)} aria-label={"Show featured item "+(index+1)} aria-current={index===homepageSlideIndex?"true":undefined}/>)}</div>
+            <div className="ff-home-featured-arrows"><button type="button" aria-label="Previous featured item" onClick={()=>setHomepageSlideIndex(index=>(index-1+homepageFeaturedProducts.length)%homepageFeaturedProducts.length)}>←</button><button type="button" aria-label={homepageSlideshowPaused?"Resume slideshow":"Pause slideshow"} onClick={()=>setHomepageSlideshowPaused(paused=>!paused)}>{homepageSlideshowPaused?"Play":"Pause"}</button><button type="button" aria-label="Next featured item" onClick={()=>setHomepageSlideIndex(index=>(index+1)%homepageFeaturedProducts.length)}>→</button></div>
+          </div>
+        </div> : <div className="ff-home-featured-empty"><span>THE NEXT LOVELY FIND</span><p>Our next featured pieces are being chosen.</p><small>Look out for the latest edit.</small></div>}
+        <a className="ff-home-featured-shop-link" href="#shop">SHOP THE COLLECTION <span aria-hidden="true">↗</span></a>
       </div>
+      <div className="ff-home-campaign-foot"><span>THOUGHTFULLY FOUND</span><i>✳</i><span>ONE-OFF PIECES</span><i>✳</i><span>GIVE GOOD CLOTHING ANOTHER CHAPTER</span></div>
     </section>
     <div className="ff-home-trust-strip" aria-label="About Fate and Found">
       <span>Pre-loved fashion</span><i aria-hidden="true">✧</i><span>One-off pieces</span><i aria-hidden="true">✧</i><span>Community-minded style</span>
