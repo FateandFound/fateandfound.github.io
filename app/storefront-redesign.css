@@ -792,3 +792,25 @@
   .site-shell .ff-home-hero-primary,.site-shell .ff-home-hero-photo,.site-shell .ff-category-tile,
   .site-shell .ff-category-tile-image img,.site-shell .ff-brand-story-link{transition:none!important;animation:none!important}
 }
+
+
+/* Use the real Fate & Found brand mark in the hero, not product-photo collage imagery. */
+.site-shell .ff-home-hero-logo{
+  position:relative;z-index:2;display:block;width:clamp(220px,31vw,365px);max-width:78%;
+  height:auto;object-fit:contain;border-radius:50%;
+  filter:drop-shadow(0 20px 28px #8f63742a);
+  transition:transform .45s ease,filter .45s ease;
+}
+.site-shell .ff-home-hero-art:hover .ff-home-hero-logo{
+  transform:translateY(-4px) scale(1.015);
+  filter:drop-shadow(0 25px 34px #8f63743a);
+}
+@media(max-width:900px){
+  .site-shell .ff-home-hero-logo{width:clamp(220px,37vw,320px)}
+}
+@media(max-width:650px){
+  .site-shell .ff-home-hero-logo{width:clamp(205px,62vw,280px);max-width:78%}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-shell .ff-home-hero-logo{transition:none!important}
+}
