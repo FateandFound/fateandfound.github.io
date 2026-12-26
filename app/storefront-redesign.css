@@ -634,6 +634,10 @@
   content:"";position:absolute;z-index:-1;right:-9%;top:-35%;width:56%;aspect-ratio:1;border:1px solid #fff9;border-radius:50%;
   box-shadow:0 0 0 24px #fff3,0 0 0 58px #fff2;pointer-events:none;
 }
+.site-shell .ff-home-hero-logo{
+  display:block;width:clamp(170px,22vw,260px);height:auto;max-width:72%;margin:0 auto 14px;
+  filter:drop-shadow(0 10px 18px #9b71801a);
+}
 .site-shell .ff-home-hero-copy{position:relative;z-index:2;max-width:590px}
 .site-shell .ff-home-hero-copy>.eyebrow{margin-bottom:19px;color:#a5788d;letter-spacing:.2em}
 .site-shell .ff-home-hero-kicker{display:block;margin-bottom:16px;color:#9a7887;font-size:8px;letter-spacing:.22em;text-transform:uppercase}
