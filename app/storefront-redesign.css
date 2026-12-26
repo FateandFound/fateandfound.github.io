@@ -2367,3 +2367,107 @@
  .story-page-v2 .story-v2-end{padding:52px 8%!important}
  .story-page-v2 .story-v2-footer{padding:17px 7%}
 }
+
+
+/* Blush pink + apricot colour refresh for Meet the Founder. */
+.story-page-v2{
+  --story-ink:#513943;
+  --story-muted:#826874;
+  --story-rose:#c47f9b;
+  --story-apricot:#e9a77f;
+  --story-line:#efd1d6;
+  background:#fff8f6!important;
+}
+.story-page-v2 .story-v2-header{
+  background:linear-gradient(100deg,#fff1f5 0%,#fff5ed 100%)!important;
+  border-bottom:1px solid #f0d4d8;
+}
+.story-page-v2 .story-v2-brand{color:#684b59}
+.story-page-v2 .story-v2-back{border-color:#dfa6b6;color:#765463}
+.story-page-v2 .story-v2-back:hover{color:#bd7892;border-color:#bd7892}
+.story-page-v2 .story-v2-hero{
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(255,218,190,.72),transparent 37%),
+    linear-gradient(118deg,#f9dfe8 0%,#f8e6e7 48%,#fbe7d8 100%)!important;
+}
+.story-page-v2 .story-v2-eyebrow,
+.story-page-v2 .story-v2-overline{color:#a66e83}
+.story-page-v2 .story-v2-eyebrow b{background:#e7a17d!important}
+.story-page-v2 .story-v2-hero h1 em{color:#c17b98}
+.story-page-v2 .story-v2-hero h1 span{color:#b77d65}
+.story-page-v2 .story-v2-lede{color:#785d68}
+.story-page-v2 .story-v2-hero-link{color:#9e637d}
+.story-page-v2 .story-v2-hero-meta{color:#936c76}
+.story-page-v2 .story-v2-side-note{color:#b47b68}
+.story-page-v2 .story-v2-hero-number{color:#a97583}
+.story-page-v2 .story-v2-marquee{
+  color:#a56d7d;
+  background:linear-gradient(90deg,#fff4f6 0%,#fff1e7 50%,#fff7f2 100%);
+  border-color:#f0d8d6;
+}
+.story-page-v2 .story-v2-intro{
+  background:linear-gradient(135deg,#fffaf9 0%,#fff1f3 56%,#fff3e9 100%)!important;
+}
+.story-page-v2 .story-v2-intro .story-v2-eyebrow{color:#b77c8e}
+.story-page-v2 .story-v2-intro h2 em,
+.story-page-v2 .story-v2-chapter-content h2 em{color:#c17c97}
+.story-page-v2 .story-v2-intro>p{color:#80656e}
+.story-page-v2 .story-v2-handwritten{color:#c58a72}
+.story-page-v2 .story-v2-index{
+  background:linear-gradient(90deg,#f8e1e9 0%,#fbe9df 100%)!important;
+  border-top-color:#eccbd4;border-bottom-color:#eccbd4!important;
+}
+.story-page-v2 .story-v2-index a{color:#805968}
+.story-page-v2 .story-v2-index a span{color:#d18c79}
+.story-page-v2 .story-v2-index a:hover{color:#b36e88!important}
+.story-page-v2 .story-v2-chapters{background:#fff8f6}
+.story-page-v2 .story-v2-chapter{
+  background:linear-gradient(115deg,#fff9f8 0%,#fff2f3 100%)!important;
+  border-bottom-color:#efd6d8!important;
+}
+.story-page-v2 .story-v2-chapter:nth-child(even){
+  background:linear-gradient(115deg,#fff2e8 0%,#fff8f4 100%)!important;
+}
+.story-page-v2 .story-v2-chapter.is-founder-chapter{
+  background:linear-gradient(110deg,#f6dfe8 0%,#fae9e2 58%,#fff7f2 100%)!important;
+}
+.story-page-v2 .story-v2-chapter-count{color:#c17b96}
+.story-page-v2 .story-v2-chapter-symbol{color:#d99a78}
+.story-page-v2 .story-v2-chapter-label{color:#9b7880}
+.story-page-v2 .story-v2-chapter-content .story-v2-eyebrow{color:#b77d89}
+.story-page-v2 .story-v2-chapter-content h2{color:#513943}
+.story-page-v2 .story-v2-chapter-content>p{color:#765f68!important}
+.story-page-v2 .story-v2-founder-meta{border-left-color:#df9b83!important}
+.story-page-v2 .story-v2-founder-meta strong{color:#a66b7e}
+.story-page-v2 .story-v2-founder-meta span{color:#9b7a78}
+.story-page-v2 .story-v2-end{
+  background:
+    radial-gradient(ellipse at 15% 85%,rgba(246,190,164,.5),transparent 38%),
+    linear-gradient(125deg,#f7dce7 0%,#f8e4df 54%,#fbe6d4 100%)!important;
+}
+.story-page-v2 .story-v2-end-spark{color:#d28d73}
+.story-page-v2 .story-v2-end h2{color:#573d48}
+.story-page-v2 .story-v2-end h2 em{color:#bd7892}
+.story-page-v2 .story-v2-end>p{color:#795e68}
+.story-page-v2 .story-v2-end>a{
+  background:#9c687b;color:#fff;
+  box-shadow:0 8px 22px rgba(143,91,111,.15);
+}
+.story-page-v2 .story-v2-end>a:hover{background:#c18483}
+.story-page-v2 .story-v2-footer{
+  background:linear-gradient(100deg,#f4d9e3 0%,#f8e2d7 100%)!important;
+  color:#765563;
+}
+.story-page-v2 .story-v2-footer>span{color:#a17a78}
+.story-page-v2 .story-v2-footer>a:hover{color:#bf7b8e}
+@media(max-width:760px){
+  .story-page-v2 .story-v2-hero{
+    background:
+      radial-gradient(ellipse at 85% 28%,rgba(255,218,190,.65),transparent 42%),
+      linear-gradient(145deg,#f9dfe8 0%,#f8e7e5 58%,#fbe7d8 100%)!important;
+  }
+  .story-page-v2 .story-v2-chapter,
+  .story-page-v2 .story-v2-chapter.is-founder-chapter{
+    background:linear-gradient(130deg,#fff5f5 0%,#fff0e7 100%)!important;
+  }
+}
