@@ -10,6 +10,8 @@ export default function WelcomeIntro() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(true);
   const [leaving, setLeaving] = useState(false);
+  const shouldShowIntro = useRef<boolean | null>(null);
+  const previousPath = useRef(pathname);
   const timers = useRef<{ fade: number | null; close: number | null }>({
     fade: null,
     close: null,
@@ -23,20 +25,30 @@ export default function WelcomeIntro() {
   }, []);
 
   useEffect(() => {
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname;
+      if (pathname !== "/" && shouldShowIntro.current === true) {
+        shouldShowIntro.current = false;
+      }
+    }
+
     if (pathname !== "/") {
       setVisible(false);
       return;
     }
 
-    let alreadySeen = false;
-    try {
-      alreadySeen = window.sessionStorage.getItem(WELCOME_SESSION_KEY) === "seen";
-      if (!alreadySeen) window.sessionStorage.setItem(WELCOME_SESSION_KEY, "seen");
-    } catch {
-      // The intro still works when browser storage is unavailable.
+    if (shouldShowIntro.current === null) {
+      let alreadySeen = false;
+      try {
+        alreadySeen = window.sessionStorage.getItem(WELCOME_SESSION_KEY) === "seen";
+        if (!alreadySeen) window.sessionStorage.setItem(WELCOME_SESSION_KEY, "seen");
+      } catch {
+        // The intro still works when browser storage is unavailable.
+      }
+      shouldShowIntro.current = !alreadySeen;
     }
 
-    if (alreadySeen) {
+    if (!shouldShowIntro.current) {
       setVisible(false);
       return;
     }
@@ -77,7 +89,7 @@ export default function WelcomeIntro() {
         <p className="ff-welcome-intro-line">A LITTLE MORE LOVE FOR PRE-LOVED</p>
         <h1>Welcome to<br /><em>Fate &amp; Found.</em></h1>
         <p className="ff-welcome-tagline">Lovely things find their way.</p>
-        <button type="button" className="ff-welcome-enter" onClick={finishIntro}>
+        <button type="button" autoFocus className="ff-welcome-enter" onClick={finishIntro}>
           Enter the edit <span aria-hidden="true">↗</span>
         </button>
         <p className="ff-welcome-footnote">A MORE THOUGHTFUL WAY TO FIND YOUR NEXT FAVOURITE</p>
