@@ -342,15 +342,6 @@ export default function Home() {
         <div className="hero-note">BRING · SWAP · LOVE</div>
         <div className="hero-trust-note"><span aria-hidden="true">✧</span> INDIVIDUAL FINDS · THOUGHTFULLY RE-LOVED</div>
       </div>
-      <div className="hero-art hero-art-cloud" aria-label="Meet the Fate & Found cloud mascot">
-        <div className="hero-cloud-glow" aria-hidden="true"/>
-        <div className="hero-cloud-star hero-cloud-star-one" aria-hidden="true">✦</div>
-        <div className="hero-cloud-star hero-cloud-star-two" aria-hidden="true">✧</div>
-        <div className="hero-cloud-star hero-cloud-star-three" aria-hidden="true">✦</div>
-        <CloudMascot className="hero-cloud-mascot"/>
-        <span className="hero-cloud-note">YOUR LITTLE GUIDE TO SOMETHING LOVELY</span>
-        <span className="hero-side-note">PRE-LOVED PIECES. NEW STORIES.</span>
-      </div>
     </section>
 
     <div className="marquee"><span>PRE-LOVED FINDS</span><b>✳</b><span>THOUGHTFUL SWAPS</span><b>✳</b><span>LESS WASTE, MORE STYLE</span><b>✳</b><span>PRE-LOVED FINDS</span></div>
