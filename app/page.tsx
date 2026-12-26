@@ -361,9 +361,6 @@ export default function Home() {
       </div>
       <div className="ff-home-campaign-foot"><span>THOUGHTFULLY FOUND</span><i>✳</i><span>ONE-OFF PIECES</span><i>✳</i><span>GIVE GOOD CLOTHING ANOTHER CHAPTER</span></div>
     </section>
-    <div className="ff-home-trust-strip" aria-label="About Fate and Found">
-      <span>Pre-loved fashion</span><i aria-hidden="true">✧</i><span>One-off pieces</span><i aria-hidden="true">✧</i><span>Community-minded style</span>
-    </div>
 
     <section className="shop-section section-wrap" id="shop">
       <div className="ff-collection-heading">
