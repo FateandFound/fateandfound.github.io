@@ -312,25 +312,36 @@ export default function Home() {
   return <main className="site-shell" data-ff-theme={siteSettings.theme === "auto" ? automaticTheme : siteSettings.theme}>
     {siteSettings.sparkles_enabled && <div className="ff-sparkle-layer" aria-hidden="true"/>}
     <div className="announcement">PRE-LOVED, RE-LOVED <span>✳</span> A MORE THOUGHTFUL WAY TO FIND YOUR NEXT FAVOURITE</div>
-    <header className="site-header">
-      <a className="logo-link" href="/" aria-label="Fate and Found home"><img src="/logo.svg" alt="Fate & Found — Op Shopping, Swap Shop System"/></a>
-      <nav className={`store-nav ${mobileNavOpen ? "is-open" : ""}`} id="primary-store-navigation" aria-label="Main navigation">
-        <a href="#shop" onClick={() => setMobileNavOpen(false)}>Shop</a>
-        <a href="#swap" onClick={() => setMobileNavOpen(false)}>Swap Shop</a>
-        <a href="#contact" onClick={() => setMobileNavOpen(false)}>Contact</a>
-        <details className="discover-menu">
-          <summary>Discover <span aria-hidden="true">⌄</span></summary>
-          <div className="discover-dropdown">
-            <a href="#collections" onClick={() => setMobileNavOpen(false)}>Collections</a>
-            <a href="#about" onClick={() => setMobileNavOpen(false)}>Our Story</a>
-            <a href="/style-archive/" onClick={() => setMobileNavOpen(false)}>The Fate &amp; Found Lookbook</a>
-            <a href="/meet-the-founder/" onClick={() => setMobileNavOpen(false)}>Meet the Founder</a>
-            <a href="/partnerships/" onClick={() => setMobileNavOpen(false)}>Partnerships &amp; Collaborations</a>
+    <header className="site-header ff-site-header">
+      <a className="logo-link ff-brand-link" href="/" aria-label="Fate and Found home">
+        <img src="/logo.svg" alt="Fate & Found"/>
+        <span className="ff-brand-caption">PRE-LOVED · RE-LOVED · RE-IMAGINED</span>
+      </a>
+      <nav className={`store-nav ff-primary-nav ${mobileNavOpen ? "is-open" : ""}`} id="primary-store-navigation" aria-label="Main navigation">
+        <a className="ff-nav-link" href="#shop" onClick={() => setMobileNavOpen(false)}>The Shop</a>
+        <a className="ff-nav-link" href="#swap" onClick={() => setMobileNavOpen(false)}>Swap Shop</a>
+        <details className="discover-menu ff-discover-menu">
+          <summary className="ff-nav-link">Discover <span aria-hidden="true">⌄</span></summary>
+          <div className="discover-dropdown ff-discover-dropdown">
+            <div className="ff-discover-intro"><span>THE WORLD OF FATE &amp; FOUND</span><strong>More to discover.</strong><p>Stories, style and thoughtful ways to find your next favourite.</p></div>
+            <div className="ff-discover-links">
+              <a href="#collections" onClick={() => setMobileNavOpen(false)}><span>01</span> Collections <b aria-hidden="true">↗</b></a>
+              <a href="#about" onClick={() => setMobileNavOpen(false)}><span>02</span> Our Story <b aria-hidden="true">↗</b></a>
+              <a href="/style-archive/" onClick={() => setMobileNavOpen(false)}><span>03</span> The Lookbook <b aria-hidden="true">↗</b></a>
+              <a href="/meet-the-founder/" onClick={() => setMobileNavOpen(false)}><span>04</span> Meet the Founder <b aria-hidden="true">↗</b></a>
+              <a href="/partnerships/" onClick={() => setMobileNavOpen(false)}><span>05</span> Partnerships <b aria-hidden="true">↗</b></a>
+            </div>
           </div>
         </details>
+        <a className="ff-nav-link" href="#contact" onClick={() => setMobileNavOpen(false)}>Contact</a>
+        <a className="ff-mobile-account" href="/account/" onClick={() => setMobileNavOpen(false)}>{customerSignedIn ? "My account" : "Log in / Create account"} <span aria-hidden="true">↗</span></a>
       </nav>
-      <div className="header-actions"><a className="header-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a><button type="button" aria-label={`Saved items (${saved.length})`} onClick={() => setPanel("saved")}>♡ <span>Saved ({saved.length})</span></button><a className="header-bag-link" href="/bag/" aria-live="polite">Bag ({bagCount})</a></div>
-      <button className="store-nav-toggle" type="button" aria-controls="primary-store-navigation" aria-expanded={mobileNavOpen} aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"} onClick={() => setMobileNavOpen(open => !open)}>
+      <div className="header-actions ff-header-actions">
+        <a className="header-account-link ff-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a>
+        <button className="ff-saved-link" type="button" aria-label={`Open saved items, ${saved.length} saved`} onClick={() => setPanel("saved")}><span aria-hidden="true">♡</span><span className="ff-action-label">Saved</span><span className="ff-action-count">{saved.length}</span></button>
+        <a className="header-bag-link ff-bag-link" href="/bag/" aria-live="polite"><span className="ff-bag-icon" aria-hidden="true">♧</span><span>Bag</span><span className="ff-action-count">{bagCount}</span></a>
+      </div>
+      <button className="store-nav-toggle ff-menu-toggle" type="button" aria-controls="primary-store-navigation" aria-expanded={mobileNavOpen} aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"} onClick={() => setMobileNavOpen(open => !open)}>
         <span></span><span></span><span></span>
       </button>
     </header>
