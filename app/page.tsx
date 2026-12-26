@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { getAutomaticTheme } from "@/lib/seasonal-themes";
 import emailjs from "@emailjs/browser";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import CloudMascot from "@/components/CloudMascot";
 import { useShoppingBag } from "@/lib/use-shopping-bag";
 
 type Product = { id: string; name: string; category: string; price: number; size: string; brand: string; colour?: string | null; material?: string | null; pattern?: string | null; condition: string; description: string; images: string[]; image?: string; tags?: string[]; search_keywords?: string[]; is_featured?: boolean; status: "available" | "reserved" | "sold" };
@@ -192,12 +193,20 @@ export default function Home() {
   const displayedProducts = isMobileViewport ? visible.slice(0, mobileVisibleCount) : visible.slice(0, desktopVisibleCount);
 
   const flash = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
-  const toggleSaved = (id: string) => setSaved(current => current.includes(id) ? current.filter(x => x !== id) : [...current, id]);
+  const toggleSaved = (id: string) => {
+    const alreadySaved = saved.includes(id);
+    setSaved(current => current.includes(id) ? current.filter(x => x !== id) : [...current, id]);
+    window.dispatchEvent(new CustomEvent("ff:cloud-message", {
+      detail: { message: alreadySaved ? "I’ve removed that piece from your saved finds." : "A lovely choice! I’ve saved that find to your favourites." }
+    }));
+  };
   const addToBag = (id: string) => {
     const product = products.find(item => item.id === id);
     if (!product || product.status !== "available") { flash("This piece is no longer available."); return; }
+    const alreadyInBag = bag.includes(id);
     setBag(current => current.includes(id) ? current : [...current, id]);
-    flash(bag.includes(id) ? "This one-off piece is already in your bag." : "Added to your bag.");
+    flash(alreadyInBag ? "This one-off piece is already in your bag." : "Added to your bag.");
+    window.dispatchEvent(new CustomEvent("ff:cloud-message", { detail: { message: alreadyInBag ? "That lovely find is already waiting in your bag." : "Lovely choice! I've added that one-off find to your bag." } }));
   };
   const removeFromBag = (id: string) => setBag(current => current.filter(item => item !== id));
   const bagProducts = bag.map(id => products.find(product => product.id === id)).filter((product): product is Product => product !== undefined && product.status === "available");
@@ -321,9 +330,27 @@ export default function Home() {
       <div className="header-actions"><a className="header-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a><button onClick={() => setPanel("saved")}>♡ <span>Saved ({saved.length})</span></button><a className="header-bag-link" href="/bag/" aria-live="polite">Bag ({bagCount})</a></div>
     </header>
 
-    <section className="hero" id="home">
-      <div className="hero-copy"><p className="eyebrow">A LITTLE MORE LOVE FOR PRE-LOVED</p><h1>Good things<br/><em>find their way.</em></h1><p>Discover pre-loved clothing with a story to tell. Find something special, give it a new home, and make it yours.</p><a className="button dark-button" href="#shop">Explore the edit <span>↗</span></a><div className="hero-note">BRING · SWAP · LOVE</div></div>
-      <div className="hero-art"><div className="hero-art-inner"><img src="/logo.svg" alt="Fate & Found brand emblem"/></div><span className="hero-side-note">PRE-LOVED PIECES. NEW STORIES.</span></div>
+    <section className="hero hero-cloud-redesign" id="home">
+      <div className="hero-copy hero-copy-redesign">
+        <p className="eyebrow">A LITTLE MORE LOVE FOR PRE-LOVED</p>
+        <h1>Lovely things<br/><em>find their way.</em></h1>
+        <p>Discover pre-loved clothing with a story to tell. Find something special, give it a new home, and make it yours.</p>
+        <div className="hero-actions-redesign">
+          <a className="button dark-button" href="#shop">Explore the edit <span>↗</span></a>
+          <a className="hero-discover-link" href="#about">Get to know us <span aria-hidden="true">↗</span></a>
+        </div>
+        <div className="hero-note">BRING · SWAP · LOVE</div>
+        <div className="hero-trust-note"><span aria-hidden="true">✧</span> INDIVIDUAL FINDS · THOUGHTFULLY RE-LOVED</div>
+      </div>
+      <div className="hero-art hero-art-cloud" aria-label="Meet the Fate & Found cloud mascot">
+        <div className="hero-cloud-glow" aria-hidden="true"/>
+        <div className="hero-cloud-star hero-cloud-star-one" aria-hidden="true">✦</div>
+        <div className="hero-cloud-star hero-cloud-star-two" aria-hidden="true">✧</div>
+        <div className="hero-cloud-star hero-cloud-star-three" aria-hidden="true">✦</div>
+        <CloudMascot className="hero-cloud-mascot"/>
+        <span className="hero-cloud-note">YOUR LITTLE GUIDE TO SOMETHING LOVELY</span>
+        <span className="hero-side-note">PRE-LOVED PIECES. NEW STORIES.</span>
+      </div>
     </section>
 
     <div className="marquee"><span>PRE-LOVED FINDS</span><b>✳</b><span>THOUGHTFUL SWAPS</span><b>✳</b><span>LESS WASTE, MORE STYLE</span><b>✳</b><span>PRE-LOVED FINDS</span></div>
@@ -344,7 +371,7 @@ export default function Home() {
         <label>COLOUR<select value={colourFilter} onChange={e=>setColourFilter(e.target.value)}><option>All colours</option>{Array.from(new Set(products.map(p=>p.colour).filter(Boolean))).sort().map(colour=><option key={colour}>{colour}</option>)}</select></label><label>MATERIAL<select value={materialFilter} onChange={e=>setMaterialFilter(e.target.value)}><option>All materials</option>{Array.from(new Set(products.map(p=>p.material).filter(Boolean))).sort().map(v=><option key={v}>{v}</option>)}</select></label><label>PATTERN<select value={patternFilter} onChange={e=>setPatternFilter(e.target.value)}><option>All patterns</option>{Array.from(new Set(products.map(p=>p.pattern).filter(Boolean))).sort().map(v=><option key={v}>{v}</option>)}</select></label><label>AVAILABILITY<select value={availabilityFilter} onChange={e=>setAvailabilityFilter(e.target.value)}><option>All availability</option><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></label>
         {(sizeFilter!=="All sizes" || conditionFilter!=="All conditions" || brandFilter!=="All brands" || colourFilter!=="All colours" || materialFilter!=="All materials" || patternFilter!=="All patterns" || availabilityFilter!=="All availability" || category!=="All pieces" || query) && <button type="button" className="text-button" onClick={()=>{setSizeFilter("All sizes");setConditionFilter("All conditions");setBrandFilter("All brands");setColourFilter("All colours");setMaterialFilter("All materials");setPatternFilter("All patterns");setAvailabilityFilter("All availability");setCategory("All pieces");setQuery("");}}>Clear all filters</button>}
       </div>
-      {visible.length ? <><p className="shop-result-count">{visible.length} {visible.length===1?"piece":"pieces"} in this edit</p><div className="product-grid">{displayedProducts.map(p=><article className="product-card" key={p.id}><div className="product-photo" role="button" tabIndex={0} aria-label={"View details for "+p.name} onClick={()=>viewProduct(p)} onKeyDown={event=>{if(event.target!==event.currentTarget)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();viewProduct(p);}}}>{p.image?<img src={p.image} alt={p.name}/>:<span>FATE & FOUND<br/>PRODUCT PHOTO</span>}<button className="heart" aria-label="Save item" onClick={event=>{event.stopPropagation();toggleSaved(p.id);}}>{saved.includes(p.id)?"♥":"♡"}</button>{p.status==="sold"&&<span className="sold-label">SOLD</span>}</div><div className="product-info"><div><h3>{p.name}</h3><p>{p.category} · Size {p.size} · {p.condition}{p.brand ? ` · ${p.brand}` : ""}</p></div><strong>${p.price.toFixed(2)}</strong></div><p className="product-description">{p.description}</p><p className="product-condition-note">{p.condition==="Like New"?shopGuides.condition_excellent:shopGuides[("condition_"+p.condition.toLowerCase().replace(/\s+/g,"_")) as keyof typeof shopGuides] || "See our condition guide for details."}</p><button className="add-button" onClick={()=>viewProduct(p)}>View item details</button>{p.status==="available"&&<button className="add-button" onClick={()=>addToBag(p.id)}>Add to bag</button>}</article>)}</div>{isMobileViewport && displayedProducts.length < visible.length && <button type="button" className="mobile-load-more" onClick={() => setMobileVisibleCount(count => count + 6)}>Load more</button>}{isMobileViewport && mobileVisibleCount > 6 && <button type="button" className="mobile-load-more mobile-show-less" onClick={() => setMobileVisibleCount(6)}>Show less</button>}{!isMobileViewport && displayedProducts.length < visible.length && <button type="button" className="desktop-load-more" onClick={() => setDesktopVisibleCount(count => count + 8)}>Load more</button>}{!isMobileViewport && desktopVisibleCount > 8 && <button type="button" className="desktop-load-more desktop-view-less" onClick={() => setDesktopVisibleCount(8)}>View less</button>}</> : <div className="empty-shop"><div className="empty-mark">F&amp;F</div><p className="eyebrow">{productsLoading ? "LOADING THE EDIT" : "THE FIRST DROP IS ON ITS WAY"}</p><h3>{productsLoading ? <>A moment, <em>please.</em></> : products.length ? <>No pieces <em>match just yet.</em></> : <>Something lovely is<br/><em>being found.</em></>}</h3><p>{productsLoading ? "We are finding the latest pieces for you." : productsLoadError ? "The shop could not connect to its product catalogue. Please try again shortly." : products.length ? "Try changing your search or filters to see more of the collection." : "Our clothing photos and individual item details will be added when the store collection is ready. Check back soon for the first edit."}</p>{!productsLoading && products.length>0 && <button className="text-button" onClick={()=>{setQuery("");setCategory("All pieces");setSizeFilter("All sizes");setConditionFilter("All conditions");setBrandFilter("All brands");setAvailabilityFilter("All availability");}}>Clear filters ↗</button>}</div>}
+      {visible.length ? <><p className="shop-result-count">{visible.length} {visible.length===1?"piece":"pieces"} in this edit</p><div className="product-grid">{displayedProducts.map(p=><article className="product-card" key={p.id}><div className="product-photo" role="button" tabIndex={0} aria-label={"View details for "+p.name} onClick={()=>viewProduct(p)} onKeyDown={event=>{if(event.target!==event.currentTarget)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();viewProduct(p);}}}>{p.image?<img src={p.image} alt={p.name}/>:<span>FATE & FOUND<br/>PRODUCT PHOTO</span>}<button className="heart" aria-label="Save item" onClick={event=>{event.stopPropagation();toggleSaved(p.id);}}>{saved.includes(p.id)?"♥":"♡"}</button>{p.status==="sold"&&<span className="sold-label">SOLD</span>}</div><div className="product-info"><div><h3>{p.name}</h3><p>{p.category} · Size {p.size} · {p.condition}{p.brand ? ` · ${p.brand}` : ""}</p></div><strong>${p.price.toFixed(2)}</strong></div><p className="product-description">{p.description}</p><p className="product-condition-note">{p.condition==="Like New"?shopGuides.condition_excellent:shopGuides[("condition_"+p.condition.toLowerCase().replace(/\s+/g,"_")) as keyof typeof shopGuides] || "See our condition guide for details."}</p><button className="add-button" onClick={()=>viewProduct(p)}>View item details</button>{p.status==="available"&&<button className="add-button" onClick={()=>addToBag(p.id)}>Add to bag</button>}</article>)}</div>{isMobileViewport && displayedProducts.length < visible.length && <button type="button" className="mobile-load-more" onClick={() => setMobileVisibleCount(count => count + 6)}>Load more</button>}{isMobileViewport && mobileVisibleCount > 6 && <button type="button" className="mobile-load-more mobile-show-less" onClick={() => setMobileVisibleCount(6)}>Show less</button>}{!isMobileViewport && displayedProducts.length < visible.length && <button type="button" className="desktop-load-more" onClick={() => setDesktopVisibleCount(count => count + 8)}>Load more</button>}{!isMobileViewport && desktopVisibleCount > 8 && <button type="button" className="desktop-load-more desktop-view-less" onClick={() => setDesktopVisibleCount(8)}>View less</button>}</> : <div className="empty-shop"><CloudMascot className="empty-shop-cloud" decorative/><p className="eyebrow">{productsLoading ? "LOADING THE EDIT" : "THE FIRST DROP IS ON ITS WAY"}</p><h3>{productsLoading ? <>A moment, <em>please.</em></> : products.length ? <>No pieces <em>match just yet.</em></> : <>Something lovely is<br/><em>being found.</em></>}</h3><p>{productsLoading ? "We are finding the latest pieces for you." : productsLoadError ? "The shop could not connect to its product catalogue. Please try again shortly." : products.length ? "Try changing your search or filters to see more of the collection." : "Our clothing photos and individual item details will be added when the store collection is ready. Check back soon for the first edit."}</p>{!productsLoading && products.length>0 && <button className="text-button" onClick={()=>{setQuery("");setCategory("All pieces");setSizeFilter("All sizes");setConditionFilter("All conditions");setBrandFilter("All brands");setAvailabilityFilter("All availability");}}>Clear filters ↗</button>}</div>}
     </section>
 
     

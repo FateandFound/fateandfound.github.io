@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useShoppingBag } from "@/lib/use-shopping-bag";
+import CloudMascot from "@/components/CloudMascot";
 
 type Product = {
   id: string;
@@ -235,11 +236,12 @@ export default function ShoppingBagPage() {
           <div className="bag-page-layout">
             <section className="bag-page-items" aria-label="Items in your bag">
               {!loaded || !productsLoaded ? (
-                <div className="bag-page-empty"><p className="eyebrow">LOADING YOUR FINDS</p><h2>One moment, please.</h2></div>
+                <div className="bag-page-empty"><CloudMascot className="bag-cloud-mascot" decorative/><p className="eyebrow">LOADING YOUR FINDS</p><h2>One moment, please.</h2></div>
               ) : productsLoadError ? (
                 <div className="bag-page-empty"><p className="eyebrow">BAG TEMPORARILY UNAVAILABLE</p><h2>We could not load your finds.</h2><p>Your saved bag has been kept. Please refresh the page to try again.</p></div>
               ) : bagProducts.length === 0 ? (
                 <div className="bag-page-empty">
+                  <CloudMascot className="bag-cloud-mascot" decorative/>
                   <p className="eyebrow">NOTHING IN HERE JUST YET</p>
                   <h2>Your next favourite is waiting.</h2>
                   <p>Explore the current edit and add a one-off piece to your bag.</p>

@@ -69,7 +69,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="admin-page">
+    <main className="admin-page reset-password-page">
       <div className="admin-top">
         <a href="/account/">← Back to account</a>
         <span>FATE &amp; FOUND · PASSWORD RESET</span>
