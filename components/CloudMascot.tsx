@@ -36,8 +36,8 @@ export default function CloudMascot({ className = "", decorative = false }: Clou
       <path d="M81 204c-7-29 7-54 28-64M174 90c18-23 48-34 77-28M346 139c28-8 58 1 76 22" fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" opacity=".74"/>
       <ellipse cx="176" cy="211" rx="20" ry="10" fill="#edb8c9" opacity=".78"/>
       <ellipse cx="330" cy="211" rx="20" ry="10" fill="#edb8c9" opacity=".78"/>
-      <ellipse cx="205" cy="190" rx="6.5" ry="9" fill="#715966"/>
-      <ellipse cx="301" cy="190" rx="6.5" ry="9" fill="#715966"/>
+      <ellipse className="ff-cloud-eye" cx="205" cy="190" rx="6.5" ry="9" fill="#715966"/>
+      <ellipse className="ff-cloud-eye" cx="301" cy="190" rx="6.5" ry="9" fill="#715966"/>
       <path d="M239 216q15 15 30 0" fill="none" stroke="#806574" strokeWidth="4" strokeLinecap="round"/>
       <path d="M73 105l6 15 15 6-15 6-6 15-6-15-15-6 15-6Z" fill="#fff" className="ff-cloud-sparkle"/>
       <path d="M422 82l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#fff" className="ff-cloud-sparkle ff-cloud-sparkle-delay"/>
