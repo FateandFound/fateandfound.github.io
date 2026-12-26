@@ -1503,3 +1503,177 @@
   .site-shell .swap-section *,
   .site-shell .contact-section *{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* FINAL BRAND COLOUR SYSTEM — consistent blush pink with accessible contrast.
+   Keep product photography white; use deep plum-rose for readable text and controls. */
+:root{
+  --ff-brand-blush:#f6dce5;
+  --ff-brand-soft:#fff0f5;
+  --ff-brand-pale:#fff7fa;
+  --ff-brand-mid:#e9bdcc;
+  --ff-brand-rose:#bd7892;
+  --ff-brand-deep:#704357;
+  --ff-brand-ink:#382b34;
+  --ff-brand-muted:#68545f;
+  --ff-brand-line:#e7c5d2;
+}
+.site-shell{
+  --ff-ink:var(--ff-brand-ink)!important;
+  --ff-muted:var(--ff-brand-muted)!important;
+  --ff-rose:var(--ff-brand-rose)!important;
+  --ff-pale:var(--ff-brand-pale)!important;
+  --ff-pink:var(--ff-brand-blush)!important;
+  --ff-apricot:#f4d6d0!important;
+  color:var(--ff-brand-ink)!important;
+  background:var(--ff-brand-pale)!important;
+}
+.site-shell .announcement,
+.site-shell .marquee,
+.site-shell .hero-cloud-redesign,
+.site-shell .collection-feature,
+.site-shell .lookbook-section,
+.site-shell .swap-section,
+.site-shell .guides-section,
+.site-shell .about-section,
+.site-shell .contact-section,
+.site-shell .newsletter-section,
+.site-shell .founder-home-intro,
+.site-shell .empty-shop{
+  background:linear-gradient(125deg,#fff0f5 0%,#f6dce5 54%,#f1d1dc 100%)!important;
+}
+.site-shell .shop-section,
+.site-shell .faq-section,
+.site-shell .section-wrap,
+.site-shell .product-grid,
+.site-shell .product-card,
+.site-shell .product-photo,
+.site-shell .drawer,
+.site-shell .ff-cloud-message{
+  background-color:#fff7fa!important;
+}
+.site-shell .product-photo{background:#fff!important}
+.site-shell .site-header,
+.site-shell .ff-site-header{
+  background:rgba(255,240,245,.96)!important;
+  border-color:#e7c5d2!important;
+}
+.site-shell .discover-dropdown,
+.site-shell .ff-discover-dropdown,
+.site-shell .ff-discover-intro,
+.site-shell .shop-filters,
+.site-shell .swap-steps article,
+.site-shell .guide-link-grid a,
+.site-shell .contact-section .contact-form{
+  background:#fff0f5!important;
+  border-color:#e7c5d2!important;
+}
+.site-shell .swap-location{
+  background:linear-gradient(120deg,#f6dce5,#fff0f5)!important;
+  border-color:#e7c5d2!important;
+}
+.site-shell .site-footer{
+  background:linear-gradient(112deg,#fff0f5 0%,#f6dce5 48%,#edc5d2 100%)!important;
+  color:#493342!important;
+  border-color:#e7c5d2!important;
+}
+.site-shell :is(h1,h2,h3,h4,strong,.product-info h3,.product-info>strong,
+  .section-wrap h2,.faq-section h2,.collection-copy h2,.lookbook-copy h2,
+  .swap-steps h3,.swap-location h3,.newsletter-section h2,
+  .founder-home-copy h2,.drawer h2,.ff-cloud-message h2){
+  color:var(--ff-brand-ink)!important;
+}
+.site-shell :is(p,li,label,.section-subtitle,.product-info p,.product-description,
+  .product-condition-note,.swap-steps p,.swap-location-address,.swap-parking-note,
+  .faq-list details p,.about-section>p:not(.eyebrow),.site-footer .footer-main>p){
+  color:var(--ff-brand-muted)!important;
+}
+.site-shell :is(a,button,.discover-menu summary,.ff-nav-link,.ff-account-link){
+  text-decoration-color:var(--ff-brand-rose);
+}
+.site-shell .site-header nav a,
+.site-shell .header-actions button,
+.site-shell .header-actions a,
+.site-shell .ff-primary-nav .ff-nav-link,
+.site-shell .ff-account-link,
+.site-shell .ff-saved-link,
+.site-shell .ff-bag-link,
+.site-shell .discover-menu summary{
+  color:var(--ff-brand-deep)!important;
+}
+.site-shell :is(.category-tabs button.selected,.category-tabs button:hover,
+  .faq-list summary:hover,.faq-list details[open] summary,
+  .hero-copy-redesign h1 em,.section-wrap h2 em,.faq-section h2 em,
+  .founder-home-copy h2 em,.ff-discover-links a>b){
+  color:var(--ff-brand-rose)!important;
+}
+.site-shell :is(.header-actions button,.header-account-link,.header-bag-link,
+  .ff-saved-link,.ff-bag-link,.store-nav-toggle,.ff-menu-toggle,
+  .mobile-filter-toggle,.shop-filters select,.add-button,
+  .desktop-load-more,.mobile-load-more,.guide-link-grid a){
+  background:#fff7fa!important;
+  color:var(--ff-brand-deep)!important;
+  border-color:#dcaabd!important;
+}
+.site-shell :is(.header-actions button:hover,.header-account-link:hover,
+  .header-bag-link:hover,.ff-saved-link:hover,.ff-bag-link:hover,
+  .mobile-filter-toggle:hover,.add-button:hover,
+  .desktop-load-more:hover,.mobile-load-more:hover){
+  background:#f6dce5!important;
+  border-color:#c98fa7!important;
+  color:#573448!important;
+}
+.site-shell .hero-actions-redesign .dark-button,
+.site-shell .story-v2-end>a,
+.site-shell .toast{
+  background:#704357!important;
+  color:#fff!important;
+}
+.site-shell .hero-actions-redesign .dark-button:hover,
+.site-shell .story-v2-end>a:hover{
+  background:#573448!important;
+}
+.site-shell .site-footer :is(a,p,span,small){
+  color:#573c49!important;
+}
+.site-shell :is(input,textarea,select){
+  color:#382b34;
+  border-color:#dcaabd;
+}
+.site-shell :is(input,textarea,select)::placeholder{color:#806b76;opacity:1}
+.site-shell :is(input,textarea,select):focus-visible,
+.site-shell :is(button,a,summary):focus-visible{
+  outline:2px solid #a95f7d!important;
+  outline-offset:3px;
+}
+.site-shell :is(.product-card,.swap-steps article,.contact-form,.drawer,
+  .guide-link-grid a,.shop-filters){
+  border-color:#e7c5d2;
+}
+/* Other public-facing destinations use the same blush base and deep, legible typography. */
+:is(.style-archive-page,.founder-world,.partnerships-page,.partnership-enquiry-page,
+.guides-page,.customer-account-page,.shopping-bag-page,.policy-page,.returns-page,
+.archive-public-header,.archive-public-hero,.story-v2-hero,.story-v2-index,
+.story-v2-chapters,.story-v2-end,.story-v2-footer){
+  color:var(--ff-brand-ink,#382b34);
+  border-color:#e7c5d2;
+}
+:is(.style-archive-page,.founder-world,.partnerships-page,.partnership-enquiry-page,
+.guides-page,.customer-account-page,.shopping-bag-page,.policy-page,.returns-page){
+  background:#fff0f5!important;
+}
+.archive-public-header,.story-v2-index{background:#fff0f5!important}
+.archive-public-hero,.story-v2-hero,.story-v2-end{
+  background:linear-gradient(125deg,#fff0f5 0%,#f6dce5 60%,#f1d1dc 100%)!important;
+}
+.story-v2-marquee,.story-v2-footer{background:#f6dce5!important}
+:is(.story-v2-chapter,.story-v2-chapter.is-reversed,.story-v2-chapter.is-founder-chapter){
+  background:#fff7fa!important;
+}
+:is(.story-v2-chapter-content h2,.story-v2-hero h1,.story-v2-end h2,
+.story-v2-intro h2,.story-v2-empty h1){color:#382b34!important}
+:is(.story-v2-chapter-content>p,.story-v2-end>p,.story-v2-intro>p,
+.story-v2-footer>span){color:#68545f!important}
+@media(prefers-reduced-motion:reduce){
+  .site-shell :is(a,button,.product-card,.product-photo img){scroll-behavior:auto}
+}
