@@ -192,12 +192,6 @@ export default function Home() {
 
   const displayedProducts = isMobileViewport ? visible.slice(0, mobileVisibleCount) : visible.slice(0, desktopVisibleCount);
   const editorialImages = products.flatMap(product => (product.images || []).filter(Boolean).map(image => ({ image, name: product.name, category: product.category }))).slice(0, 3);
-  const categoryFeatures = ["Tops", "Dresses", "Bottoms", "Knitwear"].map(label => ({
-    label,
-    image: products.find(product => product.category.toLowerCase() === label.toLowerCase() && product.images?.[0])?.images?.[0]
-      || products.find(product => product.category.toLowerCase().includes(label.toLowerCase()) && product.images?.[0])?.images?.[0]
-      || ""
-  }));
 
   const flash = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
   const toggleSaved = (id: string) => {
@@ -379,14 +373,7 @@ export default function Home() {
     </div>
 
     <section className="shop-section section-wrap" id="shop">
-      <div className="section-title-row"><div><p className="eyebrow">FOUND BY FATE</p><h2>Find your <em>next favourite.</em></h2><p className="section-subtitle">One-off pieces, ready for another chapter.</p></div><span className="small-note">THE SHOP</span></div>
-      <div className="ff-category-tiles" aria-label="Shop by category">
-        {categoryFeatures.map(({label,image}) => <button type="button" className="ff-category-tile" key={label} onClick={() => setCategory(label)}>
-          <span className="ff-category-tile-image">{image ? <img src={image} alt=""/> : <span className="ff-category-tile-placeholder" aria-hidden="true">{label.slice(0,1)}</span>}</span>
-          <span className="ff-category-tile-caption"><strong>{label}</strong><small>Explore pieces <span aria-hidden="true">↗</span></small></span>
-        </button>)}
-      </div>
-      <div className="shop-guide-links"><a href="/guides/#size-guide">Size guide ↗</a><a href="/guides/#condition-guide">Condition guide ↗</a></div>
+            <div className="shop-guide-links"><a href="/guides/#size-guide">Size guide ↗</a><a href="/guides/#condition-guide">Condition guide ↗</a></div>
       <div className="shop-tools"><label className="search-box"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search clothing, sizes and styles" aria-label="Search products"/></label><label className="sort-box">SORT BY <select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
       <div className="category-tabs" aria-label="Filter products">{categories.map(c=><button key={c} className={category===c?"selected":""} onClick={()=>setCategory(c)}>{c}</button>)}</div>
       <button type="button" className="mobile-filter-toggle" aria-expanded={showMobileFilters} aria-controls="mobile-shop-filters" onClick={()=>setShowMobileFilters(open=>!open)}><span>☷</span> {showMobileFilters?"HIDE FILTERS":"FILTER"} <span className="mobile-filter-chevron">{showMobileFilters?"−":"＋"}</span></button>
