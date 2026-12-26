@@ -6,10 +6,10 @@ import CloudMascot from "@/components/CloudMascot";
 
 export default function CloudCompanion() {
   const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState("{message}");
+  const [message, setMessage] = useState("I’m your little cloud guide. I’m here to help you find something lovely.");
   const pathname = usePathname();
-  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) return null;
   const shopHref = pathname === "/" ? "#shop" : "/#shop";
+
   useEffect(() => {
     const handleCloudMessage = (event: Event) => {
       const detail = (event as CustomEvent<{ message?: string }>).detail;
@@ -20,6 +20,8 @@ export default function CloudCompanion() {
     return () => window.removeEventListener("ff:cloud-message", handleCloudMessage);
   }, []);
 
+  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) return null;
+
   return (
     <div className="ff-cloud-companion">
       {open && (
@@ -27,7 +29,7 @@ export default function CloudCompanion() {
           <button type="button" className="ff-cloud-message-close" onClick={() => setOpen(false)} aria-label="Close cloud message">×</button>
           <p className="ff-cloud-message-eyebrow">A LITTLE HELLO FROM THE CLOUD</p>
           <h2>Well, hello there!</h2>
-          <p>I'm here to help you find something lovely. Take a look around and see what catches your eye.</p>
+          <p>{message}</p>
           <a href={shopHref} onClick={() => setOpen(false)}>Explore the edit <span aria-hidden="true">↗</span></a>
         </section>
       )}
