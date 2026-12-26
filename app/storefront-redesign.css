@@ -361,3 +361,19 @@
 .site-shell .empty-shop-cloud{display:block;width:112px;height:auto;margin:0 auto 18px;filter:drop-shadow(0 12px 14px #8a66751f);animation:ff-cloud-float 5.8s ease-in-out infinite}
 .bag-cloud-mascot{display:block;width:clamp(96px,17vw,142px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 12px 16px #8a66751c);animation:ff-cloud-float 5.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.site-shell .empty-shop-cloud,.bag-cloud-mascot{animation:none!important}}
+
+/* Public customer password-reset screen; private admin pages are not affected. */
+.reset-password-page{min-height:100vh;padding:24px clamp(18px,6vw,80px) 70px;background:linear-gradient(145deg,#fff8fb 0%,#f8e8ef 58%,#f4e1d7 100%)!important;color:#493a43}
+.reset-password-page .admin-top{max-width:1120px;margin:0 auto;border-bottom-color:#ecd9e2;color:#765f6d}
+.reset-password-page .admin-top a{color:#976b82}
+.reset-password-page .admin-login{width:min(470px,100%);margin:clamp(55px,12vh,120px) auto 0;padding:clamp(28px,5vw,46px);background:#fffdfd;border:1px solid #efdee6;box-shadow:0 24px 70px #8d63741c}
+.reset-password-page .admin-login h1{color:#493a43;font:400 clamp(34px,5vw,44px)/1.08 'Playfair Display',Georgia,serif}
+.reset-password-page .admin-login h1 em{color:#b47d96}
+.reset-password-page .admin-login>p:not(.eyebrow){color:#806f78;font:14px/1.8 'Playfair Display',Georgia,serif}
+.reset-password-page .admin-login form{display:grid;gap:17px}
+.reset-password-page .admin-login label{display:grid;gap:8px;color:#8d7180;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.reset-password-page .admin-login input{width:100%;min-height:46px;padding:12px 13px;border:1px solid #ead8e1;background:#fff9fb;color:#493a43;font:13px 'DM Sans',sans-serif;letter-spacing:0}
+.reset-password-page .admin-login input:focus{outline:none;border-color:#c99bb0;box-shadow:0 0 0 3px #e7c9d833}
+.reset-password-page .admin-login .button{border-radius:2px;background:#55434d;color:#fff}
+@media(max-width:560px){.reset-password-page{padding:17px 5% 50px}.reset-password-page .admin-top{gap:12px;font-size:8px}.reset-password-page .admin-login{margin-top:60px}}
+@media(prefers-reduced-motion:reduce){.reset-password-page *{transition:none!important;animation:none!important}}
