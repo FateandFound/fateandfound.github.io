@@ -311,7 +311,7 @@ export default function Home() {
     {siteSettings.sparkles_enabled && <div className="ff-sparkle-layer" aria-hidden="true"/>}
     <div className="announcement">PRE-LOVED, RE-LOVED <span>✳</span> A MORE THOUGHTFUL WAY TO FIND YOUR NEXT FAVOURITE</div>
     <header className="site-header">
-      <a className="logo-link" href="#home" aria-label="Fate and Found home"><img src="/logo.svg" alt="Fate & Found — Op Shopping, Swap Shop System"/></a>
+      <a className="logo-link" href="#shop" aria-label="Fate and Found home"><img src="/logo.svg" alt="Fate & Found — Op Shopping, Swap Shop System"/></a>
       <nav className="store-nav" aria-label="Main navigation">
         <a href="#shop">Shop</a>
         <a href="#swap">Swap Shop</a>
@@ -327,27 +327,13 @@ export default function Home() {
           </div>
         </details>
       </nav>
-      <div className="header-actions"><a className="header-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a><button onClick={() => setPanel("saved")}>♡ <span>Saved ({saved.length})</span></button><a className="header-bag-link" href="/bag/" aria-live="polite">Bag ({bagCount})</a></div>
+      <div className="header-actions"><a className="header-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a><button type="button" aria-label={`Saved items (${saved.length})`} onClick={() => setPanel("saved")}>♡ <span>Saved ({saved.length})</span></button><a className="header-bag-link" href="/bag/" aria-live="polite">Bag ({bagCount})</a></div>
     </header>
 
-    <section className="hero hero-cloud-redesign" id="home">
-      <div className="hero-copy hero-copy-redesign">
-        <p className="eyebrow">A LITTLE MORE LOVE FOR PRE-LOVED</p>
-        <h1>Lovely things<br/><em>find their way.</em></h1>
-        <p>Discover pre-loved clothing with a story to tell. Find something special, give it a new home, and make it yours.</p>
-        <div className="hero-actions-redesign">
-          <a className="button dark-button" href="#shop">Explore the edit <span>↗</span></a>
-          <a className="hero-discover-link" href="#about">Get to know us <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="hero-note">BRING · SWAP · LOVE</div>
-        <div className="hero-trust-note"><span aria-hidden="true">✧</span> INDIVIDUAL FINDS · THOUGHTFULLY RE-LOVED</div>
-      </div>
-    </section>
-
-    <div className="marquee"><span>PRE-LOVED FINDS</span><b>✳</b><span>THOUGHTFUL SWAPS</span><b>✳</b><span>LESS WASTE, MORE STYLE</span><b>✳</b><span>PRE-LOVED FINDS</span></div>
 
 
-    {homepageVideos.length>0 && <section className="homepage-video-section section-wrap" id="model-films"><div className="section-title-row"><div><p className="eyebrow">FATE &amp; FOUND PRESENTS</p><h2>The faces of <em>the edit.</em></h2><p className="section-subtitle">Model films, campaign moments and a little style inspiration.</p></div><span className="small-note">MODEL FILMS</span></div><div className="homepage-video-grid">{homepageVideos.map(video=><article className="homepage-video-card" key={video.id}><div className="homepage-video-frame">{video.video_type==="youtube" && youtubeId(video.video_url) ? <iframe src={`https://www.youtube-nocookie.com/embed/${youtubeId(video.video_url)}?rel=0`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/> : <video src={video.video_url} controls playsInline preload="metadata"/>}</div><div><h3>{video.title}</h3>{video.caption&&<p>{video.caption}</p>}</div></article>)}</div></section>}
+
+}
 
     <section className="shop-section section-wrap" id="shop">
       <div className="section-title-row"><div><p className="eyebrow">THE CURRENT EDIT</p><h2>Find your <em>next favourite.</em></h2><p className="section-subtitle">One-off pieces, ready for another chapter.</p></div><span className="small-note">THE SHOP</span></div>
@@ -366,6 +352,8 @@ export default function Home() {
     </section>
 
     
+    {homepageVideos.length>0 && <section className="homepage-video-section section-wrap" id="model-films"><div className="section-title-row"><div><p className="eyebrow">FATE &amp; FOUND PRESENTS</p><h2>The faces of <em>the edit.</em></h2><p className="section-subtitle">Model films, campaign moments and a little style inspiration.</p></div><span className="small-note">MODEL FILMS</span></div><div className="homepage-video-grid">{homepageVideos.map(video=><article className="homepage-video-card" key={video.id}><div className="homepage-video-frame">{video.video_type==="youtube" && youtubeId(video.video_url) ? <iframe src={`https://www.youtube-nocookie.com/embed/${youtubeId(video.video_url)}?rel=0`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/> : <video src={video.video_url} controls playsInline preload="metadata"/>}</div><div><h3>{video.title}</h3>{video.caption&&<p>{video.caption}</p>}</div></article>)}</div></section>
+
     {founderPreview?.intro?.trim() && <section className="founder-home-intro" aria-label="A personal introduction"><div className="founder-home-inner"><div className="founder-home-photo-wrap"><div className="founder-home-photo">{founderPreview.photo?<img src={founderPreview.photo} alt={founderPreview.name||"Fate & Found founder"}/>:<span>F&amp;F</span>}</div><span className="founder-home-photo-caption">THE PERSON BEHIND FATE &amp; FOUND</span></div><div className="founder-home-copy"><p className="eyebrow">A PERSONAL INTRODUCTION <span>✳</span></p><h2>More than a shop.<br/><em>A story with a person behind it.</em></h2><div className="founder-home-rule" aria-hidden="true"/><h3>{founderPreview.name}</h3><p className="founder-home-role">{founderPreview.title}</p><p className="founder-home-message">{founderPreview.intro}</p><a className="founder-home-link" href="/meet-the-founder/">A little more about me <span aria-hidden="true">↗</span></a></div><span className="founder-home-watermark" aria-hidden="true">F&amp;F</span></div></section>}
 
     {false && (<section className="collection-feature" id="collections"><div className="collection-art"><div className="collection-frame"><span>FATE & FOUND</span><strong>THE<br/>PRE-LOVED<br/><i>EDIT</i></strong><small>ONE-OF-A-KIND FINDS</small></div></div><div className="collection-copy"><p className="eyebrow">A NEW WAY TO LOOK AT OLD FAVOURITES</p><h2>Style that<br/>comes <em>around.</em></h2><p>We believe the best wardrobe is one that keeps evolving. Explore individual pre-loved finds and give good clothing another chance to be loved.</p><a className="button outline-button" href="#shop">Discover the shop ↗</a></div></section>)}
