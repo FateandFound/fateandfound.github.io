@@ -1,14 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import CloudMascot from "@/components/CloudMascot";
 
 export default function CloudCompanion() {
   const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("{message}");
   const pathname = usePathname();
   if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) return null;
   const shopHref = pathname === "/" ? "#shop" : "/#shop";
+  useEffect(() => {
+    const handleCloudMessage = (event: Event) => {
+      const detail = (event as CustomEvent<{ message?: string }>).detail;
+      if (detail?.message) setMessage(detail.message);
+      setOpen(true);
+    };
+    window.addEventListener("ff:cloud-message", handleCloudMessage);
+    return () => window.removeEventListener("ff:cloud-message", handleCloudMessage);
+  }, []);
 
   return (
     <div className="ff-cloud-companion">
