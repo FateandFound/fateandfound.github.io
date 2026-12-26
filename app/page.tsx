@@ -33,10 +33,6 @@ export default function Home() {
   const [mobileVisibleCount, setMobileVisibleCount] = useState(6);
   const [desktopVisibleCount, setDesktopVisibleCount] = useState(8);
   const [galleryIndex, setGalleryIndex] = useState(0);
-  const [homepageSlideIndex, setHomepageSlideIndex] = useState(0);
-  const [homepageSlideshowPaused, setHomepageSlideshowPaused] = useState(false);
-  const homepageFeaturedProducts = useMemo(() => products.filter(product => product.is_featured && product.status === "available" && Boolean(product.images?.[0])), [products]);
-  const activeHomepageProduct = homepageFeaturedProducts.length ? homepageFeaturedProducts[homepageSlideIndex % homepageFeaturedProducts.length] : null;
   const [saved, setSaved] = useState<string[]>([]);
   const { bag, setBag, bagLoaded } = useShoppingBag();
   const [panel, setPanel] = useState<"saved" | "bag" | null>(null);
@@ -181,16 +177,6 @@ export default function Home() {
     if (sort === "price-high") result.sort((a,b) => b.price-a.price);
     return result;
   }, [products, query, category, sort, sizeFilter, conditionFilter, brandFilter, colourFilter, materialFilter, patternFilter, availabilityFilter]);
-
-  useEffect(() => {
-    if (homepageFeaturedProducts.length < 2 || homepageSlideshowPaused) return;
-    const timer = window.setInterval(() => setHomepageSlideIndex(index => (index + 1) % homepageFeaturedProducts.length), 5200);
-    return () => window.clearInterval(timer);
-  }, [homepageFeaturedProducts.length, homepageSlideshowPaused]);
-
-  useEffect(() => {
-    if (homepageSlideIndex >= homepageFeaturedProducts.length) setHomepageSlideIndex(0);
-  }, [homepageFeaturedProducts.length, homepageSlideIndex]);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 600px)");
@@ -364,23 +350,6 @@ export default function Home() {
         <p className="ff-cloud-wordmark-kicker">PRE-LOVED · RE-LOVED · RE-IMAGINED</p>
         <h1 id="ff-home-hero-title" className="ff-cloud-wordmark" aria-label="Fate and Found"><span>FATE</span><i aria-hidden="true">&amp;</i><span>FOUND</span></h1>
         <p className="ff-cloud-wordmark-tagline">Lovely things find their way.</p>
-      </div>
-      <div className="ff-home-featured-carousel" aria-label="Featured clothing slideshow" aria-roledescription="carousel">
-        <div className="ff-home-featured-heading"><span>THE LATEST FINDS</span><span>AN EDIT OF ONE-OFF PIECES</span></div>
-        {activeHomepageProduct ? <div className="ff-home-featured-slide" key={activeHomepageProduct.id}>
-          <a className="ff-home-featured-photo" href="#shop" aria-label={"Shop "+activeHomepageProduct.name}>
-            <img src={activeHomepageProduct.images[0]} alt={activeHomepageProduct.name} />
-          </a>
-          <div className="ff-home-featured-details">
-            <div><span className="ff-home-featured-category">{activeHomepageProduct.category} · {activeHomepageProduct.size}</span><h2>{activeHomepageProduct.name}</h2><p>{activeHomepageProduct.brand || "A one-off pre-loved find"}</p></div>
-            <strong>{"$"+activeHomepageProduct.price.toFixed(2)}</strong>
-          </div>
-          <div className="ff-home-featured-controls">
-            <div className="ff-home-featured-dots" aria-label="Choose featured item">{homepageFeaturedProducts.map((product,index)=><button key={product.id} type="button" className={index===homepageSlideIndex?"active":""} onClick={()=>setHomepageSlideIndex(index)} aria-label={"Show featured item "+(index+1)} aria-current={index===homepageSlideIndex?"true":undefined}/>)}</div>
-            <div className="ff-home-featured-arrows"><button type="button" aria-label="Previous featured item" onClick={()=>setHomepageSlideIndex(index=>(index-1+homepageFeaturedProducts.length)%homepageFeaturedProducts.length)}>←</button><button type="button" aria-label={homepageSlideshowPaused?"Resume slideshow":"Pause slideshow"} onClick={()=>setHomepageSlideshowPaused(paused=>!paused)}>{homepageSlideshowPaused?"Play":"Pause"}</button><button type="button" aria-label="Next featured item" onClick={()=>setHomepageSlideIndex(index=>(index+1)%homepageFeaturedProducts.length)}>→</button></div>
-          </div>
-        </div> : <div className="ff-home-featured-empty"><span>THE NEXT LOVELY FIND</span><p>Our next featured pieces are being chosen.</p><small>Look out for the latest edit.</small></div>}
-        <a className="ff-home-featured-shop-link" href="#shop">SHOP THE COLLECTION <span aria-hidden="true">↗</span></a>
       </div>
       <div className="ff-home-campaign-foot"><span>THOUGHTFULLY FOUND</span><i>✳</i><span>ONE-OFF PIECES</span><i>✳</i><span>GIVE GOOD CLOTHING ANOTHER CHAPTER</span></div>
     </section>
