@@ -792,3 +792,24 @@
   .site-shell .ff-home-hero-primary,.site-shell .ff-home-hero-photo,.site-shell .ff-category-tile,
   .site-shell .ff-category-tile-image img,.site-shell .ff-brand-story-link{transition:none!important;animation:none!important}
 }
+
+
+/* The hero is text-led: the decorative artwork panel has been removed entirely. */
+.site-shell .ff-home-hero{
+  grid-template-columns:minmax(0,1fr);
+  min-height:clamp(390px,37vw,520px);
+}
+.site-shell .ff-home-hero-copy{
+  width:min(100%,900px);
+  max-width:900px;
+  margin:0 auto;
+  padding:10px 0;
+  text-align:center;
+}
+.site-shell .ff-home-hero-description{margin-left:auto;margin-right:auto}
+.site-shell .ff-home-hero-actions{justify-content:center}
+.site-shell .ff-home-hero-proof{justify-content:center}
+@media(max-width:650px){
+  .site-shell .ff-home-hero{min-height:0}
+  .site-shell .ff-home-hero-copy{padding:0}
+}

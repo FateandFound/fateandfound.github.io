@@ -346,27 +346,6 @@ export default function Home() {
           <span>PRE-LOVED FASHION</span><i aria-hidden="true">✳</i><span>ONE-OFF FINDS</span><i aria-hidden="true">✳</i><span>PALMERSTON NORTH</span>
         </div>
       </div>
-      <div className="ff-home-hero-art" aria-label="A curated selection of pre-loved clothing">
-        <div className="ff-home-hero-art-halo" aria-hidden="true"/>
-        <span className="ff-home-hero-art-label">FOUND WITH LOVE · F&amp;F</span>
-        {editorialImages[0] ? <>
-          <div className="ff-home-hero-photo ff-home-hero-photo-main">
-            <img src={editorialImages[0].image} alt={editorialImages[0].name}/>
-            <span>ONE-OF-A-KIND FIND</span>
-          </div>
-          {editorialImages[1] && <div className="ff-home-hero-photo ff-home-hero-photo-side">
-            <img src={editorialImages[1].image} alt={editorialImages[1].name}/>
-          </div>}
-          {editorialImages[2] && <div className="ff-home-hero-photo ff-home-hero-photo-low">
-            <img src={editorialImages[2].image} alt={editorialImages[2].name}/>
-          </div>}
-        </> : <div className="ff-home-hero-placeholder">
-          <span>F&amp;F</span>
-          <strong>One of a kind.<br/>Always in style.</strong>
-          <div className="ff-home-hero-garments" aria-hidden="true"><i/><i/><i/></div>
-        </div>}
-        <span className="ff-home-hero-art-note">A NEW STORY FOR EVERY PIECE</span>
-      </div>
     </section>
     <div className="ff-home-trust-strip" aria-label="About Fate and Found">
       <span>Pre-loved fashion</span><i aria-hidden="true">✧</i><span>One-off pieces</span><i aria-hidden="true">✧</i><span>Community-minded style</span>
