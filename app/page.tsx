@@ -191,6 +191,13 @@ export default function Home() {
   }, [query, category, sizeFilter, conditionFilter, brandFilter, colourFilter, materialFilter, patternFilter, availabilityFilter, sort]);
 
   const displayedProducts = isMobileViewport ? visible.slice(0, mobileVisibleCount) : visible.slice(0, desktopVisibleCount);
+  const editorialImages = products.flatMap(product => (product.images || []).filter(Boolean).map(image => ({ image, name: product.name, category: product.category }))).slice(0, 3);
+  const categoryFeatures = ["Tops", "Dresses", "Bottoms", "Knitwear"].map(label => ({
+    label,
+    image: products.find(product => product.category.toLowerCase() === label.toLowerCase() && product.images?.[0])?.images?.[0]
+      || products.find(product => product.category.toLowerCase().includes(label.toLowerCase()) && product.images?.[0])?.images?.[0]
+      || ""
+  }));
 
   const flash = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
   const toggleSaved = (id: string) => {
@@ -330,8 +337,55 @@ export default function Home() {
       <div className="header-actions"><a className="header-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a><button type="button" aria-label={`Saved items (${saved.length})`} onClick={() => setPanel("saved")}>♡ <span>Saved ({saved.length})</span></button><a className="header-bag-link" href="/bag/" aria-live="polite">Bag ({bagCount})</a></div>
     </header>
 
+    <section className="ff-home-hero" aria-labelledby="ff-home-hero-title">
+      <div className="ff-home-hero-copy">
+        <p className="eyebrow">PRE-LOVED · RE-LOVED · RE-IMAGINED</p>
+        <span className="ff-home-hero-kicker">A MORE THOUGHTFUL WARDROBE</span>
+        <h1 id="ff-home-hero-title">Fate <span>&amp;</span> Found</h1>
+        <p className="ff-home-hero-tagline">Lovely things find their way.</p>
+        <p className="ff-home-hero-description">Discover pre-loved pieces with more stories to tell. Find something special, give good clothing another chapter, and make it yours.</p>
+        <div className="ff-home-hero-actions">
+          <a href="#shop" className="ff-home-hero-primary">Shop the collection <span aria-hidden="true">↗</span></a>
+          <a href="#swap" className="ff-home-hero-secondary">Discover our story <span aria-hidden="true">↗</span></a>
+        </div>
+        <div className="ff-home-hero-proof" aria-label="Fate and Found values">
+          <span>PRE-LOVED FASHION</span><i aria-hidden="true">✳</i><span>ONE-OFF FINDS</span><i aria-hidden="true">✳</i><span>PALMERSTON NORTH</span>
+        </div>
+      </div>
+      <div className="ff-home-hero-art" aria-label="A curated selection of pre-loved clothing">
+        <div className="ff-home-hero-art-halo" aria-hidden="true"/>
+        <span className="ff-home-hero-art-label">FOUND WITH LOVE · F&amp;F</span>
+        {editorialImages[0] ? <>
+          <div className="ff-home-hero-photo ff-home-hero-photo-main">
+            <img src={editorialImages[0].image} alt={editorialImages[0].name}/>
+            <span>ONE-OF-A-KIND FIND</span>
+          </div>
+          {editorialImages[1] && <div className="ff-home-hero-photo ff-home-hero-photo-side">
+            <img src={editorialImages[1].image} alt={editorialImages[1].name}/>
+          </div>}
+          {editorialImages[2] && <div className="ff-home-hero-photo ff-home-hero-photo-low">
+            <img src={editorialImages[2].image} alt={editorialImages[2].name}/>
+          </div>}
+        </> : <div className="ff-home-hero-placeholder">
+          <span>F&amp;F</span>
+          <strong>One of a kind.<br/>Always in style.</strong>
+          <div className="ff-home-hero-garments" aria-hidden="true"><i/><i/><i/></div>
+        </div>}
+        <span className="ff-home-hero-art-note">A NEW STORY FOR EVERY PIECE</span>
+      </div>
+    </section>
+    <div className="ff-home-trust-strip" aria-label="About Fate and Found">
+      <span>Pre-loved fashion</span><i aria-hidden="true">✧</i><span>One-off pieces</span><i aria-hidden="true">✧</i><span>Community-minded style</span>
+    </div>
+
     <section className="shop-section section-wrap" id="shop">
-      <div className="section-title-row"><div><p className="eyebrow">THE CURRENT EDIT</p><h2>Find your <em>next favourite.</em></h2><p className="section-subtitle">One-off pieces, ready for another chapter.</p></div><span className="small-note">THE SHOP</span></div>
+      <div className="section-title-row"><div><p className="eyebrow">FOUND BY FATE</p><h2>Find your <em>next favourite.</em></h2><p className="section-subtitle">One-off pieces, ready for another chapter.</p></div><span className="small-note">THE SHOP</span></div>
+      <div className="ff-category-tiles" aria-label="Shop by category">
+        {categoryFeatures.map(({label,image}) => <button type="button" className="ff-category-tile" key={label} onClick={() => setCategory(label)}>
+          <span className="ff-category-tile-image">{image ? <img src={image} alt=""/> : <span className="ff-category-tile-placeholder" aria-hidden="true">{label.slice(0,1)}</span>}</span>
+          <span className="ff-category-tile-caption"><strong>{label}</strong><small>Explore pieces <span aria-hidden="true">↗</span></small></span>
+        </button>)}
+      </div>
       <div className="shop-guide-links"><a href="/guides/#size-guide">Size guide ↗</a><a href="/guides/#condition-guide">Condition guide ↗</a></div>
       <div className="shop-tools"><label className="search-box"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search clothing, sizes and styles" aria-label="Search products"/></label><label className="sort-box">SORT BY <select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
       <div className="category-tabs" aria-label="Filter products">{categories.map(c=><button key={c} className={category===c?"selected":""} onClick={()=>setCategory(c)}>{c}</button>)}</div>
@@ -343,7 +397,21 @@ export default function Home() {
         <label>COLOUR<select value={colourFilter} onChange={e=>setColourFilter(e.target.value)}><option>All colours</option>{Array.from(new Set(products.map(p=>p.colour).filter(Boolean))).sort().map(colour=><option key={colour}>{colour}</option>)}</select></label><label>MATERIAL<select value={materialFilter} onChange={e=>setMaterialFilter(e.target.value)}><option>All materials</option>{Array.from(new Set(products.map(p=>p.material).filter(Boolean))).sort().map(v=><option key={v}>{v}</option>)}</select></label><label>PATTERN<select value={patternFilter} onChange={e=>setPatternFilter(e.target.value)}><option>All patterns</option>{Array.from(new Set(products.map(p=>p.pattern).filter(Boolean))).sort().map(v=><option key={v}>{v}</option>)}</select></label><label>AVAILABILITY<select value={availabilityFilter} onChange={e=>setAvailabilityFilter(e.target.value)}><option>All availability</option><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></label>
         {(sizeFilter!=="All sizes" || conditionFilter!=="All conditions" || brandFilter!=="All brands" || colourFilter!=="All colours" || materialFilter!=="All materials" || patternFilter!=="All patterns" || availabilityFilter!=="All availability" || category!=="All pieces" || query) && <button type="button" className="text-button" onClick={()=>{setSizeFilter("All sizes");setConditionFilter("All conditions");setBrandFilter("All brands");setColourFilter("All colours");setMaterialFilter("All materials");setPatternFilter("All patterns");setAvailabilityFilter("All availability");setCategory("All pieces");setQuery("");}}>Clear all filters</button>}
       </div>
-      {visible.length ? <><p className="shop-result-count">{visible.length} {visible.length===1?"piece":"pieces"} in this edit</p><div className="product-grid">{displayedProducts.map(p=><article className="product-card" key={p.id}><div className="product-photo" role="button" tabIndex={0} aria-label={"View details for "+p.name} onClick={()=>viewProduct(p)} onKeyDown={event=>{if(event.target!==event.currentTarget)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();viewProduct(p);}}}>{p.image?<img src={p.image} alt={p.name}/>:<span>FATE & FOUND<br/>PRODUCT PHOTO</span>}<button className="heart" aria-label="Save item" onClick={event=>{event.stopPropagation();toggleSaved(p.id);}}>{saved.includes(p.id)?"♥":"♡"}</button>{p.status==="sold"&&<span className="sold-label">SOLD</span>}</div><div className="product-info"><div><h3>{p.name}</h3><p>{p.category} · Size {p.size} · {p.condition}{p.brand ? ` · ${p.brand}` : ""}</p></div><strong>${p.price.toFixed(2)}</strong></div><p className="product-description">{p.description}</p><p className="product-condition-note">{p.condition==="Like New"?shopGuides.condition_excellent:shopGuides[("condition_"+p.condition.toLowerCase().replace(/\s+/g,"_")) as keyof typeof shopGuides] || "See our condition guide for details."}</p><button className="add-button" onClick={()=>viewProduct(p)}>View item details</button>{p.status==="available"&&<button className="add-button" onClick={()=>addToBag(p.id)}>Add to bag</button>}</article>)}</div>{isMobileViewport && displayedProducts.length < visible.length && <button type="button" className="mobile-load-more" onClick={() => setMobileVisibleCount(count => count + 6)}>Load more</button>}{isMobileViewport && mobileVisibleCount > 6 && <button type="button" className="mobile-load-more mobile-show-less" onClick={() => setMobileVisibleCount(6)}>Show less</button>}{!isMobileViewport && displayedProducts.length < visible.length && <button type="button" className="desktop-load-more" onClick={() => setDesktopVisibleCount(count => count + 8)}>Load more</button>}{!isMobileViewport && desktopVisibleCount > 8 && <button type="button" className="desktop-load-more desktop-view-less" onClick={() => setDesktopVisibleCount(8)}>View less</button>}</> : <div className="empty-shop"><CloudMascot className="empty-shop-cloud" decorative/><p className="eyebrow">{productsLoading ? "LOADING THE EDIT" : "THE FIRST DROP IS ON ITS WAY"}</p><h3>{productsLoading ? <>A moment, <em>please.</em></> : products.length ? <>No pieces <em>match just yet.</em></> : <>Something lovely is<br/><em>being found.</em></>}</h3><p>{productsLoading ? "We are finding the latest pieces for you." : productsLoadError ? "The shop could not connect to its product catalogue. Please try again shortly." : products.length ? "Try changing your search or filters to see more of the collection." : "Our clothing photos and individual item details will be added when the store collection is ready. Check back soon for the first edit."}</p>{!productsLoading && products.length>0 && <button className="text-button" onClick={()=>{setQuery("");setCategory("All pieces");setSizeFilter("All sizes");setConditionFilter("All conditions");setBrandFilter("All brands");setAvailabilityFilter("All availability");}}>Clear filters ↗</button>}</div>}
+      {visible.length ? <><p className="shop-result-count">{visible.length} {visible.length===1?"piece":"pieces"} in Found By Fate</p><div className="product-grid">{displayedProducts.map(p=><article className="product-card" key={p.id}><div className="product-photo" role="button" tabIndex={0} aria-label={"View details for "+p.name} onClick={()=>viewProduct(p)} onKeyDown={event=>{if(event.target!==event.currentTarget)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();viewProduct(p);}}}>{p.image?<img src={p.image} alt={p.name}/>:<span>FATE & FOUND<br/>PRODUCT PHOTO</span>}<button className="heart" aria-label="Save item" onClick={event=>{event.stopPropagation();toggleSaved(p.id);}}>{saved.includes(p.id)?"♥":"♡"}</button>{p.status==="sold"&&<span className="sold-label">SOLD</span>}</div><div className="product-info"><div><h3>{p.name}</h3><p>{p.category} · Size {p.size} · {p.condition}{p.brand ? ` · ${p.brand}` : ""}</p></div><strong>${p.price.toFixed(2)}</strong></div><p className="product-description">{p.description}</p><p className="product-condition-note">{p.condition==="Like New"?shopGuides.condition_excellent:shopGuides[("condition_"+p.condition.toLowerCase().replace(/\s+/g,"_")) as keyof typeof shopGuides] || "See our condition guide for details."}</p><button className="add-button" onClick={()=>viewProduct(p)}>View item details</button>{p.status==="available"&&<button className="add-button" onClick={()=>addToBag(p.id)}>Add to bag</button>}</article>)}</div>{isMobileViewport && displayedProducts.length < visible.length && <button type="button" className="mobile-load-more" onClick={() => setMobileVisibleCount(count => count + 6)}>Load more</button>}{isMobileViewport && mobileVisibleCount > 6 && <button type="button" className="mobile-load-more mobile-show-less" onClick={() => setMobileVisibleCount(6)}>Show less</button>}{!isMobileViewport && displayedProducts.length < visible.length && <button type="button" className="desktop-load-more" onClick={() => setDesktopVisibleCount(count => count + 8)}>Load more</button>}{!isMobileViewport && desktopVisibleCount > 8 && <button type="button" className="desktop-load-more desktop-view-less" onClick={() => setDesktopVisibleCount(8)}>View less</button>}</> : <div className="empty-shop"><CloudMascot className="empty-shop-cloud" decorative/><p className="eyebrow">{productsLoading ? "LOADING FOUND BY FATE" : "THE FIRST DROP IS ON ITS WAY"}</p><h3>{productsLoading ? <>A moment, <em>please.</em></> : products.length ? <>No pieces <em>match just yet.</em></> : <>Something lovely is<br/><em>being found.</em></>}</h3><p>{productsLoading ? "We are finding the latest pieces for you." : productsLoadError ? "The shop could not connect to its product catalogue. Please try again shortly." : products.length ? "Try changing your search or filters to see more of the collection." : "Our clothing photos and individual item details will be added when the store collection is ready. Check back soon for the first edit."}</p>{!productsLoading && products.length>0 && <button className="text-button" onClick={()=>{setQuery("");setCategory("All pieces");setSizeFilter("All sizes");setConditionFilter("All conditions");setBrandFilter("All brands");setAvailabilityFilter("All availability");}}>Clear filters ↗</button>}</div>}
+    </section>
+
+    <section className="ff-brand-story" aria-labelledby="ff-brand-story-title">
+      <div className="ff-brand-story-visual">
+        {editorialImages[1] ? <img src={editorialImages[1].image} alt={editorialImages[1].name}/> : <span className="ff-brand-story-monogram">F&amp;F</span>}
+        <span className="ff-brand-story-visual-caption">GOOD CLOTHES DESERVE ANOTHER STORY</span>
+      </div>
+      <div className="ff-brand-story-copy">
+        <p className="eyebrow">A MORE THOUGHTFUL WAY TO SHOP</p>
+        <h2 id="ff-brand-story-title">More than clothes.<br/><em>A little more love.</em></h2>
+        <p>Fate &amp; Found brings pre-loved fashion, one-off finds and community together — giving good clothing another chance to be loved.</p>
+        <a href="#swap" className="ff-brand-story-link">Discover the Fate &amp; Found story <span aria-hidden="true">↗</span></a>
+        <div className="ff-brand-story-values"><span>PRE-LOVED STYLE</span><span>ONE-OFF FINDS</span><span>COMMUNITY FIRST</span></div>
+      </div>
     </section>
 
     
