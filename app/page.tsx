@@ -315,7 +315,6 @@ export default function Home() {
     <header className="site-header ff-site-header">
       <a className="logo-link ff-brand-link" href="/" aria-label="Fate and Found home">
         <img src="/logo.svg" alt="Fate & Found"/>
-        <span className="ff-brand-caption">PRE-LOVED · RE-LOVED · RE-IMAGINED</span>
       </a>
       <nav className={`store-nav ff-primary-nav ${mobileNavOpen ? "is-open" : ""}`} id="primary-store-navigation" aria-label="Main navigation">
         <a className="ff-nav-link" href="#shop" onClick={() => setMobileNavOpen(false)}>The Shop</a>
@@ -346,20 +345,27 @@ export default function Home() {
       </button>
     </header>
 
-    <section className="ff-home-hero" aria-labelledby="ff-home-hero-title">
+    <section className="ff-home-hero ff-home-hero-editorial" aria-labelledby="ff-home-hero-title">
       <div className="ff-home-hero-copy">
-        <p className="eyebrow">PRE-LOVED · RE-LOVED · RE-IMAGINED</p>
-        <span className="ff-home-hero-kicker">A MORE THOUGHTFUL WARDROBE</span>
-        <img className="ff-home-hero-logo" src="/logo.svg" alt="Fate &amp; Found logo" />
+        <p className="eyebrow">FATE &amp; FOUND — THE ART OF FINDING</p>
+        <span className="ff-home-hero-kicker">PRE-LOVED · RE-LOVED · RE-IMAGINED</span>
+        <h1 id="ff-home-hero-title">Good style.<br/><em>Second stories.</em></h1>
         <p className="ff-home-hero-tagline">Lovely things find their way.</p>
         <p className="ff-home-hero-description">Discover pre-loved pieces with more stories to tell. Find something special, give good clothing another chapter, and make it yours.</p>
         <div className="ff-home-hero-actions">
-          <a href="#shop" className="ff-home-hero-primary">Shop the collection <span aria-hidden="true">↗</span></a>
-          <a href="#swap" className="ff-home-hero-secondary">Discover our story <span aria-hidden="true">↗</span></a>
+          <a href="#shop" className="ff-home-hero-primary">Explore the collection <span aria-hidden="true">↗</span></a>
+          <a href="#swap" className="ff-home-hero-secondary">Discover the Swap Shop <span aria-hidden="true">↗</span></a>
         </div>
         <div className="ff-home-hero-proof" aria-label="Fate and Found values">
-          <span>PRE-LOVED FASHION</span><i aria-hidden="true">✳</i><span>ONE-OFF FINDS</span><i aria-hidden="true">✳</i><span>PALMERSTON NORTH</span>
+          <span>THOUGHTFULLY FOUND</span><i aria-hidden="true">✳</i><span>ONE-OFF PIECES</span><i aria-hidden="true">✳</i><span>GIVE GOOD CLOTHING ANOTHER CHAPTER</span>
         </div>
+      </div>
+      <div className="ff-home-hero-art" aria-label="Fate and Found cloud mascot">
+        <span className="ff-home-hero-orbit ff-orbit-one" aria-hidden="true"></span>
+        <span className="ff-home-hero-orbit ff-orbit-two" aria-hidden="true"></span>
+        <CloudMascot className="ff-home-hero-cloud" />
+        <span className="ff-home-hero-stamp">A LOVELY<br/>LITTLE FIND</span>
+        <span className="ff-home-hero-art-note">A wardrobe with another chapter.</span>
       </div>
     </section>
     <div className="ff-home-trust-strip" aria-label="About Fate and Found">
