@@ -1034,3 +1034,472 @@
 @media(prefers-reduced-motion:reduce){
   .site-shell .ff-home-hero-logo{transition:none}
 }
+
+
+/* 2026 editorial refresh: Shop, Swap Shop and Contact.
+   The Discover dropdown is intentionally excluded and remains unchanged. */
+.site-shell{
+  --ff-editorial-ink:#46343f;
+  --ff-editorial-muted:#806d78;
+  --ff-editorial-rose:#b77d96;
+  --ff-editorial-line:#ead9e1;
+  --ff-editorial-paper:#fffdfd;
+  --ff-editorial-blush:#f8e9ef;
+}
+.site-shell .ff-primary-nav>a.ff-nav-link:not(.ff-mobile-account){
+  position:relative;
+  padding:12px 2px;
+  color:#5b4652;
+  font:500 9px/1.2 'DM Sans',Arial,sans-serif;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  transition:color .28s ease,transform .28s ease;
+}
+.site-shell .ff-primary-nav>a.ff-nav-link:not(.ff-mobile-account):before{
+  content:"";
+  position:absolute;
+  left:0;right:100%;bottom:4px;height:1px;
+  background:#bd879e;
+  transition:right .3s cubic-bezier(.2,.7,.2,1);
+}
+.site-shell .ff-primary-nav>a.ff-nav-link:not(.ff-mobile-account):hover{
+  color:#ae718c;transform:translateY(-1px);
+}
+.site-shell .ff-primary-nav>a.ff-nav-link:not(.ff-mobile-account):hover:before{right:0}
+
+/* SHOP — an editorial collection page with a stronger hierarchy. */
+.site-shell .shop-section{
+  position:relative;
+  isolation:isolate;
+  padding:clamp(72px,9vw,132px) clamp(22px,8vw,124px) clamp(82px,9vw,130px);
+  background:
+    radial-gradient(ellipse at 100% 0%,#f8eaf0 0,transparent 35%),
+    linear-gradient(180deg,#fffdfd 0%,#fffafb 58%,#fbf2f5 100%);
+}
+.site-shell .shop-section:before{
+  content:"FATE & FOUND";
+  position:absolute;z-index:-1;right:5%;top:76px;
+  color:#f7edf1;font:italic clamp(42px,8vw,112px)/1 'Playfair Display',Georgia,serif;
+  letter-spacing:-.06em;pointer-events:none;
+}
+.site-shell .shop-section .ff-collection-heading{
+  position:relative;max-width:760px;margin:0 auto 42px;text-align:center;
+}
+.site-shell .shop-section .ff-collection-heading:before{
+  content:"THE CONSIDERED WARDROBE";
+  display:block;margin:0 0 18px;color:#a77b8e;
+  font:500 8px/1.4 'DM Sans',Arial,sans-serif;letter-spacing:.26em;
+}
+.site-shell .shop-section .ff-collection-heading .eyebrow{display:none}
+.site-shell .shop-section .ff-collection-heading h2{
+  margin:0;color:#493743;
+  font:400 clamp(44px,6.1vw,78px)/.99 'Playfair Display',Georgia,serif;
+  letter-spacing:-.055em;
+}
+.site-shell .shop-section .ff-collection-heading h2 em{
+  color:#b77d96;font-weight:400;
+}
+.site-shell .shop-section .ff-collection-heading>p:last-child{
+  max-width:510px;margin:20px auto 0;color:#85727d;
+  font:italic clamp(15px,1.6vw,18px)/1.8 'Playfair Display',Georgia,serif;
+}
+.site-shell .shop-section .shop-guide-links{
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 27px;
+}
+.site-shell .shop-section .shop-guide-links a{
+  padding:9px 15px;border:1px solid #ead8e1;border-radius:999px;
+  background:#fffdfd;color:#856779;font:500 8px 'DM Sans',Arial,sans-serif;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.site-shell .shop-section .shop-guide-links a:hover{
+  background:#f8eaf0;border-color:#d9b5c5;transform:translateY(-2px);
+}
+.site-shell .shop-section .shop-tools{
+  max-width:1050px;margin:0 auto;padding:16px 0;
+  border-top:1px solid #eadce2;border-bottom:1px solid #eadce2;
+}
+.site-shell .shop-section .search-box{
+  min-height:48px;padding:0 17px;border:1px solid #eadce2;border-radius:999px;
+  background:#fff;color:#614b58;
+}
+.site-shell .shop-section .search-box input{
+  font:12px 'DM Sans',Arial,sans-serif;letter-spacing:.02em;
+}
+.site-shell .shop-section .sort-box{
+  color:#987b89;font:500 8px 'DM Sans',Arial,sans-serif;letter-spacing:.15em;
+}
+.site-shell .shop-section .sort-box select{
+  min-height:44px;padding:0 36px 0 14px;border:1px solid #eadce2;border-radius:999px;
+  background:#fff;color:#5c4652;font:11px 'DM Sans',Arial,sans-serif;
+}
+.site-shell .shop-section .category-tabs{
+  justify-content:center;gap:9px;margin:24px 0;
+}
+.site-shell .shop-section .category-tabs button{
+  min-height:37px;padding:10px 16px;border:1px solid #eadce2;border-radius:999px;
+  background:#fffdfd;color:#806b77;font:500 8px 'DM Sans',Arial,sans-serif;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:all .25s ease;
+}
+.site-shell .shop-section .category-tabs button:hover,
+.site-shell .shop-section .category-tabs button.selected{
+  border-color:#c998ad;background:#f5e4eb;color:#664b59;
+}
+.site-shell .shop-section .shop-filters{
+  max-width:1100px;margin:0 auto 22px;padding:20px;
+  border:1px solid #ecdee4;border-radius:18px;background:#fffdfd;
+  box-shadow:0 14px 38px #75536408;
+}
+.site-shell .shop-section .shop-filters label{
+  color:#997a89;font:500 8px 'DM Sans',Arial,sans-serif;letter-spacing:.14em;
+}
+.site-shell .shop-section .shop-filters select{
+  min-height:42px;border:1px solid #eadce2;border-radius:10px;
+  background:#fffafb;color:#5c4652;font:11px 'DM Sans',Arial,sans-serif;
+}
+.site-shell .shop-section .shop-result-count{
+  margin:28px 0 17px;color:#987b89;font:500 8px 'DM Sans',Arial,sans-serif;
+  letter-spacing:.18em;text-transform:uppercase;
+}
+.site-shell .shop-section .product-grid{gap:clamp(18px,2.4vw,34px)}
+.site-shell .shop-section .product-card{
+  padding:0 0 17px;border:1px solid #f0e4e9;border-radius:17px;
+  background:#fff;box-shadow:0 9px 30px #74536308;overflow:hidden;
+  transition:transform .42s cubic-bezier(.2,.7,.2,1),box-shadow .42s,border-color .3s;
+}
+.site-shell .shop-section .product-card:hover{
+  transform:translateY(-7px);border-color:#e1c3d0;
+  box-shadow:0 22px 48px #74536316;
+}
+.site-shell .shop-section .product-photo{
+  border:0;border-radius:0;aspect-ratio:4/5;background:#fff;
+}
+.site-shell .shop-section .product-photo img{
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.site-shell .shop-section .product-card:hover .product-photo img{transform:scale(1.055)}
+.site-shell .shop-section .product-info{padding:17px 16px 8px;gap:10px}
+.site-shell .shop-section .product-info h3{
+  color:#4d3a46;font:400 clamp(15px,1.4vw,19px)/1.2 'Playfair Display',Georgia,serif;
+}
+.site-shell .shop-section .product-info p{
+  margin-top:6px;color:#9a8790;font:8px/1.6 'DM Sans',Arial,sans-serif;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.site-shell .shop-section .product-info>strong{
+  color:#654c5a;font:500 11px 'DM Sans',Arial,sans-serif;
+}
+.site-shell .shop-section .product-description,
+.site-shell .shop-section .product-condition-note{
+  margin:4px 16px;color:#887780;font:10px/1.7 'DM Sans',Arial,sans-serif;
+}
+.site-shell .shop-section .add-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:calc(100% - 32px);min-height:40px;margin:8px 16px 0;
+  border:1px solid #e4ccd7;border-radius:999px;background:#fff9fb;
+  color:#745668;font:500 8px 'DM Sans',Arial,sans-serif;
+  letter-spacing:.13em;text-transform:uppercase;
+  transition:all .25s ease;
+}
+.site-shell .shop-section .add-button:hover{
+  border-color:#bd879e;background:#f4e2e9;color:#5d4351;transform:translateY(-2px);
+}
+.site-shell .shop-section .empty-shop{
+  max-width:820px;margin:42px auto 0;padding:clamp(38px,6vw,72px);
+  border:1px solid #eddde4;border-radius:28px;
+  background:linear-gradient(135deg,#fff,#faedf2 62%,#f7e7df);
+  box-shadow:0 22px 65px #8d637410;
+}
+.site-shell .shop-section .empty-shop h3{
+  color:#4d3b46;font:400 clamp(34px,5vw,55px)/1.08 'Playfair Display',Georgia,serif;
+}
+.site-shell .shop-section .desktop-load-more,
+.site-shell .shop-section .mobile-load-more{
+  min-width:150px;min-height:46px;margin:32px 8px 0;padding:13px 24px;
+  border:1px solid #d9b9c8;background:#fff;color:#765668;
+  font:500 8px 'DM Sans',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+}
+
+/* SWAP SHOP — make the community experience feel like its own destination. */
+.site-shell .swap-section{
+  position:relative;isolation:isolate;
+  margin:clamp(18px,3vw,42px) clamp(12px,2.6vw,38px);
+  padding:clamp(66px,8vw,112px) clamp(22px,7vw,100px);
+  border:1px solid #eddce4;border-radius:30px;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 0% 100%,#f4d9d0 0,transparent 34%),
+    radial-gradient(ellipse at 100% 0%,#f2dce6 0,transparent 36%),
+    linear-gradient(130deg,#fff9fb 0%,#f9edf1 54%,#fff8f4 100%);
+}
+.site-shell .swap-section:after{
+  content:"SWAP";
+  position:absolute;z-index:-1;right:4%;top:8%;
+  color:#f0dfe6;font:italic clamp(100px,20vw,260px)/.8 'Playfair Display',Georgia,serif;
+  letter-spacing:-.09em;pointer-events:none;
+}
+.site-shell .swap-section .section-title-row{
+  position:relative;max-width:760px;margin:0 auto 48px;text-align:center;
+  justify-content:center;
+}
+.site-shell .swap-section .section-title-row .eyebrow{
+  margin-bottom:18px;color:#a4778c;font:500 8px 'DM Sans',Arial,sans-serif;letter-spacing:.24em;
+}
+.site-shell .swap-section .section-title-row h2{
+  color:#493743;font:400 clamp(50px,7vw,88px)/.95 'Playfair Display',Georgia,serif;
+  letter-spacing:-.055em;
+}
+.site-shell .swap-section .section-title-row h2 em{color:#b77d96}
+.site-shell .swap-section .section-subtitle{
+  margin:19px auto 0;color:#846f7b;font:italic 16px/1.8 'Playfair Display',Georgia,serif;
+}
+.site-shell .swap-section .swap-steps{
+  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(13px,2vw,25px);max-width:1120px;margin:0 auto 35px;
+}
+.site-shell .swap-section .swap-steps:before{
+  content:"";position:absolute;left:16%;right:16%;top:31px;height:1px;
+  background:linear-gradient(90deg,#d9b4c4,#c28ba3,#e3c4b7);
+}
+.site-shell .swap-section .swap-steps article{
+  position:relative;z-index:1;min-height:245px;padding:30px 26px;
+  border:1px solid #ead7e0;border-radius:19px;background:#fffdfd;
+  box-shadow:0 14px 35px #8d63740b;
+  transition:transform .38s cubic-bezier(.2,.7,.2,1),box-shadow .38s,border-color .3s;
+}
+.site-shell .swap-section .swap-steps article:hover{
+  transform:translateY(-8px);border-color:#d9b5c6;box-shadow:0 24px 48px #8d637418;
+}
+.site-shell .swap-section .swap-steps article>span{
+  display:grid;place-items:center;width:62px;height:62px;margin:0 0 24px;
+  border:1px solid #dfbfcc;border-radius:50%;background:#fff8fb;
+  color:#a8758d;font:italic 20px 'Playfair Display',Georgia,serif;
+  box-shadow:0 0 0 8px #fffdfd;
+}
+.site-shell .swap-section .swap-steps h3{
+  margin:0 0 10px;color:#4e3b47;font:400 30px 'Playfair Display',Georgia,serif;
+}
+.site-shell .swap-section .swap-steps p{
+  max-width:310px;margin:0;color:#82717b;font:11px/1.9 'DM Sans',Arial,sans-serif;
+}
+.site-shell .swap-section .swap-location{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;
+  max-width:1120px;margin:0 auto;padding:clamp(26px,4vw,48px);
+  border:1px solid #e8d1dc;border-radius:22px;
+  background:linear-gradient(115deg,#f4e2e9,#fff9fa 62%,#f5e2d8);
+  box-shadow:0 20px 50px #8d63740d;
+}
+.site-shell .swap-section .swap-location h3{
+  margin:10px 0 15px;color:#4d3a46;
+  font:400 clamp(28px,3.4vw,43px)/1.08 'Playfair Display',Georgia,serif;
+}
+.site-shell .swap-section .swap-location h3 em{color:#b77d96}
+.site-shell .swap-section .swap-location-address{
+  color:#705b67;font:13px/1.9 'DM Sans',Arial,sans-serif;
+}
+.site-shell .swap-section .swap-parking-note{
+  margin-top:13px;color:#88747e;font:10px/1.8 'DM Sans',Arial,sans-serif;
+}
+.site-shell .swap-section .swap-location .button{
+  min-height:48px;padding:15px 22px;border:1px solid #bd879e;border-radius:999px;
+  background:#fff;color:#765668;font:500 8px 'DM Sans',Arial,sans-serif;
+  letter-spacing:.14em;text-transform:uppercase;
+  transition:all .28s ease;
+}
+.site-shell .swap-section .swap-location .button:hover{
+  background:#b77d96;color:#fff;transform:translateY(-3px);box-shadow:0 12px 25px #a7758b26;
+}
+.site-shell .swap-section .swap-callout{
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  margin:30px auto 0;text-align:center;
+}
+.site-shell .swap-section .swap-callout p{
+  margin:0;color:#795f6d;font:italic 18px 'Playfair Display',Georgia,serif;
+}
+.site-shell .swap-section .swap-callout .text-button{
+  color:#a36f86;font:500 8px 'DM Sans',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+}
+
+/* DISCOVER dropdown intentionally untouched: its existing panel, spacing and animation stay as-is. */
+
+/* CONTACT — editorial split layout with a dedicated enquiry card. */
+.site-shell .contact-section{
+  position:relative;isolation:isolate;display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(360px,1.1fr);
+  align-items:center;gap:clamp(35px,7vw,100px);
+  margin:clamp(20px,3vw,42px) clamp(12px,2.6vw,38px);
+  padding:clamp(58px,8vw,112px) clamp(24px,7vw,100px);
+  border:1px solid #edd8e1;border-radius:30px;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 0% 0%,#fff 0,transparent 36%),
+    radial-gradient(ellipse at 100% 100%,#efcfc2 0,transparent 38%),
+    linear-gradient(125deg,#f8e8ee 0%,#f4dfe6 52%,#f8e9df 100%)!important;
+}
+.site-shell .contact-section:before{
+  content:"";
+  position:absolute;z-index:-1;left:-100px;bottom:-170px;width:430px;height:430px;
+  border:1px solid #fff9;border-radius:50%;
+  box-shadow:0 0 0 25px #fff3,0 0 0 55px #fff2,0 0 0 90px #fff1;
+  pointer-events:none;
+}
+.site-shell .contact-section>div{position:relative;max-width:470px}
+.site-shell .contact-section>div>.eyebrow{
+  margin-bottom:22px;color:#9e7186;font:500 8px 'DM Sans',Arial,sans-serif;letter-spacing:.25em;
+}
+.site-shell .contact-section h2{
+  margin:0;color:#493743;font:400 clamp(48px,6.2vw,76px)/.96 'Playfair Display',Georgia,serif;
+  letter-spacing:-.055em;
+}
+.site-shell .contact-section h2 em{color:#b77d96;font-weight:400}
+.site-shell .contact-section>div>p:not(.eyebrow){
+  max-width:390px;margin:24px 0 32px;color:#7e6975;
+  font:italic 16px/1.85 'Playfair Display',Georgia,serif;
+}
+.site-shell .contact-section .contact-detail{
+  display:inline-grid;gap:7px;padding-top:17px;border-top:1px solid #d9b7c6;
+  color:#725665;font:500 9px 'DM Sans',Arial,sans-serif;letter-spacing:.15em;
+}
+.site-shell .contact-section .contact-detail span{
+  color:#9b7b8b;font-size:7px;letter-spacing:.2em;
+}
+.site-shell .contact-section .contact-form{
+  position:relative;display:grid;gap:18px;
+  padding:clamp(24px,3.5vw,42px);
+  border:1px solid #fff;border-radius:23px;
+  background:rgba(255,253,253,.92);
+  box-shadow:0 24px 65px #825e6e1b;
+  backdrop-filter:blur(14px);
+}
+.site-shell .contact-section .contact-form label{
+  display:grid;gap:9px;color:#947587;
+  font:500 8px 'DM Sans',Arial,sans-serif;letter-spacing:.16em;
+}
+.site-shell .contact-section .contact-form input,
+.site-shell .contact-section .contact-form select,
+.site-shell .contact-section .contact-form textarea{
+  width:100%;min-height:47px;padding:13px 15px;
+  border:1px solid #eadce3;border-radius:11px;background:#fff;
+  color:#4f3d48;font:12px 'DM Sans',Arial,sans-serif;letter-spacing:0;
+  transition:border-color .25s,box-shadow .25s,background .25s;
+}
+.site-shell .contact-section .contact-form textarea{min-height:132px;resize:vertical}
+.site-shell .contact-section .contact-form :is(input,select,textarea):focus{
+  outline:none;border-color:#bd879e;background:#fffdfd;
+  box-shadow:0 0 0 4px #e9cbd833;
+}
+.site-shell .contact-section .contact-form .dark-button{
+  justify-self:start;min-width:185px;min-height:49px;padding:14px 22px;
+  border:1px solid #a97088;border-radius:999px;
+  background:linear-gradient(110deg,#a96f88,#c18ba1);color:#fff;
+  font:500 8px 'DM Sans',Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;
+  box-shadow:0 10px 24px #a7758b24;
+  transition:transform .28s,box-shadow .28s,filter .28s;
+}
+.site-shell .contact-section .contact-form .dark-button:hover{
+  transform:translateY(-3px);box-shadow:0 16px 30px #a7758b35;filter:saturate(1.08);
+}
+.site-shell .contact-section .contact-form .form-note{
+  margin:0;padding:13px 15px;border:1px solid #ead6df;border-radius:12px;
+  background:#fff8fb;color:#765b69;font:11px/1.7 'DM Sans',Arial,sans-serif;
+}
+
+/* Motion system: gentle entrances, tactile hover states and accessible reduced motion. */
+@keyframes ff-editorial-rise{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes ff-editorial-soft-in{
+  from{opacity:0;filter:blur(5px)}
+  to{opacity:1;filter:blur(0)}
+}
+.site-shell .shop-section .ff-collection-heading,
+.site-shell .swap-section .section-title-row,
+.site-shell .contact-section>div{
+  animation:ff-editorial-rise .85s cubic-bezier(.2,.7,.2,1) both;
+}
+.site-shell .shop-section .shop-tools,
+.site-shell .swap-section .swap-steps,
+.site-shell .contact-section .contact-form{
+  animation:ff-editorial-soft-in .9s .12s ease both;
+}
+.site-shell .shop-section .product-card{
+  animation:ff-editorial-rise .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.site-shell .shop-section .product-card:nth-child(2){animation-delay:.05s}
+.site-shell .shop-section .product-card:nth-child(3){animation-delay:.1s}
+.site-shell .shop-section .product-card:nth-child(4){animation-delay:.15s}
+.site-shell .shop-section .product-card:nth-child(5){animation-delay:.2s}
+.site-shell .shop-section .product-card:nth-child(6){animation-delay:.25s}
+.site-shell .swap-section .swap-steps article:nth-child(2){transition-delay:.04s}
+.site-shell .swap-section .swap-steps article:nth-child(3){transition-delay:.08s}
+.site-shell .contact-section .contact-form .dark-button:active{transform:translateY(0) scale(.985)}
+.site-shell :is(.shop-section,.swap-section,.contact-section) a:focus-visible,
+.site-shell :is(.shop-section,.swap-section,.contact-section) button:focus-visible{
+  outline:2px solid #a96f88;outline-offset:4px;
+}
+@media(max-width:900px){
+  .site-shell .swap-section{padding:64px 5%}
+  .site-shell .swap-section .swap-steps article{padding:24px 19px}
+  .site-shell .contact-section{grid-template-columns:1fr;gap:34px;padding:64px 6%}
+  .site-shell .contact-section>div{max-width:680px}
+  .site-shell .contact-section .contact-form{width:100%}
+}
+@media(max-width:650px){
+  .site-shell .shop-section{
+    padding:58px 5% 70px;
+    background:linear-gradient(180deg,#fffdfd,#fff8fb 65%,#fbf0f4);
+  }
+  .site-shell .shop-section:before{top:40px;right:4%;font-size:42px;opacity:.7}
+  .site-shell .shop-section .ff-collection-heading{margin-bottom:30px}
+  .site-shell .shop-section .ff-collection-heading h2{font-size:clamp(39px,10vw,49px)}
+  .site-shell .shop-section .ff-collection-heading>p:last-child{font-size:14px}
+  .site-shell .shop-section .shop-guide-links{gap:8px;margin-bottom:20px}
+  .site-shell .shop-section .shop-guide-links a{font-size:7px;padding:9px 12px}
+  .site-shell .shop-section .category-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none}
+  .site-shell .shop-section .category-tabs::-webkit-scrollbar{display:none}
+  .site-shell .shop-section .category-tabs button{flex:0 0 auto}
+  .site-shell .shop-section .product-card{border-radius:13px;padding-bottom:12px}
+  .site-shell .shop-section .product-info{padding:12px 10px 6px}
+  .site-shell .shop-section .product-info h3{font-size:14px}
+  .site-shell .shop-section .product-info p{font-size:7px}
+  .site-shell .shop-section .product-info>strong{font-size:9px}
+  .site-shell .shop-section .product-description,
+  .site-shell .shop-section .product-condition-note{margin-left:10px;margin-right:10px;font-size:8px}
+  .site-shell .shop-section .add-button{width:calc(100% - 20px);margin-left:10px;margin-right:10px;font-size:7px}
+  .site-shell .swap-section{
+    margin:14px 10px;padding:52px 6% 58px;border-radius:23px;
+  }
+  .site-shell .swap-section .section-title-row{margin-bottom:32px}
+  .site-shell .swap-section .section-title-row h2{font-size:clamp(46px,12vw,61px)}
+  .site-shell .swap-section .section-subtitle{font-size:14px}
+  .site-shell .swap-section .swap-steps{grid-template-columns:1fr;gap:12px}
+  .site-shell .swap-section .swap-steps:before{display:none}
+  .site-shell .swap-section .swap-steps article{min-height:0;padding:22px;border-radius:16px}
+  .site-shell .swap-section .swap-steps article>span{width:48px;height:48px;margin-bottom:14px;font-size:17px}
+  .site-shell .swap-section .swap-steps h3{font-size:25px}
+  .site-shell .swap-section .swap-location{grid-template-columns:1fr;gap:20px;padding:23px;border-radius:18px}
+  .site-shell .swap-section .swap-location .button{justify-self:start}
+  .site-shell .swap-section .swap-callout{display:grid;gap:10px}
+  .site-shell .contact-section{
+    grid-template-columns:1fr;gap:28px;margin:14px 10px;padding:49px 6%;
+    border-radius:23px;
+  }
+  .site-shell .contact-section h2{font-size:clamp(45px,12vw,60px)}
+  .site-shell .contact-section>div>p:not(.eyebrow){font-size:14px;margin:18px 0 24px}
+  .site-shell .contact-section .contact-form{gap:15px;padding:20px;border-radius:18px}
+  .site-shell .contact-section .contact-form .dark-button{width:100%;justify-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-shell .shop-section .ff-collection-heading,
+  .site-shell .swap-section .section-title-row,
+  .site-shell .contact-section>div,
+  .site-shell .shop-section .shop-tools,
+  .site-shell .swap-section .swap-steps,
+  .site-shell .contact-section .contact-form,
+  .site-shell .shop-section .product-card{
+    animation:none!important;
+  }
+  .site-shell .shop-section *,
+  .site-shell .swap-section *,
+  .site-shell .contact-section *{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
