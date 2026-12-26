@@ -2323,3 +2323,47 @@
 @media(prefers-reduced-motion:reduce){
   .story-page-v2 *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Compact Meet the Founder layout and remove the portrait frame. */
+.story-page-v2 .story-v2-header{min-height:66px;padding:12px clamp(22px,6vw,88px)!important}
+.story-page-v2 .story-v2-hero{gap:clamp(32px,5vw,72px);padding:clamp(48px,6vw,82px) clamp(28px,9vw,128px) clamp(52px,6vw,84px)}
+.story-page-v2 .story-v2-eyebrow{margin-bottom:15px}
+.story-page-v2 .story-v2-overline{margin-bottom:13px}
+.story-page-v2 .story-v2-hero h1{font-size:clamp(52px,6vw,82px)}
+.story-page-v2 .story-v2-lede{margin:20px 0 18px;line-height:1.8}
+.story-page-v2 .story-v2-hero-meta{margin-top:30px}
+.story-page-v2 .story-v2-portrait-wrap{max-width:390px;padding:0 0 22px}
+.story-page-v2 .story-v2-portrait-frame{border:0!important;border-radius:0!important;box-shadow:none!important}
+.story-page-v2 .story-v2-portrait-frame:before{display:none!important}
+.story-page-v2 .story-v2-photo-caption{margin-top:10px}
+.story-page-v2 .story-v2-marquee{padding:11px 12px}
+.story-page-v2 .story-v2-intro{padding:clamp(52px,6vw,82px) 24px!important}
+.story-page-v2 .story-v2-intro .story-v2-eyebrow{margin-bottom:15px}
+.story-page-v2 .story-v2-intro>p{margin-top:18px;line-height:1.8}
+.story-page-v2 .story-v2-handwritten{margin-top:16px}
+.story-page-v2 .story-v2-index{padding:14px 16px;gap:clamp(22px,4vw,56px)}
+.story-page-v2 .story-v2-chapter,
+.story-page-v2 .story-v2-chapter.is-founder-chapter{padding:clamp(52px,6vw,82px) 8%;gap:clamp(30px,5vw,72px)}
+.story-page-v2 .story-v2-chapter-content .story-v2-eyebrow{margin-bottom:13px}
+.story-page-v2 .story-v2-chapter-content h2{margin-bottom:19px;font-size:clamp(36px,4.5vw,58px)}
+.story-page-v2 .story-v2-chapter-content>p{font-size:14px;line-height:1.85}
+.story-page-v2 .story-v2-founder-meta{margin-bottom:17px}
+.story-page-v2 .story-v2-end{padding:clamp(56px,7vw,88px) 24px!important}
+.story-page-v2 .story-v2-end>p{margin:16px auto 22px}
+.story-page-v2 .story-v2-footer{min-height:62px;padding:16px clamp(24px,7vw,100px)}
+@media(max-width:760px){
+ .story-page-v2 .story-v2-hero{gap:28px;padding:42px 8% 54px}
+ .story-page-v2 .story-v2-hero h1{font-size:clamp(48px,12vw,68px)}
+ .story-page-v2 .story-v2-lede{margin:16px 0;line-height:1.75}
+ .story-page-v2 .story-v2-hero-meta{margin-top:23px}
+ .story-page-v2 .story-v2-portrait-wrap{width:min(84%,350px);padding:0 0 18px}
+ .story-page-v2 .story-v2-intro{padding:48px 8%!important}
+ .story-page-v2 .story-v2-intro h2{font-size:clamp(34px,8vw,44px)}
+ .story-page-v2 .story-v2-index{gap:8px 16px;padding:12px 10px}
+ .story-page-v2 .story-v2-chapter,
+ .story-page-v2 .story-v2-chapter.is-founder-chapter{gap:15px;padding:44px 8%}
+ .story-page-v2 .story-v2-chapter-content h2{margin-bottom:16px}
+ .story-page-v2 .story-v2-end{padding:52px 8%!important}
+ .story-page-v2 .story-v2-footer{padding:17px 7%}
+}
