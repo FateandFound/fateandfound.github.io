@@ -377,3 +377,141 @@
 .reset-password-page .admin-login .button{border-radius:2px;background:#55434d;color:#fff}
 @media(max-width:560px){.reset-password-page{padding:17px 5% 50px}.reset-password-page .admin-top{gap:12px;font-size:8px}.reset-password-page .admin-login{margin-top:60px}}
 @media(prefers-reduced-motion:reduce){.reset-password-page *{transition:none!important;animation:none!important}}
+
+
+/* Rounded editorial finish across the public Fate & Found storefront. */
+.site-shell .hero-cloud-redesign{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  justify-items:center;
+  min-height:clamp(450px,42vw,585px);
+  margin:clamp(16px,2.6vw,34px) clamp(14px,3.2vw,44px);
+  padding:clamp(64px,8vw,112px) clamp(24px,7vw,100px);
+  border-radius:32px;
+  overflow:hidden;
+  text-align:center;
+}
+.site-shell .hero-copy-redesign{
+  width:min(100%,850px);
+  max-width:850px;
+  margin:0 auto;
+  padding:0;
+  text-align:center;
+}
+.site-shell .hero-copy-redesign h1{
+  font-size:clamp(56px,7vw,94px);
+  line-height:.98;
+}
+.site-shell .hero-copy-redesign>p:not(.eyebrow){
+  max-width:590px;
+  margin:26px auto 30px;
+}
+.site-shell .hero-actions-redesign{justify-content:center}
+.site-shell .hero-copy-redesign .hero-note{margin-top:34px}
+.site-shell .hero-trust-note{margin-top:16px}
+.site-shell .hero-art-cloud{display:none!important}
+
+/* Soft, consistent corners for controls, product imagery and storefront cards. */
+.site-shell :is(button,.dark-button,.outline-button,.add-button,.desktop-load-more,.mobile-load-more){
+  border-radius:999px;
+}
+.site-shell :is(input,select,textarea){
+  border-radius:12px;
+}
+.site-shell :is(.discover-dropdown,.shop-filters,.empty-shop,.collection-art,.collection-frame,
+  .swap-steps article,.swap-location,.guide-link-grid a,.faq-list details,.contact-form,
+  .homepage-video-card,.homepage-video-frame,.drawer,.checkout-confirmation,
+  .checkout-account-choice,.product-review-panel,.product-modal,.product-detail-modal){
+  border-radius:20px;
+}
+.site-shell .product-photo{
+  border-radius:18px;
+  overflow:hidden;
+}
+.site-shell .product-photo img{border-radius:inherit}
+.site-shell .heart{
+  border-radius:50%;
+}
+.site-shell .shop-filters{padding:18px}
+.site-shell .contact-section{
+  border-radius:28px;
+  margin:0 clamp(12px,2.5vw,34px);
+  overflow:hidden;
+}
+.site-shell .site-footer{
+  border-radius:28px 28px 0 0;
+  overflow:hidden;
+}
+.site-shell .drawer{overflow:hidden}
+.site-shell .ff-cloud-message{border-radius:20px}
+.site-shell .ff-cloud-message:after{border-radius:0 0 3px 0}
+.site-shell .toast{border-radius:999px}
+
+/* Rounded surfaces and controls on every other public-facing page. */
+.style-archive-page :is(button,input,select,textarea),
+.founder-world :is(button,input,select,textarea),
+.partnerships-page :is(button,input,select,textarea),
+.partnership-enquiry-page :is(button,input,select,textarea),
+.guides-page :is(button,input,select,textarea),
+.customer-account-page :is(button,input,select,textarea),
+.shopping-bag-page :is(button,input,select,textarea),
+.policy-page :is(button,input,select,textarea),
+.returns-page :is(button,input,select,textarea),
+.reset-password-page :is(button,input,select,textarea){
+  border-radius:999px;
+}
+.style-archive-page :is(input,select,textarea),
+.founder-world :is(input,select,textarea),
+.partnerships-page :is(input,select,textarea),
+.partnership-enquiry-page :is(input,select,textarea),
+.guides-page :is(input,select,textarea),
+.customer-account-page :is(input,select,textarea),
+.shopping-bag-page :is(input,select,textarea),
+.policy-page :is(input,select,textarea),
+.returns-page :is(input,select,textarea),
+.reset-password-page :is(input,select,textarea){
+  border-radius:12px;
+}
+.style-archive-page :is(.archive-look-card,.archive-modal),
+.founder-world :is(.founder-hero-art,.founder-art-sticker,.founder-profile-image,.founder-values-grid article),
+.partnerships-page :is(.partnerships-hero,.partnerships-card,.partnerships-cta,.partnership-logo-card),
+.partnership-enquiry-page .partnership-enquiry-form,
+.guides-page :is(.guide-panel,.guide-measure-grid article),
+.customer-account-page :is(.customer-account-panel,.customer-account-section),
+.shopping-bag-page :is(.bag-page-item,.bag-page-summary,.bag-page-empty),
+.policy-page .policy-contact,
+.returns-page :is(.returns-policy-note,.returns-form),
+.reset-password-page .admin-login{
+  border-radius:20px;
+}
+.style-archive-page .archive-look-cover,
+.founder-world .founder-profile-image,
+.partnerships-page .partnership-logo-card,
+.guides-page .guide-panel,
+.customer-account-page .customer-account-panel,
+.shopping-bag-page .bag-page-summary,
+.returns-page .returns-form{
+  overflow:hidden;
+}
+.style-archive-page .archive-look-cover img,
+.founder-world .founder-profile-image img,
+.shopping-bag-page .bag-page-item img{
+  border-radius:inherit;
+}
+
+@media(max-width:650px){
+  .site-shell .hero-cloud-redesign{
+    min-height:0;
+    margin:12px;
+    padding:56px 7% 60px;
+    border-radius:22px;
+  }
+  .site-shell .hero-copy-redesign{padding:0}
+  .site-shell .hero-copy-redesign h1{font-size:clamp(52px,13vw,70px)}
+  .site-shell .hero-copy-redesign>p:not(.eyebrow){margin:22px auto}
+  .site-shell .hero-actions-redesign{justify-content:center}
+  .site-shell .contact-section{margin:0 10px;border-radius:22px}
+  .site-shell .site-footer{border-radius:22px 22px 0 0}
+  .site-shell .ff-cloud-companion-trigger{width:66px;height:56px}
+}
