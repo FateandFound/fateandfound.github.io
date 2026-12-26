@@ -350,3 +350,9 @@
   .partnership-enquiry-page button,.guides-page button,.customer-account-page button,
   .shopping-bag-page button,.policy-page button,.returns-page button{transition:none!important;animation:none!important}
 }
+
+/* The cloud's eyes blink naturally, while its expression stays understated. */
+.ff-cloud-eye{transform-box:fill-box;transform-origin:center;animation:ff-cloud-blink 6.2s ease-in-out infinite}
+.ff-cloud-eye:nth-of-type(2){animation-delay:.08s}
+@keyframes ff-cloud-blink{0%,47%,51%,100%{transform:scaleY(1)}49%{transform:scaleY(.07)}}
+@media(prefers-reduced-motion:reduce){.ff-cloud-eye{animation:none!important}}
