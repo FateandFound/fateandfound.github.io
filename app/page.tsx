@@ -193,7 +193,13 @@ export default function Home() {
   const displayedProducts = isMobileViewport ? visible.slice(0, mobileVisibleCount) : visible.slice(0, desktopVisibleCount);
 
   const flash = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2600); };
-  const toggleSaved = (id: string) => setSaved(current => current.includes(id) ? current.filter(x => x !== id) : [...current, id]);
+  const toggleSaved = (id: string) => {
+    const alreadySaved = saved.includes(id);
+    setSaved(current => current.includes(id) ? current.filter(x => x !== id) : [...current, id]);
+    window.dispatchEvent(new CustomEvent("ff:cloud-message", {
+      detail: { message: alreadySaved ? "I’ve removed that piece from your saved finds." : "A lovely choice! I’ve saved that find to your favourites." }
+    }));
+  };
   const addToBag = (id: string) => {
     const product = products.find(item => item.id === id);
     if (!product || product.status !== "available") { flash("This piece is no longer available."); return; }
