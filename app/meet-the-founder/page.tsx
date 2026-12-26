@@ -1,39 +1,117 @@
 "use client";
-import {useEffect,useState} from "react";
-import {supabase} from "@/lib/supabase";
-type Section={id:string;title:string;body:string};
-type OwnerStory={name:string;title:string;photo:string;sections:Section[]};
-export default function MeetTheFounderPage(){
- const [story,setStory]=useState<OwnerStory|null>(null),[loading,setLoading]=useState(true);
- useEffect(()=>{
-  if(!supabase){setLoading(false);return;}
-  supabase.from("founder_story").select("content,is_published").eq("id",1).eq("is_published",true).maybeSingle().then(({data})=>{
-   if(data?.content){const c=data.content;const o=c.owner_story||{name:c.founder_name||"",title:c.founder_title||"Founder & Owner of Fate & Found",photo:c.founder_photo||"",sections:c.sections||[]};if(typeof c.owner_story_published!=="boolean"||c.owner_story_published)setStory(o);}
-   setLoading(false);
-  });
- },[]);
- useEffect(()=>{
-  if(loading)return;
-  const nodes=document.querySelectorAll(".founder-reveal");
-  if(!("IntersectionObserver" in window)){nodes.forEach(n=>n.classList.add("is-visible"));return;}
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
-  nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect();
- },[loading,story]);
- return <main className="founder-world">
-  <div className="founder-ambient founder-ambient-one"/><div className="founder-ambient founder-ambient-two"/><div className="founder-grain"/>
-  <header className="founder-topbar"><a className="founder-wordmark" href="/">FATE <i>&</i> FOUND<span>THE STORY BEHIND THE LABEL</span></a><a className="founder-back" href="/">BACK TO THE STORE <span>↗</span></a></header>
-  {loading?<div className="founder-loading-screen"><span className="founder-loader"/>Loading the story…</div>:!story?<section className="founder-empty"><span className="founder-kicker">A STORY IN THE MAKING</span><h1>Something lovely is <em>on its way.</em></h1><p>The story behind Fate & Found will be here soon.</p><a href="/">EXPLORE THE STORE ↗</a></section>:<>
-   <section className="founder-hero">
-    <div className="founder-hero-copy"><span className="founder-kicker"><i/> THE HEART BEHIND FATE & FOUND</span><h1>More than a<br/><em>label.</em><br/>A little bit of <b>heart.</b></h1><p>Every piece has a past. Every new beginning has a person behind it. This is the story of the person, purpose and passion behind Fate & Found.</p><a href="#founder-profile" className="founder-cta">GET TO KNOW THE OWNER <span>↓</span></a><div className="founder-hero-foot"><span>INDEPENDENT SPIRIT</span><span>·</span><span>SECOND CHANCES</span><span>·</span><span>GOOD FINDS</span></div></div>
-    <div className="founder-hero-art"><div className="founder-sunburst"/><div className="founder-orbit orbit-a"/><div className="founder-orbit orbit-b"/><div className="founder-art-sticker">MADE WITH<br/><i>heart</i> & purpose</div><div className="founder-art-caption">A DIFFERENT KIND OF FASHION STORY</div><div className="founder-art-star star-a">✳</div><div className="founder-art-star star-b">✴</div><div className="founder-art-star star-c">✳</div><div className="founder-art-centre"><span>F&F</span><small>FATE & FOUND</small></div></div>
-   </section>
-   <div className="founder-ribbon"><div>{Array.from({length:3},(_,i)=><span key={i}>GOOD FINDS · FRESH STARTS · REAL STORIES · <i>FATE & FOUND</i> · </span>)}</div></div>
-   <section className="founder-intro founder-reveal"><span className="founder-kicker">A NOTE FROM THE BRAND</span><h2>Fashion can be fun.<br/><em>Finding purpose is even better.</em></h2><p>Fate & Found is built around the idea that great style doesn't need to be brand new. It can be rediscovered, re-loved and given another chapter. Behind that idea is a person with a vision for doing things a little differently.</p><span className="founder-handwritten">The best things find their way. <i>✳</i></span></section>
-   <section className="founder-profile" id="founder-profile"><div className="founder-profile-image founder-reveal">{story.photo?<img src={story.photo} alt={story.name||"Owner of Fate & Found"}/>:<div className="founder-photo-placeholder"><span>THE PERSON</span><strong>BEHIND<br/><i>THE PURPOSE</i></strong><small>FATE & FOUND</small></div>}<span className="founder-photo-stamp">THE<br/>FOUNDER<br/><b>✳</b></span></div><div className="founder-profile-copy founder-reveal"><span className="founder-kicker">01 / MEET THE OWNER</span><h2>{story.name||"The person behind the purpose."}</h2><p className="founder-role">{story.title||"Founder & Owner of Fate & Found"}</p><div className="founder-profile-rule"/><p className="founder-owner-story">{story.sections?.find(s=>s.id==="meet-the-founder")?.body||"The vision behind Fate & Found is simple: make space for great pieces to be found, loved and worn again."}</p><span className="founder-signoff">With purpose, always. <i>✳</i></span></div></section>
-   <section className="founder-values"><div className="founder-values-heading founder-reveal"><span className="founder-kicker">THE WHY BEHIND IT ALL</span><h2>Small details.<br/><em>A bigger meaning.</em></h2></div><div className="founder-values-grid"><article className="founder-value founder-reveal"><span>01</span><b>✳</b><h3>Second chances</h3><p>Giving pre-loved fashion another moment to shine, one find at a time.</p></article><article className="founder-value founder-reveal"><span>02</span><b>✴</b><h3>Individual style</h3><p>Because personal style is about what feels like you, not simply what is new.</p></article><article className="founder-value founder-reveal"><span>03</span><b>✳</b><h3>Meaningful finds</h3><p>Making the search for something special part of the joy of getting dressed.</p></article></div></section>
-   {story.sections?.filter(s=>s.id!=="meet-the-founder"&&s.body?.trim()).map((section,index)=><section className={"founder-chapter founder-reveal "+(index%2?"chapter-reverse":"")} key={section.id}><span className="founder-chapter-number">{String(index+2).padStart(2,"0")}</span><div className="founder-chapter-mark">{index%2?"✴":"✳"}</div><div className="founder-chapter-copy"><span className="founder-kicker">A LITTLE MORE OF OUR STORY</span><h2>{section.title}</h2><p>{section.body}</p></div></section>)}
-   <section className="founder-endcap founder-reveal"><span className="founder-kicker">AND THAT'S ONLY THE BEGINNING</span><h2>Here's to the things<br/>we're yet to <em>find.</em></h2><p>Thank you for being part of the Fate & Found story.</p><a href="/">COME FIND YOUR NEXT FAVOURITE <span>↗</span></a><div className="founder-end-spark">✳</div></section>
-   <footer className="founder-footer"><a href="/">FATE <i>&</i> FOUND</a><span>GOOD THINGS FIND THEIR WAY.</span><a href="/">SHOP THE COLLECTION ↗</a></footer>
-  </>}
- </main>;
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
+
+type Section = { id: string; title: string; body: string };
+type OwnerStory = { name: string; title: string; photo: string; sections: Section[] };
+
+export default function MeetTheFounderPage() {
+  const [story, setStory] = useState<OwnerStory | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!supabase) { setLoading(false); return; }
+    supabase.from("founder_story").select("content,is_published").eq("id", 1).eq("is_published", true).maybeSingle().then(({ data }) => {
+      if (data?.content) {
+        const content = data.content;
+        const owner = content.owner_story || {
+          name: content.founder_name || "",
+          title: content.founder_title || "Founder & Owner of Fate & Found",
+          photo: content.founder_photo || "",
+          sections: content.sections || [],
+        };
+        if (typeof content.owner_story_published !== "boolean" || content.owner_story_published) setStory(owner);
+      }
+      setLoading(false);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (loading) return;
+    const nodes = document.querySelectorAll(".story-v2-reveal");
+    if (!("IntersectionObserver" in window)) { nodes.forEach(node => node.classList.add("is-visible")); return; }
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+    }), { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, [loading, story]);
+
+  return (
+    <main className="story-page-v2">
+      <header className="story-v2-header">
+        <a className="story-v2-brand" href="/" aria-label="Fate & Found home">FATE <i>&</i> FOUND<span>THE STORY BEHIND THE LABEL</span></a>
+        <a className="story-v2-back" href="/">BACK TO THE STORE <span>↗</span></a>
+      </header>
+      {loading ? (
+        <div className="story-v2-loading"><span className="story-v2-spinner" />Gathering the story…</div>
+      ) : !story ? (
+        <section className="story-v2-empty"><span className="story-v2-eyebrow">FATE & FOUND · OUR STORY</span><h1>A story is<br /><em>taking shape.</em></h1><p>Our introduction will be here soon. In the meantime, explore the latest finds.</p><a href="/">EXPLORE THE STORE ↗</a></section>
+      ) : (
+        <>
+          <section className="story-v2-hero">
+            <div className="story-v2-hero-copy">
+              <span className="story-v2-eyebrow"><b /> THE PERSON & PURPOSE BEHIND FATE & FOUND</span>
+              <p className="story-v2-overline">A MORE PERSONAL KIND OF FASHION STORY</p>
+              <h1>Every piece<br />has a past.<br /><em>Every story</em><br /><span>has a person.</span></h1>
+              <p className="story-v2-lede">Get to know the person behind Fate & Found, the thinking behind the brand and the story that continues with every new find.</p>
+              <a className="story-v2-hero-link" href="#our-story">READ OUR STORY <span>↓</span></a>
+              <div className="story-v2-hero-meta"><span>PERSONAL STYLE</span><i>✳</i><span>SECOND CHANCES</span><i>✳</i><span>REAL STORIES</span></div>
+            </div>
+            <div className="story-v2-portrait-wrap">
+              <div className="story-v2-portrait-frame">
+                {story.photo ? <img src={story.photo} alt={story.name ? `Portrait of ${story.name}, founder of Fate & Found` : "Founder of Fate & Found"} /> : <div className="story-v2-portrait-placeholder"><span>FATE & FOUND</span><strong>THE PERSON<br /><em>BEHIND IT ALL</em></strong><small>YOUR STORY STARTS HERE</small></div>}
+              </div>
+              <span className="story-v2-photo-caption">THE FACE BEHIND THE LABEL <i>✳</i></span>
+              <span className="story-v2-side-note">A LITTLE MORE PERSONAL</span>
+            </div>
+            <div className="story-v2-hero-number">01 — 07</div>
+          </section>
+
+          <div className="story-v2-marquee" aria-hidden="true"><div>GOOD FINDS <i>✳</i> FRESH STARTS <i>✳</i> REAL STORIES <i>✳</i> FATE & FOUND <i>✳</i> GOOD FINDS <i>✳</i> FRESH STARTS <i>✳</i> REAL STORIES <i>✳</i></div></div>
+
+          <section className="story-v2-intro story-v2-reveal" id="our-story">
+            <span className="story-v2-eyebrow">A NOTE FROM THE BRAND</span>
+            <h2>Not just what we wear.<br /><em>It's the story we give it next.</em></h2>
+            <p>Fate & Found is a place for pre-loved pieces to be discovered, enjoyed and given another chapter. This is where the story begins — with the person behind the idea and the purpose that brings it to life.</p>
+            <span className="story-v2-handwritten">Made with a little heart. <i>✳</i></span>
+          </section>
+
+          <nav className="story-v2-index" aria-label="Story sections">
+            {story.sections?.map((section, index) => (
+              <a key={section.id} href={`#story-${section.id}`}><span>{String(index + 1).padStart(2, "0")}</span>{section.title}</a>
+            ))}
+          </nav>
+
+          <div className="story-v2-chapters">
+            {story.sections?.filter(section => section.body?.trim()).map((section, index) => (
+              <section id={`story-${section.id}`} key={section.id} className={`story-v2-chapter story-v2-reveal ${index % 2 ? "is-reversed" : ""} ${section.id === "meet-the-founder" ? "is-founder-chapter" : ""} ${section.id === "our-values" ? "is-values-chapter" : ""}`}>
+                <div className="story-v2-chapter-aside">
+                  <span className="story-v2-chapter-count">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="story-v2-chapter-symbol">{index % 2 ? "✴" : "✳"}</span>
+                  <span className="story-v2-chapter-label">FATE & FOUND<br />THE STORY</span>
+                </div>
+                <div className="story-v2-chapter-content">
+                  <span className="story-v2-eyebrow">{section.id === "meet-the-founder" ? "THE PERSON BEHIND THE BRAND" : "A LITTLE MORE OF OUR STORY"}</span>
+                  <h2>{section.title}</h2>
+                  {section.id === "meet-the-founder" && <div className="story-v2-founder-meta"><strong>{story.name || "The founder"}</strong><span>{story.title || "Founder & Owner of Fate & Found"}</span></div>}
+                  <p>{section.body}</p>
+                  {section.id === "founder-message" && <span className="story-v2-signoff">With purpose, always. <i>✳</i></span>}
+                </div>
+              </section>
+            ))}
+          </div>
+
+          <section className="story-v2-end story-v2-reveal">
+            <span className="story-v2-end-spark">✳</span>
+            <span className="story-v2-eyebrow">THANK YOU FOR BEING HERE</span>
+            <h2>The next chapter<br />is still being <em>found.</em></h2>
+            <p>Every visit, every purchase and every shared story helps shape what comes next.</p>
+            <a href="/">FIND YOUR NEXT FAVOURITE <span>↗</span></a>
+          </section>
+          <footer className="story-v2-footer"><a href="/">FATE <i>&</i> FOUND</a><span>GOOD THINGS FIND THEIR WAY.</span><a href="/">SHOP THE COLLECTION ↗</a></footer>
+        </>
+      )}
+    </main>
+  );
 }
