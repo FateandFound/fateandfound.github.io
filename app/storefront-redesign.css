@@ -356,3 +356,8 @@
 .ff-cloud-eye:nth-of-type(2){animation-delay:.08s}
 @keyframes ff-cloud-blink{0%,47%,51%,100%{transform:scaleY(1)}49%{transform:scaleY(.07)}}
 @media(prefers-reduced-motion:reduce){.ff-cloud-eye{animation:none!important}}
+
+/* Reusable mascot placements for the shop and bag empty/loading states. */
+.site-shell .empty-shop-cloud{display:block;width:112px;height:auto;margin:0 auto 18px;filter:drop-shadow(0 12px 14px #8a66751f);animation:ff-cloud-float 5.8s ease-in-out infinite}
+.bag-cloud-mascot{display:block;width:clamp(96px,17vw,142px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 12px 16px #8a66751c);animation:ff-cloud-float 5.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.site-shell .empty-shop-cloud,.bag-cloud-mascot{animation:none!important}}
