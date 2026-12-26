@@ -5677,3 +5677,88 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 @media(prefers-reduced-motion:reduce){
   .site-shell .store-nav-toggle span{transition:none}
 }
+
+
+/* Full editorial storefront navigation redesign */
+.site-shell .ff-site-header{
+  position:sticky;top:0;z-index:40;min-height:92px;padding:13px clamp(22px,5.5vw,88px);
+  display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(190px,1fr);align-items:center;gap:28px;
+  background:rgba(255,250,247,.94);border-bottom:1px solid #eadde0;
+  box-shadow:0 8px 28px rgba(86,54,62,.045);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.site-shell .ff-brand-link{width:100px;flex:0 0 100px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.site-shell .ff-brand-link img{width:100%;max-height:54px;object-fit:contain}
+.site-shell .ff-brand-caption{font-size:6px;letter-spacing:.17em;color:#987780;white-space:nowrap}
+.site-shell .ff-primary-nav{display:flex;align-items:center;justify-content:center;gap:clamp(17px,2.4vw,38px);width:auto;order:initial;padding:0;overflow:visible}
+.site-shell .ff-primary-nav .ff-nav-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 0;border:0;background:none;color:#514148;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:color .2s ease}
+.site-shell .ff-primary-nav .ff-nav-link:hover,.site-shell .ff-primary-nav .ff-nav-link:focus-visible{color:#b27687}
+.site-shell .ff-discover-menu{position:relative}
+.site-shell .ff-discover-menu>summary{list-style:none}
+.site-shell .ff-discover-menu>summary::-webkit-details-marker{display:none}
+.site-shell .ff-discover-menu>summary span{font-size:13px;transition:transform .2s ease}
+.site-shell .ff-discover-menu[open]>summary span{transform:rotate(180deg)}
+.site-shell .ff-discover-dropdown{position:absolute;top:calc(100% + 17px);left:50%;right:auto;display:grid;grid-template-columns:210px 1fr;gap:25px;width:min(590px,calc(100vw - 40px));min-width:500px;padding:25px;background:#fffaf7;border:1px solid #eadde0;border-radius:3px;box-shadow:0 24px 60px rgba(67,43,50,.14);transform:translateX(-50%);animation:ff-nav-drop .22s ease both}
+.site-shell .ff-discover-intro{padding:15px 18px;background:linear-gradient(145deg,#f7e8eb,#f3e7e1);display:flex;flex-direction:column;justify-content:center}
+.site-shell .ff-discover-intro>span{font-size:7px;letter-spacing:.17em;color:#9a717c}
+.site-shell .ff-discover-intro strong{font:27px/1.1 'Playfair Display',serif;font-weight:400;color:#49383e;margin-top:16px}
+.site-shell .ff-discover-intro p{font-size:10px;line-height:1.7;color:#806e70;margin:10px 0 0}
+.site-shell .ff-discover-links{display:grid;align-content:center}
+.site-shell .ff-discover-links a{display:grid;grid-template-columns:25px 1fr 15px;align-items:center;gap:8px;padding:12px 7px;border-bottom:1px solid #f0e5e7;font-size:10px;letter-spacing:.04em;white-space:normal}
+.site-shell .ff-discover-links a:last-child{border-bottom:0}
+.site-shell .ff-discover-links a>span{font-size:8px;color:#b78a95}
+.site-shell .ff-discover-links a>b{font-weight:400;color:#b27687;transition:transform .2s ease}
+.site-shell .ff-discover-links a:hover>b{transform:translate(3px,-3px)}
+.site-shell .ff-header-actions{justify-self:end;display:flex;align-items:center;gap:17px;white-space:nowrap}
+.site-shell .ff-account-link{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#624b54}
+.site-shell .ff-saved-link,.site-shell .ff-bag-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid #e7d5db;border-radius:30px;background:transparent;color:#624b54;font-size:8px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.site-shell .ff-saved-link:hover,.site-shell .ff-bag-link:hover{background:#f8e9ed;border-color:#d7b5bf;transform:translateY(-1px)}
+.site-shell .ff-saved-link>span:first-child,.site-shell .ff-bag-icon{font-size:15px;line-height:1}
+.site-shell .ff-action-count{display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:50%;background:#f0dce2;color:#694b56;font-size:8px;letter-spacing:0}
+.site-shell .ff-mobile-account{display:none}
+.site-shell .ff-menu-toggle{display:none}
+@keyframes ff-nav-drop{from{opacity:0;transform:translate(-50%,-7px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:1050px){
+  .site-shell .ff-site-header{grid-template-columns:120px minmax(0,1fr) auto;gap:16px;padding-inline:4%}
+  .site-shell .ff-brand-link{width:88px;flex-basis:88px}
+  .site-shell .ff-primary-nav{gap:17px}
+  .site-shell .ff-primary-nav .ff-nav-link{font-size:8px;letter-spacing:.1em}
+  .site-shell .ff-header-actions{gap:8px}
+  .site-shell .ff-account-link{font-size:7px}
+  .site-shell .ff-saved-link,.site-shell .ff-bag-link{padding-inline:9px}
+}
+@media(max-width:760px){
+  .site-shell .ff-site-header{position:sticky;top:0;grid-template-columns:1fr auto auto;grid-template-rows:62px auto;gap:0 10px;min-height:0;padding:7px 5%;align-items:center}
+  .site-shell .ff-brand-link{grid-column:1;grid-row:1;width:78px;flex-basis:78px;align-items:flex-start;gap:2px}
+  .site-shell .ff-brand-link img{max-height:43px}
+  .site-shell .ff-brand-caption{font-size:5px;letter-spacing:.13em}
+  .site-shell .ff-header-actions{grid-column:2;grid-row:1;gap:6px}
+  .site-shell .ff-account-link{display:none}
+  .site-shell .ff-saved-link,.site-shell .ff-bag-link{min-height:37px;padding:0 9px;gap:4px;font-size:7px}
+  .site-shell .ff-saved-link>span:first-child,.site-shell .ff-bag-icon{font-size:14px}
+  .site-shell .ff-action-label{display:none}
+  .site-shell .ff-menu-toggle{grid-column:3;grid-row:1;display:flex;width:42px;height:42px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #e8d6dc;border-radius:50%;background:#fff8fa;cursor:pointer}
+  .site-shell .ff-menu-toggle span{display:block;width:16px;height:1.5px;border-radius:2px;background:#624b59;transition:transform .22s ease,opacity .22s ease}
+  .site-shell .ff-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(6.5px) rotate(45deg)}
+  .site-shell .ff-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .site-shell .ff-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+  .site-shell .ff-primary-nav{grid-column:1/-1;grid-row:2;display:none;align-items:stretch;justify-content:flex-start;flex-direction:column;gap:0;width:100%;padding:10px 0 5px;border-top:1px solid #eddee2}
+  .site-shell .ff-primary-nav.is-open{display:flex;animation:ff-mobile-nav-in .22s ease both}
+  .site-shell .ff-primary-nav .ff-nav-link{display:flex;justify-content:space-between;width:100%;min-height:49px;padding:14px 5px;border-bottom:1px solid #f0e5e8;font-size:10px;letter-spacing:.13em}
+  .site-shell .ff-discover-menu{width:100%}
+  .site-shell .ff-discover-dropdown{position:static;left:auto;right:auto;display:block;width:100%;min-width:0;padding:5px 10px 12px;transform:none;border:0;border-radius:0;background:#fff6f8;box-shadow:none;animation:none}
+  .site-shell .ff-discover-intro{display:none}
+  .site-shell .ff-discover-links a{padding:12px 5px;font-size:9px}
+  .site-shell .ff-mobile-account{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:13px 5px;color:#9d6f7c;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+  .site-shell .ff-mobile-account span{font-size:15px}
+}
+@keyframes ff-mobile-nav-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:390px){
+  .site-shell .ff-site-header{padding-inline:4%}
+  .site-shell .ff-brand-link{width:69px;flex-basis:69px}
+  .site-shell .ff-saved-link,.site-shell .ff-bag-link{padding-inline:7px}
+  .site-shell .ff-menu-toggle{width:39px;height:39px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-shell .ff-primary-nav.is-open,.site-shell .ff-discover-dropdown{animation:none}
+  .site-shell .ff-menu-toggle span,.site-shell .ff-discover-menu>summary span,.site-shell .ff-saved-link,.site-shell .ff-bag-link{transition:none}
+}
