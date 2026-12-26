@@ -517,75 +517,6 @@
 }
 
 
-/* First-visit brand introduction. Kept outside the storefront shell so it never clips. */
-html[data-ff-welcome-seen="true"] .ff-welcome-intro{display:none!important}
-.ff-welcome-intro{
-  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;isolation:isolate;
-  padding:28px 20px;background:linear-gradient(128deg,#fff8fb 0%,#f8e7ee 47%,#f6e3d8 100%);
-  color:#493a43;opacity:1;visibility:visible;transition:opacity .72s cubic-bezier(.2,.7,.2,1),visibility .72s;
-}
-.ff-welcome-intro:before,.ff-welcome-intro:after{
-  content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
-}
-.ff-welcome-intro:before{
-  width:min(78vw,920px);aspect-ratio:1;left:-30%;top:-52%;
-  background:radial-gradient(circle,#fff9 0%,#fff4 32%,transparent 70%);
-}
-.ff-welcome-intro:after{
-  width:min(76vw,850px);aspect-ratio:1;right:-32%;bottom:-55%;
-  background:radial-gradient(circle,#f1cfc2a8 0%,#f3d9e0aa 42%,transparent 72%);
-}
-.ff-welcome-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.ff-welcome-content{
-  width:min(100%,580px);display:grid;justify-items:center;text-align:center;position:relative;z-index:2;
-  animation:ff-welcome-arrive .95s cubic-bezier(.2,.7,.2,1) both;
-}
-.ff-welcome-overline,.ff-welcome-intro-line,.ff-welcome-footnote{
-  color:#987486;font-size:9px;letter-spacing:.2em;text-transform:uppercase;
-}
-.ff-welcome-overline{margin-bottom:16px}
-.ff-welcome-logo{
-  display:block;width:clamp(78px,9vw,112px);height:auto;border-radius:50%;
-  box-shadow:0 14px 34px #8a66751d;margin:0 0 23px;
-}
-.ff-welcome-intro-line{margin:0 0 16px;font-size:8px;letter-spacing:.22em}
-.ff-welcome-content h1{
-  margin:0;color:#493a43;font:400 clamp(42px,6vw,68px)/1.03 'Playfair Display',Georgia,serif;
-  letter-spacing:-.045em;
-}
-.ff-welcome-content h1 em{color:#b47d96;font-weight:400}
-.ff-welcome-tagline{
-  margin:19px 0 28px;color:#806f78;font:italic 18px/1.6 'Playfair Display',Georgia,serif;
-}
-.ff-welcome-enter{
-  display:inline-flex;align-items:center;justify-content:center;gap:30px;min-height:50px;padding:0 24px;
-  border:1px solid #775b69;border-radius:999px;background:#55434d;color:#fff;
-  font-size:9px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;
-  box-shadow:0 12px 28px #79596826;transition:transform .25s,box-shadow .25s,background .25s;
-}
-.ff-welcome-enter:hover{transform:translateY(-3px);background:#73596a;box-shadow:0 17px 35px #79596832}
-.ff-welcome-enter:focus-visible{outline:3px solid #bd899d;outline-offset:4px}
-.ff-welcome-enter span{font-size:15px;transition:transform .2s}
-.ff-welcome-enter:hover span{transform:translate(3px,-3px)}
-.ff-welcome-footnote{margin:24px 0 0;font-size:7px;letter-spacing:.17em;color:#a08390}
-.ff-welcome-orbit{
-  position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;width:min(68vw,760px);aspect-ratio:1;
-  border:1px solid #fff9;border-radius:50%;transform:translate(-50%,-50%);
-}
-.ff-welcome-orbit-one{animation:ff-welcome-breathe 7s ease-in-out infinite}
-.ff-welcome-orbit-two{width:min(82vw,930px);border-color:#d7b6c355;animation:ff-welcome-breathe 9s ease-in-out infinite reverse}
-.ff-welcome-cloud{
-  position:absolute;right:clamp(16px,3vw,38px);bottom:clamp(14px,2vw,26px);
-  display:block;width:clamp(70px,8vw,92px);height:auto;filter:drop-shadow(0 9px 14px #83617624);
-  animation:ff-cloud-float 5.5s ease-in-out infinite;
-}
-.ff-welcome-corner-note{
-  position:absolute;left:clamp(16px,3vw,38px);bottom:clamp(22px,3vw,36px);
-  color:#a08390;font-size:7px;letter-spacing:.18em;
-}
-@keyframes ff-welcome-arrive{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes ff-welcome-breathe{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.98)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.015)}}
-
 /* Home page: product discovery is the first section below the header. */
 .site-shell .shop-section{padding-top:clamp(42px,5.5vw,76px)}
 .site-shell .shop-section .section-title-row{align-items:flex-end}
@@ -636,13 +567,6 @@ html[data-ff-welcome-seen="true"] .ff-welcome-intro{display:none!important}
 
 /* Phones: preserve the two-up clothing grid and prevent header/control overflow. */
 @media(max-width:650px){
-  .ff-welcome-intro{padding:22px 18px}
-  .ff-welcome-content{width:min(100%,430px)}
-  .ff-welcome-logo{width:84px;margin-bottom:18px}
-  .ff-welcome-content h1{font-size:clamp(39px,11vw,54px)}
-  .ff-welcome-tagline{font-size:16px;margin:15px 0 22px}
-  .ff-welcome-corner-note{max-width:145px;line-height:1.7;font-size:6px}
-  .ff-welcome-cloud{width:70px;right:12px;bottom:12px}
   .site-shell .site-header{gap:8px;padding:10px 4%}
   .site-shell .logo-link{width:62px;flex-basis:62px}
   .site-shell .header-actions{gap:5px}
@@ -693,12 +617,5 @@ html[data-ff-welcome-seen="true"] .ff-welcome-intro{display:none!important}
   .site-shell .product-info{display:grid;grid-template-columns:minmax(0,1fr) auto}
   .site-shell .product-info>div{min-width:0}
   .site-shell .product-info>strong{align-self:start}
-  .ff-welcome-overline{font-size:8px}
-  .ff-welcome-footnote{max-width:220px;line-height:1.7}
 }
 
-@media(prefers-reduced-motion:reduce){
-  .ff-welcome-content,.ff-welcome-orbit,.ff-welcome-cloud{animation:none!important}
-  .ff-welcome-intro,.ff-welcome-enter{transition:none!important}
-  .ff-welcome-intro.is-leaving{opacity:0;visibility:hidden}
-}
