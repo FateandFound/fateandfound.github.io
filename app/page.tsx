@@ -28,6 +28,7 @@ export default function Home() {
   const [patternFilter, setPatternFilter] = useState("All patterns");
   const [availabilityFilter, setAvailabilityFilter] = useState("All availability");
   const [showMobileFilters, setShowMobileFilters] = useState(false); // Mobile-only collapsible storefront filter panel.
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [mobileVisibleCount, setMobileVisibleCount] = useState(6);
   const [desktopVisibleCount, setDesktopVisibleCount] = useState(8);
@@ -312,23 +313,26 @@ export default function Home() {
     {siteSettings.sparkles_enabled && <div className="ff-sparkle-layer" aria-hidden="true"/>}
     <div className="announcement">PRE-LOVED, RE-LOVED <span>✳</span> A MORE THOUGHTFUL WAY TO FIND YOUR NEXT FAVOURITE</div>
     <header className="site-header">
-      <a className="logo-link" href="#shop" aria-label="Fate and Found home"><img src="/logo.svg" alt="Fate & Found — Op Shopping, Swap Shop System"/></a>
-      <nav className="store-nav" aria-label="Main navigation">
-        <a href="#shop">Shop</a>
-        <a href="#swap">Swap Shop</a>
-        <a href="#contact">Contact</a>
+      <a className="logo-link" href="/" aria-label="Fate and Found home"><img src="/logo.svg" alt="Fate & Found — Op Shopping, Swap Shop System"/></a>
+      <nav className={`store-nav ${mobileNavOpen ? "is-open" : ""}`} id="primary-store-navigation" aria-label="Main navigation">
+        <a href="#shop" onClick={() => setMobileNavOpen(false)}>Shop</a>
+        <a href="#swap" onClick={() => setMobileNavOpen(false)}>Swap Shop</a>
+        <a href="#contact" onClick={() => setMobileNavOpen(false)}>Contact</a>
         <details className="discover-menu">
           <summary>Discover <span aria-hidden="true">⌄</span></summary>
           <div className="discover-dropdown">
-            <a href="#collections">Collections</a>
-            <a href="#about">Our Story</a>
-            <a href="/style-archive/">The Fate &amp; Found Lookbook</a>
-            <a href="/meet-the-founder/">Meet the Founder</a>
-            <a href="/partnerships/">Partnerships &amp; Collaborations</a>
+            <a href="#collections" onClick={() => setMobileNavOpen(false)}>Collections</a>
+            <a href="#about" onClick={() => setMobileNavOpen(false)}>Our Story</a>
+            <a href="/style-archive/" onClick={() => setMobileNavOpen(false)}>The Fate &amp; Found Lookbook</a>
+            <a href="/meet-the-founder/" onClick={() => setMobileNavOpen(false)}>Meet the Founder</a>
+            <a href="/partnerships/" onClick={() => setMobileNavOpen(false)}>Partnerships &amp; Collaborations</a>
           </div>
         </details>
       </nav>
       <div className="header-actions"><a className="header-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a><button type="button" aria-label={`Saved items (${saved.length})`} onClick={() => setPanel("saved")}>♡ <span>Saved ({saved.length})</span></button><a className="header-bag-link" href="/bag/" aria-live="polite">Bag ({bagCount})</a></div>
+      <button className="store-nav-toggle" type="button" aria-controls="primary-store-navigation" aria-expanded={mobileNavOpen} aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"} onClick={() => setMobileNavOpen(open => !open)}>
+        <span></span><span></span><span></span>
+      </button>
     </header>
 
     <section className="ff-home-hero" aria-labelledby="ff-home-hero-title">

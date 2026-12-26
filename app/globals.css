@@ -5627,3 +5627,53 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
  .story-v2-reveal{opacity:1;transform:none;transition:none}
  .story-v2-hero-link,.story-v2-end>a{transition:none}
 }
+
+
+/* Navigation refinement: balanced desktop header and accessible mobile menu */
+.site-shell .site-header{
+  display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,2.2vw,32px);
+  min-height:82px;padding:12px clamp(18px,5vw,76px);
+}
+.site-shell .site-header .logo-link{flex:0 0 78px;width:78px;min-width:0}
+.site-shell .site-header .store-nav{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,30px);order:0;padding:0}
+.site-shell .site-header .store-nav>a,
+.site-shell .site-header .store-nav .discover-menu>summary{font-size:9px;letter-spacing:.095em}
+.site-shell .site-header .header-actions{flex:0 0 auto;display:flex;align-items:center;gap:8px;margin:0}
+.site-shell .site-header .header-actions button,
+.site-shell .site-header .header-account-link,
+.site-shell .site-header .header-bag-link{min-height:36px;padding:9px 12px;font-size:8px;white-space:nowrap}
+.site-shell .store-nav-toggle{display:none}
+.site-shell .discover-menu[open] .discover-dropdown{display:grid}
+@media(max-width:900px){
+  .site-shell .site-header{display:grid;grid-template-columns:minmax(60px,1fr) auto auto;grid-template-rows:auto auto;gap:8px 12px;min-height:0;padding:12px 4.5%}
+  .site-shell .site-header .logo-link{grid-column:1;grid-row:1;width:70px;flex-basis:70px}
+  .site-shell .site-header .header-actions{grid-column:2;grid-row:1;gap:6px}
+  .site-shell .site-header .header-actions button,
+  .site-shell .site-header .header-account-link,
+  .site-shell .site-header .header-bag-link{min-height:34px;padding:8px 10px;font-size:8px}
+  .site-shell .store-nav-toggle{grid-column:3;grid-row:1;display:flex;width:42px;height:42px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #ead9e1;border-radius:50%;background:#fff9fb;cursor:pointer}
+  .site-shell .store-nav-toggle span{display:block;width:16px;height:1.5px;border-radius:2px;background:#624b59;transition:transform .2s ease,opacity .2s ease}
+  .site-shell .store-nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(6.5px) rotate(45deg)}
+  .site-shell .store-nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .site-shell .store-nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+  .site-shell .site-header .store-nav{grid-column:1/-1;grid-row:2;display:none;flex:0 0 auto;width:100%;align-items:stretch;justify-content:flex-start;flex-direction:column;gap:0;padding:8px 0 2px;border-top:1px solid #f0e2e8}
+  .site-shell .site-header .store-nav.is-open{display:flex}
+  .site-shell .site-header .store-nav>a,
+  .site-shell .site-header .store-nav .discover-menu>summary{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:12px 8px;border-bottom:1px solid #f3e8ec;font-size:10px}
+  .site-shell .site-header .discover-menu{width:100%}
+  .site-shell .site-header .discover-dropdown{position:static;left:auto;right:auto;min-width:0;width:100%;padding:5px 8px 10px;transform:none;border:0;border-radius:0;background:#fff8fb;box-shadow:none;animation:none}
+  .site-shell .site-header .discover-dropdown a{white-space:normal;padding:12px;font-size:9px}
+}
+@media(max-width:420px){
+  .site-shell .site-header{grid-template-columns:minmax(45px,1fr) auto auto;gap:7px}
+  .site-shell .site-header .logo-link{width:60px;flex-basis:60px}
+  .site-shell .site-header .header-actions{gap:4px}
+  .site-shell .site-header .header-actions button,
+  .site-shell .site-header .header-account-link,
+  .site-shell .site-header .header-bag-link{padding:7px 8px;font-size:7px;letter-spacing:.04em}
+  .site-shell .site-header .header-actions button span{display:none}
+  .site-shell .store-nav-toggle{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-shell .store-nav-toggle span{transition:none}
+}
