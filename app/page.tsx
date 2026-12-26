@@ -330,11 +330,6 @@ export default function Home() {
       <div className="header-actions"><a className="header-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a><button type="button" aria-label={`Saved items (${saved.length})`} onClick={() => setPanel("saved")}>♡ <span>Saved ({saved.length})</span></button><a className="header-bag-link" href="/bag/" aria-live="polite">Bag ({bagCount})</a></div>
     </header>
 
-
-
-
-}
-
     <section className="shop-section section-wrap" id="shop">
       <div className="section-title-row"><div><p className="eyebrow">THE CURRENT EDIT</p><h2>Find your <em>next favourite.</em></h2><p className="section-subtitle">One-off pieces, ready for another chapter.</p></div><span className="small-note">THE SHOP</span></div>
       <div className="shop-guide-links"><a href="/guides/#size-guide">Size guide ↗</a><a href="/guides/#condition-guide">Condition guide ↗</a></div>
@@ -352,7 +347,7 @@ export default function Home() {
     </section>
 
     
-    {homepageVideos.length>0 && <section className="homepage-video-section section-wrap" id="model-films"><div className="section-title-row"><div><p className="eyebrow">FATE &amp; FOUND PRESENTS</p><h2>The faces of <em>the edit.</em></h2><p className="section-subtitle">Model films, campaign moments and a little style inspiration.</p></div><span className="small-note">MODEL FILMS</span></div><div className="homepage-video-grid">{homepageVideos.map(video=><article className="homepage-video-card" key={video.id}><div className="homepage-video-frame">{video.video_type==="youtube" && youtubeId(video.video_url) ? <iframe src={`https://www.youtube-nocookie.com/embed/${youtubeId(video.video_url)}?rel=0`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/> : <video src={video.video_url} controls playsInline preload="metadata"/>}</div><div><h3>{video.title}</h3>{video.caption&&<p>{video.caption}</p>}</div></article>)}</div></section>
+    {homepageVideos.length>0 && <section className="homepage-video-section section-wrap" id="model-films"><div className="section-title-row"><div><p className="eyebrow">FATE &amp; FOUND PRESENTS</p><h2>The faces of <em>the edit.</em></h2><p className="section-subtitle">Model films, campaign moments and a little style inspiration.</p></div><span className="small-note">MODEL FILMS</span></div><div className="homepage-video-grid">{homepageVideos.map(video=><article className="homepage-video-card" key={video.id}><div className="homepage-video-frame">{video.video_type==="youtube" && youtubeId(video.video_url) ? <iframe src={`https://www.youtube-nocookie.com/embed/${youtubeId(video.video_url)}?rel=0`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/> : <video src={video.video_url} controls playsInline preload="metadata"/>}</div><div><h3>{video.title}</h3>{video.caption&&<p>{video.caption}</p>}</div></article>)}</div></section>}
 
     {founderPreview?.intro?.trim() && <section className="founder-home-intro" aria-label="A personal introduction"><div className="founder-home-inner"><div className="founder-home-photo-wrap"><div className="founder-home-photo">{founderPreview.photo?<img src={founderPreview.photo} alt={founderPreview.name||"Fate & Found founder"}/>:<span>F&amp;F</span>}</div><span className="founder-home-photo-caption">THE PERSON BEHIND FATE &amp; FOUND</span></div><div className="founder-home-copy"><p className="eyebrow">A PERSONAL INTRODUCTION <span>✳</span></p><h2>More than a shop.<br/><em>A story with a person behind it.</em></h2><div className="founder-home-rule" aria-hidden="true"/><h3>{founderPreview.name}</h3><p className="founder-home-role">{founderPreview.title}</p><p className="founder-home-message">{founderPreview.intro}</p><a className="founder-home-link" href="/meet-the-founder/">A little more about me <span aria-hidden="true">↗</span></a></div><span className="founder-home-watermark" aria-hidden="true">F&amp;F</span></div></section>}
 
