@@ -883,3 +883,83 @@ body {
     scroll-behavior: auto;
   }
 }
+
+
+/* Header action icons: use consistent vector geometry on every viewport. */
+.site-shell .ff-header-actions .ff-saved-link,
+.site-shell .ff-header-actions .ff-bag-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.site-shell .ff-header-actions .ff-header-icon {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-shell .ff-header-actions .ff-heart-icon {
+  stroke-width: 1.7;
+}
+
+@media (max-width: 760px) {
+  .site-shell .ff-header-actions {
+    gap: 6px;
+  }
+
+  .site-shell .ff-header-actions .ff-saved-link,
+  .site-shell .ff-header-actions .ff-bag-link {
+    min-height: 38px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 7px;
+    letter-spacing: .06em;
+  }
+
+  .site-shell .ff-header-actions .ff-header-icon {
+    flex-basis: 17px;
+    width: 17px;
+    height: 17px;
+  }
+
+  .site-shell .ff-header-actions .ff-action-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 50%;
+    font-size: 8px;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-shell .ff-header-actions .ff-saved-link,
+  .site-shell .ff-header-actions .ff-bag-link {
+    padding-inline: 6px;
+    gap: 3px;
+  }
+
+  .site-shell .ff-header-actions .ff-header-icon {
+    flex-basis: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .site-shell .ff-header-actions .ff-action-label {
+    font-size: 6px;
+  }
+}
