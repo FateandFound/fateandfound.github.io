@@ -1731,3 +1731,53 @@
 }
 @media(max-width:420px){.site-shell .ff-site-header .ff-brand-link{width:96px;flex-basis:96px}.site-shell .ff-site-header .ff-brand-link img{max-height:55px}.site-shell .ff-home-hero-editorial{padding-inline:6%}.site-shell .ff-home-hero-editorial h1{font-size:clamp(55px,13vw,68px)}.site-shell .ff-home-hero-editorial .ff-home-hero-primary{min-height:48px;padding-inline:16px}.site-shell .ff-home-hero-art{min-height:255px}}
 @media(prefers-reduced-motion:reduce){.site-shell .ff-home-hero-cloud,.site-shell .ff-home-hero-orbit{animation:none!important}.site-shell .ff-home-hero-editorial *{transition-duration:.01ms!important}}
+
+
+/* Cloud-lettered brand campaign and dashboard-curated homepage product carousel. */
+.site-shell .ff-home-hero-campaign{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,4vw,42px);min-height:0;padding:clamp(48px,7vw,88px) clamp(18px,6vw,84px) 35px;background:linear-gradient(145deg,#fff8fb 0%,#f7e5ec 52%,#f2d9df 100%);text-align:center}
+.site-shell .ff-cloud-wordmark-wrap{width:100%;text-align:center}
+.site-shell .ff-cloud-wordmark-kicker{margin:0 0 15px;color:#986e7e;font-size:9px;letter-spacing:.27em}
+.site-shell .ff-cloud-wordmark{display:flex;justify-content:center;align-items:center;gap:clamp(7px,2vw,25px);margin:0;color:#fff;font:500 clamp(64px,11vw,150px)/.92 'DM Sans',sans-serif;letter-spacing:-.095em;text-shadow:0 2px 0 #fff,1px 5px 0 #f9edf1,-2px 9px 10px #a67d902e,0 0 12px #fff,0 0 25px #fff,0 0 42px #fff;filter:drop-shadow(0 12px 15px #a67d9026)}
+.site-shell .ff-cloud-wordmark span{display:inline-block;padding:0 .04em;background:linear-gradient(180deg,#fff 4%,#fff 34%,#fff8fb 62%,#f7e6ec 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #fff;text-shadow:0 0 2px #fff,0 0 9px #fff,0 0 22px #fff,0 8px 12px #b78b9c38;filter:drop-shadow(0 3px 3px #fff)}
+.site-shell .ff-cloud-wordmark i{font:italic 400 clamp(34px,5vw,65px)/1 'Playfair Display',serif;letter-spacing:0;color:#d9b7c5;text-shadow:0 0 13px #fff,0 3px 8px #a67d9030}
+.site-shell .ff-cloud-wordmark-tagline{margin:14px 0 0;color:#81596c;font:italic clamp(16px,2vw,23px) 'Playfair Display',serif}
+.site-shell .ff-home-featured-carousel{width:min(100%,1040px);padding:clamp(16px,2vw,25px);background:#fff9;border:1px solid #fff;box-shadow:0 22px 70px #805d7312;text-align:left}
+.site-shell .ff-home-featured-heading{display:flex;justify-content:space-between;gap:15px;padding:0 0 13px;border-bottom:1px solid #ead6df;color:#8b6677;font-size:8px;letter-spacing:.18em}
+.site-shell .ff-home-featured-slide{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(230px,.88fr);align-items:center;gap:clamp(20px,4vw,48px);padding:18px 0 0;animation:ff-featured-fade .55s ease both}
+.site-shell .ff-home-featured-photo{display:grid;place-items:center;min-height:clamp(280px,37vw,480px);max-height:500px;overflow:hidden;background:#fff}
+.site-shell .ff-home-featured-photo img{display:block;width:100%;height:clamp(280px,37vw,480px);object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.site-shell .ff-home-featured-photo:hover img{transform:scale(1.035)}
+.site-shell .ff-home-featured-details{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.site-shell .ff-home-featured-category{color:#a07789;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.site-shell .ff-home-featured-details h2{margin:12px 0 7px;color:#493744;font:400 clamp(27px,3vw,43px)/1.1 'Playfair Display',serif}
+.site-shell .ff-home-featured-details p{margin:0;color:#8b7480;font-size:10px;letter-spacing:.06em}
+.site-shell .ff-home-featured-details>strong{white-space:nowrap;color:#704357;font-size:13px;font-weight:500}
+.site-shell .ff-home-featured-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:20px}
+.site-shell .ff-home-featured-dots{display:flex;gap:8px;flex-wrap:wrap}
+.site-shell .ff-home-featured-dots button{width:7px;height:7px;min-width:7px;padding:0;border:0;border-radius:50%;background:#dfc4d0;cursor:pointer}
+.site-shell .ff-home-featured-dots button.active{width:23px;border-radius:8px;background:#81566b}
+.site-shell .ff-home-featured-arrows{display:flex;align-items:center;gap:7px}
+.site-shell .ff-home-featured-arrows button{min-width:38px;min-height:38px;padding:0 10px;border:1px solid #e6d2dc;background:#fff;color:#704357;font-size:10px;cursor:pointer;transition:background .2s,color .2s}
+.site-shell .ff-home-featured-arrows button:hover{background:#704357;color:#fff}
+.site-shell .ff-home-featured-shop-link{display:inline-flex;gap:20px;align-items:center;margin-top:18px;color:#704357;font-size:8px;letter-spacing:.17em}
+.site-shell .ff-home-featured-empty{min-height:260px;display:grid;align-content:center;justify-items:center;text-align:center;color:#81596c}
+.site-shell .ff-home-featured-empty>span{font-size:9px;letter-spacing:.2em}
+.site-shell .ff-home-featured-empty p{font:italic 25px 'Playfair Display',serif;margin:14px 0}
+.site-shell .ff-home-featured-empty small{font-size:10px;color:#927a86}
+.site-shell .ff-home-campaign-foot{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;color:#866878;font-size:7px;letter-spacing:.16em}
+.site-shell .ff-home-campaign-foot i{color:#bd8fa2;font-style:normal}
+@keyframes ff-featured-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ .site-shell .ff-home-hero-campaign{gap:23px;padding:48px 5% 28px}
+ .site-shell .ff-cloud-wordmark{gap:7px;font-size:clamp(48px,12vw,86px);letter-spacing:-.09em}
+ .site-shell .ff-cloud-wordmark-kicker{font-size:7px;letter-spacing:.18em}
+ .site-shell .ff-home-featured-carousel{padding:12px}
+ .site-shell .ff-home-featured-heading{font-size:7px;letter-spacing:.11em}
+ .site-shell .ff-home-featured-slide{grid-template-columns:1fr;gap:14px;padding-top:12px}
+ .site-shell .ff-home-featured-photo{min-height:260px;max-height:360px}
+ .site-shell .ff-home-featured-photo img{height:clamp(250px,76vw,360px)}
+ .site-shell .ff-home-featured-details h2{font-size:29px}
+ .site-shell .ff-home-featured-controls{margin-top:14px}
+ .site-shell .ff-home-campaign-foot{font-size:6px;gap:8px;line-height:1.8}
+}
+@media(prefers-reduced-motion:reduce){.site-shell .ff-home-featured-slide{animation:none}.site-shell .ff-home-featured-photo img,.site-shell .ff-home-featured-arrows button{transition:none}}
