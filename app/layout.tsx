@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import "./storefront-redesign.css";
+import CloudCompanion from "@/components/CloudCompanion";
 
 const siteUrl = "https://fateandfound.github.io";
 const socialProfiles = [
@@ -115,6 +117,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         {children}
+        <CloudCompanion />
         <Script id="metricool-tracker" strategy="afterInteractive">
           {`function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"e8935f6f7617c4d1420a4edf2da8a5a0"})});`}
         </Script>
