@@ -373,7 +373,7 @@ export default function Home() {
     </div>
 
     <section className="shop-section section-wrap" id="shop">
-            <div className="shop-guide-links"><a href="/guides/#size-guide">Size guide ↗</a><a href="/guides/#condition-guide">Condition guide ↗</a></div>
+      <div className="shop-guide-links"><a href="/guides/#size-guide">Size guide ↗</a><a href="/guides/#condition-guide">Condition guide ↗</a></div>
       <div className="shop-tools"><label className="search-box"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search clothing, sizes and styles" aria-label="Search products"/></label><label className="sort-box">SORT BY <select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
       <div className="category-tabs" aria-label="Filter products">{categories.map(c=><button key={c} className={category===c?"selected":""} onClick={()=>setCategory(c)}>{c}</button>)}</div>
       <button type="button" className="mobile-filter-toggle" aria-expanded={showMobileFilters} aria-controls="mobile-shop-filters" onClick={()=>setShowMobileFilters(open=>!open)}><span>☷</span> {showMobileFilters?"HIDE FILTERS":"FILTER"} <span className="mobile-filter-chevron">{showMobileFilters?"−":"＋"}</span></button>
