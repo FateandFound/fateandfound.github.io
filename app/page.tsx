@@ -7,6 +7,7 @@ import emailjs from "@emailjs/browser";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import CloudMascot from "@/components/CloudMascot";
 import CloudCompanion from "@/components/CloudCompanion";
+import "./storefront-redesign.css";
 import { useShoppingBag } from "@/lib/use-shopping-bag";
 
 type Product = { id: string; name: string; category: string; price: number; size: string; brand: string; colour?: string | null; material?: string | null; pattern?: string | null; condition: string; description: string; images: string[]; image?: string; tags?: string[]; search_keywords?: string[]; is_featured?: boolean; status: "available" | "reserved" | "sold" };
