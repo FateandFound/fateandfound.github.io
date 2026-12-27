@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type IntroPhase =
   | "booting"
@@ -40,6 +40,8 @@ const words: Partial<Record<IntroPhase, string>> = {
 
 export default function BrandIntro() {
   const [phase, setPhase] = useState<IntroPhase>("booting");
+  const timeoutRef = useRef<number | undefined>(undefined);
+  const previousOverflowRef = useRef("");
 
   useEffect(() => {
     const storageKey = "ff-brand-intro-seen";
@@ -55,34 +57,33 @@ export default function BrandIntro() {
     }
 
     window.sessionStorage.setItem(storageKey, "1");
-    const previousOverflow = document.body.style.overflow;
+    previousOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    let timeout: number | undefined;
     let index = 0;
     const advance = () => {
       const step = sequence[index];
       if (!step) return;
       setPhase(step.phase);
       index += 1;
-      if (step.duration > 0) timeout = window.setTimeout(advance, step.duration);
-      else document.body.style.overflow = previousOverflow;
+      if (step.duration > 0) timeoutRef.current = window.setTimeout(advance, step.duration);
+      else document.body.style.overflow = previousOverflowRef.current;
     };
 
     advance();
 
     return () => {
-      if (timeout !== undefined) window.clearTimeout(timeout);
-      document.body.style.overflow = previousOverflow;
+      if (timeoutRef.current !== undefined) window.clearTimeout(timeoutRef.current);
+      document.body.style.overflow = previousOverflowRef.current;
     };
   }, []);
 
   const skip = () => {
     window.sessionStorage.setItem("ff-brand-intro-seen", "1");
+    if (timeoutRef.current !== undefined) window.clearTimeout(timeoutRef.current);
     setPhase("exit");
-    window.setTimeout(() => {
+    timeoutRef.current = window.setTimeout(() => {
       setPhase("hidden");
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflowRef.current;
     }, 250);
   };
 
