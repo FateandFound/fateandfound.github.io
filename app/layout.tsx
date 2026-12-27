@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import "./storefront-redesign.css";
 import "./mobile-responsive.css";
+import "./checkout-experience.css";
 import CloudCompanion from "@/components/CloudCompanion";
 import GlobalSiteHeader from "@/components/GlobalSiteHeader";
 
