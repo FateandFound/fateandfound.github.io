@@ -4166,3 +4166,104 @@
   .site-shell .ff-primary-nav .discover-menu>summary:after,
   .site-shell .ff-shop-cta{animation:none;transition:none}
 }
+
+
+/* Global floating navigation — Circles-style glass capsule, adapted for Fate & Found. */
+.ff-global-header{
+  position:sticky;top:14px;z-index:120;
+  width:min( calc(100% - 48px), 1460px );
+  min-height:82px;margin:14px auto 24px;padding:10px clamp(18px,3vw,42px);
+  display:grid;grid-template-columns:minmax(105px,155px) minmax(0,1fr) auto;
+  align-items:center;gap:clamp(16px,2.4vw,38px);
+  border:1px solid rgba(255,255,255,.72);border-radius:999px;
+  background:rgba(255,251,252,.62);
+  -webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);
+  box-shadow:0 12px 38px rgba(83,57,69,.09),inset 0 1px 0 rgba(255,255,255,.75);
+  transition:background .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.ff-global-header:hover,.ff-global-header:focus-within{
+  background:rgba(255,251,252,.82);border-color:rgba(255,255,255,.92);
+  box-shadow:0 16px 44px rgba(83,57,69,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.ff-global-brand{display:flex;align-items:center;justify-content:flex-start;width:clamp(92px,9vw,132px);min-width:0}
+.ff-global-brand img{display:block;width:100%;height:auto;max-height:60px;object-fit:contain}
+.ff-global-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.7vw,42px);min-width:0}
+.ff-global-nav>a,.ff-global-discover>button{
+  position:relative;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0;
+  border:0;background:transparent;color:#51404a;font:500 10px/1 'DM Sans',Arial,sans-serif;
+  letter-spacing:.105em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
+  transition:color .2s ease;
+}
+.ff-global-nav>a:after,.ff-global-discover>button:after{
+  content:"";position:absolute;left:0;right:100%;bottom:7px;height:1px;
+  background:linear-gradient(90deg,#bd7894,#dfa184);transition:right .25s ease;
+}
+.ff-global-nav>a:hover,.ff-global-discover>button:hover{color:#a86f89}
+.ff-global-nav>a:hover:after,.ff-global-discover>button:hover:after{right:0}
+.ff-global-discover{position:relative}
+.ff-global-discover>button span{font-size:13px;transition:transform .2s ease}
+.ff-global-discover>button[aria-expanded="true"] span{transform:rotate(180deg)}
+.ff-global-dropdown{
+  position:absolute;top:calc(100% + 15px);left:50%;z-index:130;width:255px;padding:18px;
+  transform:translateX(-50%);border:1px solid rgba(231,207,218,.8);border-radius:20px;
+  background:rgba(255,251,252,.94);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  box-shadow:0 22px 55px rgba(80,54,66,.15);animation:ff-global-drop-in .2s ease both;
+}
+.ff-global-dropdown p{margin:0 0 11px;padding:0 8px;color:#b18196;font-size:8px;letter-spacing:.16em}
+.ff-global-dropdown a{display:flex;justify-content:space-between;align-items:center;padding:12px 9px;border-radius:10px;color:#594650;font-size:11px;transition:background .2s ease,color .2s ease}
+.ff-global-dropdown a:hover{background:#f8eaf0;color:#a56e87}
+.ff-global-actions{display:flex;align-items:center;justify-content:flex-end;gap:clamp(9px,1.25vw,18px);white-space:nowrap}
+.ff-global-account{color:#6f5864;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.ff-global-icon-link{display:inline-flex;align-items:center;gap:4px;color:#604956;font-size:9px}
+.ff-global-icon-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ff-global-icon-link span{display:grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:50%;background:rgba(242,220,230,.9);color:#81576a;font-size:8px}
+.ff-global-shop-link{display:inline-flex;align-items:center;gap:13px;min-height:43px;padding:0 19px;border-radius:999px;background:#594650;color:#fff;font-size:9px;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s ease,background .2s ease}
+.ff-global-shop-link:hover{transform:translateY(-2px);background:#a9788d}
+.ff-global-shop-link span{font-size:13px}
+.ff-global-menu-toggle,.ff-global-mobile-account{display:none}
+@keyframes ff-global-drop-in{from{opacity:0;transform:translate(-50%,-5px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* The global capsule replaces page-specific header bars so it follows visitors site-wide. */
+.ff-site-header,.ff-contact-header,.story-v2-header,.policy-header,.guides-page-header,.archive-public-header{display:none!important}
+@media(max-width:1050px) and (min-width:761px){
+  .ff-global-header{grid-template-columns:105px minmax(0,1fr) auto;gap:13px;padding-inline:20px}
+  .ff-global-brand{width:100px}
+  .ff-global-nav{gap:clamp(11px,1.5vw,18px)}
+  .ff-global-nav>a,.ff-global-discover>button{font-size:8px;letter-spacing:.07em}
+  .ff-global-actions{gap:8px}
+  .ff-global-account{font-size:8px}
+  .ff-global-shop-link{padding-inline:12px;font-size:8px}
+}
+@media(max-width:760px){
+  .ff-global-header{
+    top:8px;width:calc(100% - 24px);min-height:68px;margin:8px auto 17px;padding:8px 14px;
+    grid-template-columns:minmax(0,1fr) auto auto;gap:10px;border-radius:24px;
+    background:rgba(255,251,252,.72);box-shadow:0 9px 28px rgba(83,57,69,.1);
+  }
+  .ff-global-brand{width:84px}.ff-global-brand img{max-height:47px}
+  .ff-global-actions{gap:9px}
+  .ff-global-account{display:none}
+  .ff-global-icon-link{gap:3px}
+  .ff-global-icon-link svg{width:17px;height:17px}
+  .ff-global-shop-link{display:none}
+  .ff-global-menu-toggle{
+    display:flex;width:40px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    border:1px solid rgba(218,190,203,.8);border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;
+  }
+  .ff-global-menu-toggle span{width:17px;height:1px;background:#594650;transition:transform .2s ease}
+  .ff-global-header.is-menu-open .ff-global-menu-toggle span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .ff-global-header.is-menu-open .ff-global-menu-toggle span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .ff-global-nav{display:none;grid-column:1/-1;grid-row:2;align-items:stretch;flex-direction:column;gap:0;padding:8px 4px 10px;border-top:1px solid rgba(226,207,216,.7)}
+  .ff-global-nav.is-open{display:flex;animation:ff-global-mobile-in .2s ease both}
+  .ff-global-nav>a,.ff-global-discover>button{width:100%;min-height:47px;justify-content:space-between;border-bottom:1px solid rgba(232,216,224,.75);font-size:10px;letter-spacing:.1em}
+  .ff-global-nav>a:after,.ff-global-discover>button:after{display:none}
+  .ff-global-discover{width:100%}
+  .ff-global-dropdown{position:static;width:100%;padding:6px 8px 10px;transform:none;border:0;border-radius:14px;background:rgba(250,241,245,.72);box-shadow:none;animation:none}
+  .ff-global-dropdown p{padding:8px 6px 2px}
+  .ff-global-dropdown a{padding:11px 7px}
+  .ff-global-mobile-account{display:flex!important;align-items:center}
+}
+@keyframes ff-global-mobile-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  .ff-global-header,.ff-global-header *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
