@@ -8,7 +8,6 @@ export default function HomepageBrandReveal() {
   const [phase, setPhase] = useState<Phase>("waiting");
 
   useEffect(() => {
-    let timer: number | undefined;
     let active = true;
     let started = false;
 
@@ -16,9 +15,6 @@ export default function HomepageBrandReveal() {
       if (!active || started) return;
       started = true;
       setPhase("visible");
-      timer = window.setTimeout(() => {
-        if (!active) return;
-      }, 2200);
     };
 
     const handleFinished = () => start();
@@ -34,7 +30,6 @@ export default function HomepageBrandReveal() {
     return () => {
       active = false;
       window.removeEventListener("ff-brand-intro-finished", handleFinished);
-      if (timer !== undefined) window.clearTimeout(timer);
     };
   }, []);
 
