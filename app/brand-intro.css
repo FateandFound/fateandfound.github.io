@@ -1,4 +1,4 @@
-/* Full-screen Fate & Found opening sequence and second brand reveal. */
+/* Full-screen Fate & Found opening sequence. */
 .ff-brand-intro {
   position: fixed;
   inset: 0;
@@ -22,47 +22,16 @@
   visibility: hidden;
   pointer-events: none;
 }
-.ff-brand-intro__visual {
-  display: grid;
-  place-items: center;
-  width: min(92vw, 1120px);
-  min-height: 180px;
+.ff-brand-intro__word {
   padding: 0 24px;
   color: inherit;
   font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(3.5rem, 10vw, 8.5rem);
   font-weight: 700;
-  line-height: .98;
+  line-height: 1;
   letter-spacing: -.075em;
   text-align: center;
-  animation: ff-brand-word-in 650ms cubic-bezier(.2,.75,.25,1) both;
-}
-.ff-brand-intro__visual.is-online-title {
-  max-width: 1120px;
-  font-size: clamp(3.4rem, 10.5vw, 9rem);
-  line-height: .96;
-  letter-spacing: -.085em;
-  text-wrap: balance;
-}
-.ff-brand-intro__visual.is-logo {
-  width: min(68vw, 440px);
-  min-height: 0;
-  padding: 0;
-  animation: none;
-}
-.ff-brand-intro__visual.is-logo img {
-  display: block;
-  width: 100%;
-  max-height: 62vh;
-  object-fit: contain;
-  opacity: 1;
-  transform: scale(1);
-}
-.ff-brand-intro__visual.logo-fading-in img {
-  animation: ff-brand-logo-in 650ms cubic-bezier(.2,.7,.2,1) both;
-}
-.ff-brand-intro__visual.logo-fading-out img {
-  animation: ff-brand-logo-out 650ms cubic-bezier(.4,0,.7,.3) both;
+  animation: ff-brand-word-in 520ms cubic-bezier(.2,.75,.25,1) both;
 }
 .ff-brand-intro__skip {
   position: absolute;
@@ -92,31 +61,13 @@
   outline-offset: 4px;
 }
 @keyframes ff-brand-word-in {
-  from { opacity: 0; transform: translateY(22px) scale(.97); filter: blur(5px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-@keyframes ff-brand-logo-in {
-  from { opacity: 0; transform: scale(.94); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes ff-brand-logo-out {
-  from { opacity: 1; transform: scale(1); }
-  to { opacity: 0; transform: scale(1.035); }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 600px) {
-  .ff-brand-intro__visual {
-    min-height: 130px;
-    width: 96vw;
-    padding: 0 18px;
+  .ff-brand-intro__word {
     font-size: clamp(3.2rem, 16vw, 6rem);
     letter-spacing: -.07em;
-  }
-  .ff-brand-intro__visual.is-online-title {
-    font-size: clamp(2.9rem, 13.5vw, 5.4rem);
-    letter-spacing: -.075em;
-  }
-  .ff-brand-intro__visual.is-logo {
-    width: min(76vw, 340px);
   }
   .ff-brand-intro__skip {
     right: max(18px, env(safe-area-inset-right));
@@ -124,8 +75,84 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ff-brand-intro, .ff-brand-intro__visual, .ff-brand-intro__visual img, .ff-brand-intro__skip {
+  .ff-brand-intro, .ff-brand-intro__word, .ff-brand-intro__skip {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+
+/* Separate homepage hero animation — starts only after the full-screen intro ends. */
+.ff-home-brand-reveal {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(390px, 39vw, 590px);
+  padding: 48px 24px;
+  color: #4d3040;
+  text-align: center;
+}
+.ff-home-brand-reveal__title {
+  max-width: 1100px;
+  margin: 0;
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(3.6rem, 10.8vw, 9.4rem);
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.085em;
+  text-wrap: balance;
+  animation: ff-home-title-in 750ms cubic-bezier(.2,.75,.25,1) both;
+}
+.ff-home-brand-reveal__title.is-returning {
+  animation: ff-home-title-return 700ms cubic-bezier(.2,.75,.25,1) both;
+}
+.ff-home-brand-reveal__logo {
+  display: block;
+  width: min(54vw, 390px);
+  max-height: 430px;
+  object-fit: contain;
+}
+.ff-home-brand-reveal__logo.is-fading-in {
+  animation: ff-home-logo-in 700ms cubic-bezier(.2,.7,.2,1) both;
+}
+.ff-home-brand-reveal__logo.is-fading-out {
+  animation: ff-home-logo-out 700ms cubic-bezier(.4,0,.7,.3) both;
+}
+@keyframes ff-home-title-in {
+  from { opacity: 0; transform: translateY(28px) scale(.97); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes ff-home-title-return {
+  from { opacity: 0; transform: translateY(-12px) scale(.985); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes ff-home-logo-in {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ff-home-logo-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.045); }
+}
+@media (max-width: 600px) {
+  .ff-home-brand-reveal {
+    min-height: 430px;
+    padding: 36px 18px;
+  }
+  .ff-home-brand-reveal__title {
+    font-size: clamp(3rem, 13.5vw, 5.5rem);
+    letter-spacing: -.075em;
+  }
+  .ff-home-brand-reveal__logo {
+    width: min(74vw, 330px);
+    max-height: 340px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-home-brand-reveal__title,
+  .ff-home-brand-reveal__logo {
+    animation: none !important;
   }
 }
