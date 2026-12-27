@@ -43,7 +43,7 @@ export default function GlobalSiteHeader() {
 
   const closeMenu = () => { setMenuOpen(false); setDiscoverOpen(false); };
   const bagCount = bagLoaded ? bag.length : 0;
-  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/account")) return null;
 
   return (
     <header className={`ff-global-header ${menuOpen ? "is-menu-open" : ""}`}>
@@ -70,7 +70,6 @@ export default function GlobalSiteHeader() {
           )}
         </div>
         <a href="/contact-us/" onClick={closeMenu}>Contact</a>
-        <a className="ff-global-mobile-account" href="/account/" onClick={closeMenu}>{signedIn ? "My account" : "Account"} <span>↗</span></a>
       </nav>
 
       <div className="ff-global-actions">

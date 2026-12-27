@@ -4242,7 +4242,7 @@
   }
   .ff-global-brand{width:84px}.ff-global-brand img{max-height:47px}
   .ff-global-actions{gap:9px}
-  .ff-global-account{display:none}
+  .ff-global-account{display:inline-flex;align-items:center;min-height:38px;padding:0 4px;font-size:8px}
   .ff-global-icon-link{gap:3px}
   .ff-global-icon-link svg{width:17px;height:17px}
   .ff-global-shop-link{display:none}
@@ -4266,4 +4266,228 @@
 @keyframes ff-global-mobile-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){
   .ff-global-header,.ff-global-header *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+
+/* Customer account experience — blush, apricot and soft glass surfaces. */
+.ff-account-page{
+  --account-ink:#4d3b45;--account-muted:#887681;--account-rose:#b77e96;--account-line:#eedde4;
+  min-height:100vh;padding:0 clamp(18px,6vw,96px) 28px;color:var(--account-ink);
+  background:radial-gradient(ellipse at 6% 8%,#f9dce5 0,transparent 35%),
+    radial-gradient(ellipse at 95% 65%,#f7dfce 0,transparent 38%),
+    linear-gradient(145deg,#fffaf9 0%,#fff4f1 55%,#fff8f2 100%);
+}
+.ff-account-page a{color:inherit;text-decoration:none}
+.ff-account-page button,.ff-account-page input{font:inherit}
+.ff-account-topline,.ff-account-dashboard-top{
+  min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  border-bottom:1px solid #e9d7dfaa;
+}
+.ff-account-wordmark{font:600 17px/1 'DM Sans',Arial,sans-serif;letter-spacing:.13em}
+.ff-account-wordmark span{color:#c58da2}
+.ff-account-back,.ff-account-dashboard-top button{font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.ff-account-back span{margin-left:8px;color:var(--account-rose)}
+.ff-account-eyebrow{margin:0;color:#ad7b91;font-size:9px;letter-spacing:.19em;font-weight:600}
+.ff-account-auth-layout{
+  width:min(1160px,100%);min-height:calc(100vh - 150px);margin:0 auto;padding:clamp(45px,7vw,94px) 0;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,.82fr);align-items:center;gap:clamp(45px,8vw,125px);
+}
+.ff-account-welcome{max-width:570px}
+.ff-account-welcome h1{margin:22px 0 20px;font:400 clamp(48px,6.5vw,82px)/.99 'Playfair Display',Georgia,serif;letter-spacing:-.055em}
+.ff-account-welcome h1 em,.ff-account-auth-heading h2 em,.ff-account-dashboard-intro h1 em{color:#b77e96;font-weight:400}
+.ff-account-welcome>p:not(.ff-account-eyebrow){max-width:465px;color:#806e79;font:15px/1.9 'Playfair Display',Georgia,serif}
+.ff-account-benefits{display:grid;gap:22px;margin:48px 0 40px}
+.ff-account-benefits>span{display:grid;grid-template-columns:38px 1fr;column-gap:13px;align-items:center}
+.ff-account-benefits i{grid-row:span 2;width:34px;height:34px;display:grid;place-items:center;border:1px solid #e6cbd7;border-radius:50%;color:#ad7b91;font:italic 12px 'Playfair Display',Georgia,serif}
+.ff-account-benefits b{font-size:12px;font-weight:500}
+.ff-account-benefits small{margin-top:4px;color:#927f89;font-size:10px}
+.ff-account-cloud-note{color:#b18b9c;font-size:8px;letter-spacing:.2em}
+.ff-account-auth-card{
+  padding:clamp(27px,4vw,48px);border:1px solid #fff;border-radius:28px;
+  background:rgba(255,255,255,.76);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 24px 70px rgba(126,83,103,.11),inset 0 1px 0 #fff;
+}
+.ff-account-auth-heading h2{margin:13px 0 10px;font:400 clamp(30px,3.4vw,43px)/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.035em}
+.ff-account-auth-heading>p:last-child{margin:0;color:#897782;font-size:11px;line-height:1.8}
+.ff-account-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:28px 0 22px;border-radius:999px;background:#f9edf1}
+.ff-account-auth-tabs button{min-height:42px;border:0;border-radius:999px;background:transparent;color:#8b7480;font-size:10px;cursor:pointer}
+.ff-account-auth-tabs button.active{background:#fff;color:#594550;box-shadow:0 3px 12px #8b617414}
+.ff-account-form{display:grid;gap:17px;margin-top:22px}
+.ff-account-form label{display:grid;gap:8px;color:#927a87;font-size:9px;letter-spacing:.12em}
+.ff-account-form label small{display:inline;color:#b38a9d;font-size:8px}
+.ff-account-form input{
+  width:100%;min-height:49px;padding:12px 15px;border:1px solid #eadbe2;border-radius:12px;
+  outline:none;background:#fff;color:#4b3a44;font-size:13px;letter-spacing:0;transition:border-color .2s,box-shadow .2s;
+}
+.ff-account-form input:focus{border-color:#c38da4;box-shadow:0 0 0 3px #eacbd833}
+.ff-account-form input[readonly]{background:#faf5f7;color:#8c7b84}
+.ff-account-primary,.ff-account-secondary{
+  min-height:49px;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:0 19px;border:0;border-radius:999px;background:#594650;color:#fff!important;
+  font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;
+  transition:transform .22s,background .22s,box-shadow .22s;
+}
+.ff-account-primary:hover,.ff-account-secondary:hover{transform:translateY(-2px);background:#a8788e;box-shadow:0 10px 24px #8f64751f}
+.ff-account-primary:disabled,.ff-account-secondary:disabled{opacity:.6;cursor:wait;transform:none}
+.ff-account-primary span{font-size:15px}
+.ff-account-forgot{justify-self:end;color:#a36f87!important;font-size:10px;text-decoration:underline!important;text-underline-offset:3px}
+.ff-account-guest{margin:21px 0 0;text-align:center;color:#907e88;font-size:10px}
+.ff-account-guest a{color:#a36f87;text-decoration:underline;text-underline-offset:3px}
+.ff-account-auth-footer{display:flex;justify-content:space-between;gap:15px;padding-top:19px;border-top:1px solid #e9d7dfaa;color:#a28291;font-size:8px;letter-spacing:.14em}
+.ff-account-message,.ff-account-error{margin:18px 0 0;padding:12px 14px;border-radius:12px;font-size:11px;line-height:1.7}
+.ff-account-message{background:#edf5ed;color:#526d54}
+.ff-account-error{background:#fff0ef;color:#a34c4c}
+.ff-account-loading{min-height:75vh;display:grid;place-content:center;text-align:center;gap:13px}
+.ff-account-mark{color:#b77e96;font:italic 32px 'Playfair Display',Georgia,serif}
+.ff-account-loading p{color:#897782;font-size:11px}
+.ff-account-dashboard{padding-bottom:25px}
+.ff-account-dashboard-top>div{display:flex;align-items:center;gap:24px}
+.ff-account-signed-in{color:#a08290;font-size:8px;letter-spacing:.12em}
+.ff-account-signed-in b{margin-left:6px;color:#604b57;font-size:9px;font-weight:500;letter-spacing:0;text-transform:none}
+.ff-account-dashboard-top button{padding:10px 14px;border:1px solid #e5ced9;border-radius:999px;background:#fff8fb;color:#765a69;cursor:pointer}
+.ff-account-dashboard-intro{
+  width:min(1320px,100%);margin:0 auto;padding:clamp(42px,6vw,78px) 0 45px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:25px;
+}
+.ff-account-dashboard-intro h1{margin:13px 0 10px;font:400 clamp(37px,5vw,61px)/1.05 'Playfair Display',Georgia,serif;letter-spacing:-.045em}
+.ff-account-dashboard-intro>div>p:last-child{margin:0;color:#897782;font:14px/1.8 'Playfair Display',Georgia,serif}
+.ff-account-shop-button{display:inline-flex;align-items:center;gap:22px;min-height:47px;padding:0 19px;border:1px solid #e3cbd6;border-radius:999px;background:#fff9fb;color:#765a69!important;font-size:9px;letter-spacing:.08em;white-space:nowrap;transition:transform .2s,background .2s}
+.ff-account-shop-button:hover{transform:translateY(-2px);background:#f8e8ef}
+.ff-account-dashboard-layout{width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(25px,4vw,58px);align-items:start}
+.ff-account-sidebar{position:sticky;top:28px;padding:25px 18px;border:1px solid #fff;border-radius:22px;background:#ffffff9c;box-shadow:0 15px 45px #8b61740d}
+.ff-account-sidebar>p{padding:0 10px 16px}
+.ff-account-sidebar nav{display:grid;gap:5px}
+.ff-account-sidebar nav button{min-height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#755e6a;text-align:left;font-size:11px;cursor:pointer;transition:background .2s,color .2s}
+.ff-account-sidebar nav button i{font-style:normal;opacity:0;transition:opacity .2s}
+.ff-account-sidebar nav button:hover,.ff-account-sidebar nav button.active{background:#f8e9ef;color:#875c72}
+.ff-account-sidebar nav button.active i,.ff-account-sidebar nav button:hover i{opacity:1}
+.ff-account-sidebar-note{margin:38px 8px 4px;padding:20px 13px;border-radius:15px;background:linear-gradient(140deg,#f8e5eb,#f8e8dd)}
+.ff-account-sidebar-note span{color:#b17e95;font:italic 25px 'Playfair Display',Georgia,serif}
+.ff-account-sidebar-note p{margin:8px 0 0;color:#866d79;font:italic 13px 'Playfair Display',Georgia,serif}
+.ff-account-content{min-width:0;padding:29px;border:1px solid #fff;border-radius:24px;background:#ffffffb8;box-shadow:0 18px 55px #8b61740d}
+.ff-account-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;padding-bottom:22px;border-bottom:1px solid #efdee5}
+.ff-account-section-heading h2{margin:9px 0 0;font:400 34px/1 'Playfair Display',Georgia,serif}
+.ff-account-section-heading h2 em{color:#b77e96;font-weight:400}
+.ff-account-section-heading>span{color:#a17e8e;font-size:9px;letter-spacing:.12em}
+.ff-account-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:24px 0}
+.ff-account-stat-grid article{min-height:123px;padding:19px;border:1px solid #f0dfe6;border-radius:17px;background:linear-gradient(145deg,#fffafd,#fff8f4)}
+.ff-account-stat-grid article>span{display:block;color:#a17e8e;font-size:8px;letter-spacing:.14em}
+.ff-account-stat-grid strong{display:block;margin:9px 0 4px;color:#594550;font:400 34px/1 'Playfair Display',Georgia,serif}
+.ff-account-stat-grid small{color:#927f89;font-size:9px}
+.ff-account-overview-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(210px,.8fr);gap:15px}
+.ff-account-subpanel{min-width:0;padding:20px;border:1px solid #f0dfe6;border-radius:17px;background:#fffdfd}
+.ff-account-subheading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.ff-account-subheading h3,.ff-account-profile-preview h3{margin:0;font:400 21px 'Playfair Display',Georgia,serif}
+.ff-account-subheading button,.ff-account-profile-preview button{padding:0;border:0;background:none;color:#a36f87;font-size:9px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ff-account-order-list{display:grid}
+.ff-account-order-list article{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:13px;padding:13px 0;border-top:1px solid #f2e7eb;font-size:10px}
+.ff-account-order-list article>div{display:grid;gap:5px;min-width:0}
+.ff-account-order-list article b{font-weight:600}
+.ff-account-order-list small{color:#9a8791;font-size:9px}
+.ff-account-order-list article>strong{font-size:10px;white-space:nowrap}
+.ff-account-status{color:#986b81;font-size:9px}
+.ff-account-profile-preview{background:linear-gradient(145deg,#fff8fb,#fff7f1)}
+.ff-account-profile-preview .ff-account-eyebrow{margin-bottom:12px}
+.ff-account-profile-preview h3{overflow-wrap:anywhere}
+.ff-account-profile-preview>p:not(.ff-account-eyebrow){color:#8e7c86;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+.ff-account-profile-preview button{margin-top:6px}
+.ff-account-empty-copy,.ff-account-spend-note{color:#907e88;font-size:10px;line-height:1.8}
+.ff-account-spend-note{margin:20px 0 0}
+.ff-account-spend-note strong{color:#6d5361;font-weight:600}
+.ff-account-full-orders{display:grid;gap:14px;padding-top:22px}
+.ff-account-order-card{padding:20px;border:1px solid #efdee5;border-radius:17px;background:#fffdfd}
+.ff-account-order-card>header{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.ff-account-order-card>header>div>span{color:#a17e8e;font-size:8px;letter-spacing:.14em}
+.ff-account-order-card h3{margin:5px 0;font:400 22px 'Playfair Display',Georgia,serif}
+.ff-account-order-card header small{color:#95838d;font-size:9px}
+.ff-account-order-card header>strong{font-size:13px}
+.ff-account-order-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0;padding:14px 0;border-top:1px solid #f0e4e9;border-bottom:1px solid #f0e4e9}
+.ff-account-order-meta span{display:grid;gap:6px;color:#a17e8e;font-size:8px;letter-spacing:.1em}
+.ff-account-order-meta b{color:#65505b;font-size:10px;font-weight:500;letter-spacing:0}
+.ff-account-order-items{display:grid;gap:9px}
+.ff-account-order-items>div{display:flex;justify-content:space-between;gap:12px;color:#75616d;font-size:10px}
+.ff-account-order-items small{color:#9a8791}
+.ff-account-order-items b{font-weight:500;white-space:nowrap}
+.ff-account-empty{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px;text-align:center}
+.ff-account-empty>span{color:#c18da4;font:italic 35px 'Playfair Display',Georgia,serif}
+.ff-account-empty h3{margin:13px 0 8px;font:400 27px 'Playfair Display',Georgia,serif}
+.ff-account-empty p{max-width:450px;color:#907e88;font-size:11px;line-height:1.8}
+.ff-account-empty>a{margin:12px 0;color:#a36f87;font-size:10px;text-decoration:underline;text-underline-offset:4px}
+.ff-account-empty>small{margin-top:8px;color:#a08e97;font-size:9px}
+.ff-account-saved-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;padding-top:22px}
+.ff-account-saved-grid article{min-width:0;overflow:hidden;border:1px solid #f0dfe6;border-radius:16px;background:#fff}
+.ff-account-saved-image{display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;background:#fff}
+.ff-account-saved-image img{width:100%;height:100%;object-fit:contain;transition:transform .35s}
+.ff-account-saved-grid article:hover .ff-account-saved-image img{transform:scale(1.035)}
+.ff-account-saved-image>span{color:#c18da4;font:italic 26px 'Playfair Display',Georgia,serif}
+.ff-account-saved-info{display:grid;gap:6px;padding:13px}
+.ff-account-saved-info p{margin:0;color:#a17e8e;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.ff-account-saved-info h3{margin:0;font:400 16px/1.25 'Playfair Display',Georgia,serif}
+.ff-account-saved-info>span{color:#93818b;font-size:9px}
+.ff-account-saved-info>strong{font-size:11px}
+.ff-account-saved-info>div{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.ff-account-saved-info>div a,.ff-account-saved-info>div button{padding:0;border:0;background:none;color:#a36f87;font-size:8px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ff-account-saved-note{color:#9b7889;font-size:10px;line-height:1.7}
+.ff-account-form-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:28px;padding:25px 0;border-bottom:1px solid #efdee5}
+.ff-account-form-panel>div h3{margin:9px 0;font:400 25px 'Playfair Display',Georgia,serif}
+.ff-account-form-panel>div>p:last-child{color:#907e88;font-size:10px;line-height:1.8}
+.ff-account-form-panel .ff-account-form{margin:0}
+.ff-account-form-panel .ff-account-primary{justify-self:start;min-width:190px}
+.ff-account-password-panel{border-bottom:0}
+.ff-account-secondary{justify-self:start;min-height:43px}
+.ff-account-dashboard-footer{width:min(1320px,100%);margin:35px auto 0;padding-top:20px;border-top:1px solid #e9d7dfaa;display:flex;justify-content:space-between;gap:15px;color:#987d8b;font-size:8px;letter-spacing:.1em}
+.ff-account-dashboard-footer a:hover{color:#a36f87}
+@media(max-width:900px){
+  .ff-account-auth-layout{grid-template-columns:1fr minmax(320px,.9fr);gap:30px}
+  .ff-account-dashboard-layout{grid-template-columns:190px minmax(0,1fr);gap:20px}
+  .ff-account-content{padding:22px}
+  .ff-account-overview-grid{grid-template-columns:1fr}
+  .ff-account-saved-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .ff-account-page{padding-inline:15px}
+  .ff-account-topline,.ff-account-dashboard-top{min-height:69px}
+  .ff-account-wordmark{font-size:14px}
+  .ff-account-auth-layout{min-height:auto;grid-template-columns:1fr;gap:27px;padding:48px 0 35px}
+  .ff-account-welcome h1{font-size:clamp(47px,13vw,68px)}
+  .ff-account-benefits{gap:15px;margin:29px 0}
+  .ff-account-auth-card{padding:25px 20px;border-radius:22px}
+  .ff-account-auth-footer{font-size:7px;letter-spacing:.08em}
+  .ff-account-dashboard-top>div{gap:9px}
+  .ff-account-signed-in{display:none}
+  .ff-account-dashboard-intro{align-items:flex-start;flex-direction:column;padding:38px 0 28px}
+  .ff-account-dashboard-intro h1{font-size:clamp(36px,10vw,48px)}
+  .ff-account-dashboard-layout{grid-template-columns:1fr;gap:14px}
+  .ff-account-sidebar{position:static;padding:13px;border-radius:17px}
+  .ff-account-sidebar>p{padding:0 8px 10px}
+  .ff-account-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ff-account-sidebar nav button{min-height:43px;font-size:10px}
+  .ff-account-sidebar-note{display:none}
+  .ff-account-content{padding:18px 14px;border-radius:18px}
+  .ff-account-section-heading h2{font-size:29px}
+  .ff-account-stat-grid{gap:7px;margin:17px 0}
+  .ff-account-stat-grid article{min-height:104px;padding:12px 9px;border-radius:13px}
+  .ff-account-stat-grid article>span{font-size:7px;letter-spacing:.08em}
+  .ff-account-stat-grid strong{font-size:28px}
+  .ff-account-stat-grid small{font-size:8px}
+  .ff-account-order-list article{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .ff-account-order-list article>strong{grid-column:2;grid-row:1}
+  .ff-account-order-list article>span{grid-column:1/-1}
+  .ff-account-order-meta{grid-template-columns:1fr 1fr}
+  .ff-account-saved-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ff-account-saved-info{padding:10px}
+  .ff-account-saved-info h3{font-size:14px}
+  .ff-account-form-panel{grid-template-columns:1fr;gap:8px;padding:21px 0}
+  .ff-account-dashboard-footer{flex-wrap:wrap;font-size:7px;line-height:1.7}
+  .ff-account-dashboard-footer span{order:3;width:100%}
+}
+@media(max-width:380px){
+  .ff-account-page{padding-inline:11px}
+  .ff-account-auth-card{padding:22px 15px}
+  .ff-account-stat-grid article{padding:10px 7px}
+  .ff-account-stat-grid article>span{font-size:6px}
+  .ff-account-saved-info>div{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .ff-account-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
