@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import "./storefront-redesign.css";
+import "./mobile-responsive.css";
 import CloudCompanion from "@/components/CloudCompanion";
 
 const siteUrl = "https://fateandfound.github.io";

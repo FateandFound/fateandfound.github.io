@@ -1,0 +1,965 @@
+/* Site-wide mobile layout corrections.
+   Loaded after the existing storefront and dashboard styles so these rules
+   resolve accumulated responsive overrides without changing page content. */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body,
+  main,
+  section,
+  header,
+  footer,
+  nav,
+  article,
+  aside,
+  form {
+    min-width: 0;
+  }
+
+  img,
+  video,
+  iframe,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  a,
+  label,
+  small,
+  strong,
+  span {
+    overflow-wrap: anywhere;
+  }
+
+  .site-shell {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .site-shell .ff-site-header {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 7px;
+    padding-inline: max(14px, env(safe-area-inset-left));
+  }
+
+  .site-shell .ff-brand-link {
+    width: 70px;
+    flex-basis: 70px;
+    min-width: 0;
+  }
+
+  .site-shell .ff-header-actions {
+    min-width: 0;
+    justify-content: flex-end;
+  }
+
+  .site-shell .ff-saved-link,
+  .site-shell .ff-bag-link {
+    min-width: 38px;
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+
+  .site-shell .ff-menu-toggle {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-shell .ff-primary-nav {
+    min-width: 0;
+  }
+
+  .site-shell .ff-discover-dropdown,
+  .site-shell .ff-discover-links {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .site-shell .ff-discover-links a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .site-shell .ff-home-hero-campaign.ff-home-logo-hero {
+    width: 100%;
+    min-height: 0;
+    gap: 20px;
+    padding: 42px 6% 28px;
+  }
+
+  .site-shell .ff-home-logo-title {
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .site-shell .ff-home-logo-title img {
+    display: block;
+    width: min(78vw, 390px);
+    max-width: 100%;
+    max-height: none;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  .site-shell .ff-home-logo-hero .ff-cloud-wordmark-kicker {
+    max-width: 100%;
+    margin-bottom: 14px;
+    font-size: clamp(7px, 2vw, 9px);
+    line-height: 1.7;
+    letter-spacing: .16em;
+  }
+
+  .site-shell .ff-home-logo-hero .ff-cloud-wordmark-tagline {
+    font-size: clamp(17px, 5vw, 21px);
+  }
+
+  .site-shell .ff-home-logo-hero .ff-home-campaign-foot {
+    width: 100%;
+    max-width: 460px;
+    gap: 5px 9px;
+    font-size: 6px;
+    line-height: 1.8;
+    letter-spacing: .1em;
+  }
+
+  .site-shell .shop-section,
+  .site-shell .section-wrap {
+    padding-inline: 5%;
+  }
+
+  .site-shell .section-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .site-shell .shop-tools {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .site-shell .search-box {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .site-shell .sort-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .site-shell .sort-box select {
+    min-width: 0;
+    max-width: 65%;
+  }
+
+  .site-shell .mobile-filter-toggle {
+    width: 100%;
+    min-height: 46px;
+    justify-content: space-between;
+  }
+
+  .site-shell .shop-filters.mobile-open {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .site-shell .shop-filters label,
+  .site-shell .shop-filters select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .site-shell .category-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .site-shell .product-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 10px;
+  }
+
+  .site-shell .product-card,
+  .site-shell .product-info,
+  .site-shell .product-info > div {
+    min-width: 0;
+  }
+
+  .site-shell .product-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    min-height: 0;
+  }
+
+  .site-shell .product-info {
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .site-shell .product-info h3 {
+    font-size: clamp(13px, 3.8vw, 16px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .site-shell .product-info p,
+  .site-shell .product-description,
+  .site-shell .product-condition-note {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .site-shell .product-info strong {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+
+  .site-shell .add-button,
+  .site-shell .mobile-load-more,
+  .site-shell .desktop-load-more {
+    min-height: 44px;
+  }
+
+  .site-shell .homepage-video-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .site-shell .homepage-video-card,
+  .site-shell .homepage-video-frame {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .site-shell .homepage-video-frame {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .site-shell .homepage-video-frame iframe,
+  .site-shell .homepage-video-frame video {
+    width: 100%;
+    height: 100%;
+  }
+
+  .site-shell .founder-home-intro {
+    padding: 48px 6% !important;
+  }
+
+  .site-shell .founder-home-inner {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 26px !important;
+  }
+
+  .site-shell .founder-home-photo-wrap,
+  .site-shell .founder-home-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .site-shell .founder-home-photo {
+    width: min(100%, 340px);
+    margin-inline: auto;
+  }
+
+  .site-shell .founder-home-copy h2 {
+    font-size: clamp(34px, 9vw, 48px);
+    line-height: 1.08;
+  }
+
+  .site-shell .swap-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-shell .swap-location {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .site-shell .swap-location .button,
+  .site-shell .swap-map-actions,
+  .site-shell .swap-map-links {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .site-shell .swap-map-frame {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .site-shell .contact-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .site-shell .contact-form,
+  .site-shell .contact-form label {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .site-shell .footer-main {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  .site-shell .footer-nav,
+  .site-shell .footer-social {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-shell .footer-legal {
+    flex-wrap: wrap;
+    line-height: 1.7;
+  }
+
+  .site-shell .drawer {
+    width: min(100%, 430px);
+    max-width: 100vw;
+    padding: 48px 20px max(24px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .site-shell .product-modal-backdrop {
+    align-items: flex-start;
+    justify-content: center;
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .site-shell .product-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 16px);
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  .site-shell .product-modal-gallery,
+  .site-shell .product-modal-copy {
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .site-shell .product-modal-gallery .product-modal-image {
+    width: 100%;
+    height: min(48dvh, 360px);
+    min-height: 220px;
+  }
+
+  .site-shell .product-modal-copy h2 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .site-shell .toast {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+    text-align: center;
+  }
+
+  .story-page-v2 .story-v2-header {
+    gap: 12px;
+    padding-inline: 5% !important;
+  }
+
+  .story-page-v2 .story-v2-brand {
+    min-width: 0;
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+
+  .story-page-v2 .story-v2-back {
+    flex: 0 0 auto;
+    max-width: 45%;
+    font-size: 7px;
+    text-align: right;
+  }
+
+  .story-page-v2 .story-v2-index {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .story-page-v2 .story-v2-index a {
+    flex: 0 0 auto;
+  }
+
+  .story-page-v2 .story-v2-chapter,
+  .story-page-v2 .story-v2-chapter.is-founder-chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story-page-v2 .story-v2-chapter.is-founder-chapter .story-v2-chapter-aside,
+  .story-page-v2 .story-v2-chapter.is-founder-chapter .story-v2-chapter-content {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .story-page-v2 .story-v2-chapter-aside {
+    min-height: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .story-page-v2 .story-v2-chapter-label {
+    writing-mode: initial;
+  }
+
+  .shopping-bag-page,
+  .guides-page,
+  .style-archive-page,
+  .customer-account-page,
+  .policy-page,
+  .returns-page,
+  .partnerships-page,
+  .partnership-enquiry-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .bag-page-header,
+  .guides-page-header,
+  .archive-public-header,
+  .archive-public-footer,
+  .policy-header,
+  .partnerships-header,
+  .partnerships-footer,
+  .partnership-enquiry-header,
+  .partnership-enquiry-footer {
+    gap: 12px;
+    padding-inline: 5%;
+    flex-wrap: wrap;
+  }
+
+  .bag-page-header nav,
+  .partnerships-header nav {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .bag-page-wrap,
+  .guides-page-content,
+  .partnerships-content {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 5%;
+  }
+
+  .bag-page-layout,
+  .returns-content,
+  .partnership-enquiry-layout {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .bag-page-items,
+  .bag-page-summary,
+  .bag-page-checkout,
+  .returns-form,
+  .partnership-enquiry-form {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .bag-page-item {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .bag-page-item > * {
+    min-width: 0;
+  }
+
+  .bag-page-item-price {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .bag-page-suggestion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .bag-page-suggestion {
+    min-width: 0;
+  }
+
+  .bag-page-summary-row {
+    gap: 12px;
+  }
+
+  .bag-page-summary-row > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .returns-hero {
+    padding: 48px 6%;
+  }
+
+  .returns-hero h1,
+  .policy-hero h1,
+  .guides-page-content h1,
+  .archive-public-hero h1,
+  .partnerships-hero h1,
+  .partnership-enquiry-hero h1 {
+    font-size: clamp(38px, 10vw, 54px);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .returns-content {
+    padding: 32px 5%;
+  }
+
+  .returns-form {
+    padding: 20px 16px;
+  }
+
+  .guides-page-content {
+    padding-top: 42px;
+    padding-bottom: 60px;
+  }
+
+  .guide-panel {
+    min-width: 0;
+    padding: 20px 16px;
+  }
+
+  .guide-measure-grid,
+  .guide-link-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .condition-grade-list article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .policy-page {
+    padding-inline: 5%;
+  }
+
+  .policy-hero {
+    padding-top: 48px;
+  }
+
+  .policy-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .policy-index a {
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .policy-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .policy-section {
+    padding-block: 28px;
+  }
+
+  .archive-public-hero {
+    padding: 54px 6% 42px;
+  }
+
+  .archive-public-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+    padding: 34px 5%;
+  }
+
+  .archive-look-card,
+  .archive-look-copy {
+    min-width: 0;
+  }
+
+  .archive-look-cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .archive-look-copy h2 {
+    font-size: clamp(17px, 5vw, 22px);
+    overflow-wrap: anywhere;
+  }
+
+  .archive-modal-backdrop {
+    padding: max(10px, env(safe-area-inset-top)) 8px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .archive-modal {
+    width: 100%;
+    max-width: 100%;
+    padding: 48px 16px 22px;
+  }
+
+  .archive-modal h2 {
+    font-size: clamp(27px, 8vw, 36px);
+  }
+
+  .archive-modal-media,
+  .archive-shop-look > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-shop-look a > span {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .partnerships-hero {
+    min-height: 0;
+    padding: 68px 7% 62px;
+  }
+
+  .partnerships-grid,
+  .partnership-logo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .partnerships-content {
+    padding-top: 54px;
+    padding-bottom: 60px;
+  }
+
+  .partnerships-card,
+  .partnerships-cta {
+    min-width: 0;
+    padding: 22px 18px;
+  }
+
+  .partnerships-cta {
+    margin-block: 48px;
+  }
+
+  .partnership-enquiry-hero {
+    padding: 48px 6% 30px;
+  }
+
+  .partnership-enquiry-layout {
+    padding: 18px 5% 58px;
+  }
+
+  .partnership-enquiry-aside {
+    position: static;
+    min-width: 0;
+  }
+
+  .partnership-enquiry-form {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .partnership-enquiry-form .enquiry-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .partnership-enquiry-form input,
+  .partnership-enquiry-form select,
+  .partnership-enquiry-form textarea {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .partnership-enquiry-footer {
+    justify-content: flex-start;
+  }
+
+  .customer-account-page {
+    padding-inline: 12px;
+  }
+
+  .customer-account-page .customer-account-panel,
+  .customer-account-page form {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .admin-shared-shell {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .admin-shared-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .admin-shared-content .admin-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-inline: 14px !important;
+  }
+
+  .admin-shared-content .admin-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .admin-shared-content .admin-heading h1,
+  .admin-shared-content .admin-heading h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shared-content .admin-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-shared-content .admin-product {
+    grid-template-columns: 58px minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .admin-shared-content .admin-product-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shared-content .admin-product > button {
+    justify-self: start;
+  }
+
+  .admin-shared-content table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-shared-content pre,
+  .admin-shared-content code {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shared-content .admin-buttons {
+    gap: 8px;
+  }
+
+  .admin-shared-content .admin-buttons > * {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .admin-shared-sidebar {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ff-cloud-companion-trigger {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .ff-cloud-message {
+    right: 10px;
+    bottom: max(78px, calc(env(safe-area-inset-bottom) + 72px));
+    left: 10px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-shell .ff-site-header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 5px;
+    padding-inline: 10px;
+  }
+
+  .site-shell .ff-brand-link {
+    width: 62px;
+    flex-basis: 62px;
+  }
+
+  .site-shell .ff-saved-link,
+  .site-shell .ff-bag-link {
+    min-width: 34px;
+    padding-inline: 6px;
+  }
+
+  .site-shell .ff-menu-toggle {
+    width: 37px;
+    height: 37px;
+  }
+
+  .site-shell .product-grid {
+    gap: 16px 8px;
+  }
+
+  .site-shell .product-info {
+    gap: 4px;
+  }
+
+  .site-shell .product-info strong {
+    font-size: 9px;
+  }
+
+  .archive-public-grid,
+  .bag-page-suggestion-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-look-cover {
+    aspect-ratio: 4 / 3;
+  }
+
+  .policy-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Header action icons: use consistent vector geometry on every viewport. */
+.site-shell .ff-header-actions .ff-saved-link,
+.site-shell .ff-header-actions .ff-bag-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.site-shell .ff-header-actions .ff-header-icon {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-shell .ff-header-actions .ff-heart-icon {
+  stroke-width: 1.7;
+}
+
+@media (max-width: 760px) {
+  .site-shell .ff-header-actions {
+    gap: 6px;
+  }
+
+  .site-shell .ff-header-actions .ff-saved-link,
+  .site-shell .ff-header-actions .ff-bag-link {
+    min-height: 38px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 7px;
+    letter-spacing: .06em;
+  }
+
+  .site-shell .ff-header-actions .ff-header-icon {
+    flex-basis: 17px;
+    width: 17px;
+    height: 17px;
+  }
+
+  .site-shell .ff-header-actions .ff-action-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 50%;
+    font-size: 8px;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-shell .ff-header-actions .ff-saved-link,
+  .site-shell .ff-header-actions .ff-bag-link {
+    padding-inline: 6px;
+    gap: 3px;
+  }
+
+  .site-shell .ff-header-actions .ff-header-icon {
+    flex-basis: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .site-shell .ff-header-actions .ff-action-label {
+    font-size: 6px;
+  }
+}
