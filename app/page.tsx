@@ -5,7 +5,6 @@ import { supabase } from "@/lib/supabase";
 import { getAutomaticTheme } from "@/lib/seasonal-themes";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import CloudMascot from "@/components/CloudMascot";
-import HomepageBrandReveal from "@/components/HomepageBrandReveal";
 import { useShoppingBag } from "@/lib/use-shopping-bag";
 
 type Product = { id: string; name: string; category: string; price: number; size: string; brand: string; colour?: string | null; material?: string | null; pattern?: string | null; condition: string; description: string; images: string[]; image?: string; tags?: string[]; search_keywords?: string[]; is_featured?: boolean; status: "available" | "reserved" | "sold" };
@@ -353,7 +352,10 @@ export default function Home() {
     </header>
 
     <section className="ff-home-hero ff-home-hero-editorial ff-home-hero-campaign ff-home-logo-hero" aria-labelledby="ff-home-hero-title">
-      <HomepageBrandReveal />
+      <div className="ff-home-brand-static">
+        <img src="/logo.svg" alt="Fate &amp; Found logo" />
+        <h1 id="ff-home-hero-title">Fate &amp; Found Online</h1>
+      </div>
     </section>
 
     <section className="shop-section section-wrap" id="shop">
