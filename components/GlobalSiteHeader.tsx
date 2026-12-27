@@ -7,6 +7,7 @@ import { useShoppingBag } from "@/lib/use-shopping-bag";
 
 export default function GlobalSiteHeader() {
   const pathname = usePathname();
+  const isHomepage = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [discoverOpen, setDiscoverOpen] = useState(false);
   const [productRail, setProductRail] = useState(false);
@@ -83,10 +84,12 @@ export default function GlobalSiteHeader() {
   if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/account")) return null;
 
   return (
-    <header className={`ff-global-header ${menuOpen ? "is-menu-open" : ""}${productRail ? " is-product-rail" : ""}${productRailReturning ? " is-product-rail-returning" : ""}`}>
-      <a className="ff-global-brand" href="/" aria-label="Fate & Found home">
-        <img src="/logo.svg" alt="Fate & Found" />
-      </a>
+    <header className={`ff-global-header ${isHomepage ? "is-homepage " : ""}${menuOpen ? "is-menu-open " : ""}${productRail ? "is-product-rail " : ""}${productRailReturning ? "is-product-rail-returning" : ""}`}>
+      {!isHomepage && (
+        <a className="ff-global-brand" href="/" aria-label="Fate & Found home">
+          <img src="/logo.svg" alt="Fate & Found" />
+        </a>
+      )}
 
       <nav className={`ff-global-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
         <a href="/#shop" onClick={closeMenu}>The Shop</a>
