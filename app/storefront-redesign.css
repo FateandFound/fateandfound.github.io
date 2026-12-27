@@ -4607,3 +4607,28 @@
   .site-shell .faq-list details p{padding:0 18px 17px 54px!important;font-size:11px!important;line-height:1.8!important}
 }
 @media(prefers-reduced-motion:reduce){.site-shell .faq-list details p{animation:none!important}}
+
+
+/* Keep product detail vertically centred with equal breathing room above and below. */
+.site-shell.product-open .product-modal-backdrop{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  padding-top:clamp(18px,3.5vh,36px)!important;padding-bottom:clamp(18px,3.5vh,36px)!important;
+}
+.site-shell.product-open .product-modal{
+  max-height:calc(100dvh - clamp(36px,7vh,72px))!important;margin-block:auto!important;flex:0 1 auto;
+}
+@media(max-width:760px){
+  .site-shell.product-open .product-modal-backdrop{padding-top:12px!important;padding-bottom:12px!important}
+  .site-shell.product-open .product-modal{max-height:calc(100dvh - 24px)!important}
+}
+
+/* Discover opens on pointer hover and keyboard focus; retain tap/click for touch screens. */
+.ff-global-discover{padding-bottom:8px;margin-bottom:-8px}
+.ff-global-dropdown{top:calc(100% + 7px)}
+.ff-global-discover:focus-within .ff-global-dropdown{display:block}
+@media(hover:hover) and (pointer:fine){
+  .ff-global-discover:hover .ff-global-dropdown{display:block}
+  .ff-global-discover:hover>button{color:#a86f89}
+  .ff-global-discover:hover>button:after{right:0}
+}
+@media(max-width:760px){.ff-global-discover{padding-bottom:0;margin-bottom:0}.ff-global-dropdown{top:auto}}

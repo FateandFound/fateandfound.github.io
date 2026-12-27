@@ -91,7 +91,7 @@ export default function GlobalSiteHeader() {
       <nav className={`ff-global-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
         <a href="/#shop" onClick={closeMenu}>The Shop</a>
         <a href="/#swap" onClick={closeMenu}>Swap Shop</a>
-        <div className="ff-global-discover">
+        <div className="ff-global-discover" onMouseEnter={() => setDiscoverOpen(true)} onMouseLeave={() => setDiscoverOpen(false)} onFocus={() => setDiscoverOpen(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDiscoverOpen(false); }}>
           <button type="button" aria-expanded={discoverOpen} onClick={() => setDiscoverOpen(value => !value)}>
             Discover <span aria-hidden="true">⌄</span>
           </button>
