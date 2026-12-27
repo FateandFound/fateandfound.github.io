@@ -1,0 +1,82 @@
+/* Full-screen Fate & Found opening sequence. */
+.ff-brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #050505;
+  color: #fff;
+  opacity: 1;
+  visibility: visible;
+  transition: background-color 900ms cubic-bezier(.2,.7,.2,1), opacity 850ms ease, visibility 850ms ease;
+  isolation: isolate;
+}
+.ff-brand-intro.is-pink {
+  background: #f2c7d3;
+  color: #4d3040;
+}
+.ff-brand-intro.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ff-brand-intro__word {
+  padding: 0 24px;
+  color: inherit;
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(3.5rem, 10vw, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.075em;
+  text-align: center;
+  animation: ff-brand-word-in 520ms cubic-bezier(.2,.75,.25,1) both;
+}
+.ff-brand-intro__skip {
+  position: absolute;
+  right: max(26px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  min-width: 88px;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 10px/1 'DM Sans', Arial, sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  opacity: .72;
+  cursor: pointer;
+  transition: opacity 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.ff-brand-intro__skip:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.12);
+}
+.ff-brand-intro__skip:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@keyframes ff-brand-word-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  .ff-brand-intro__word {
+    font-size: clamp(3.2rem, 16vw, 6rem);
+    letter-spacing: -.07em;
+  }
+  .ff-brand-intro__skip {
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-brand-intro, .ff-brand-intro__word, .ff-brand-intro__skip {
+    animation: none !important;
+    transition: none !important;
+  }
+}
