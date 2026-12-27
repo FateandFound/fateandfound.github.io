@@ -1180,3 +1180,37 @@ body {
     transition: none !important;
   }
 }
+
+
+/* Final homepage founder-introduction refinement: larger laptop portrait,
+   with a distinct, softer typeface for the owner's own written message. */
+@media (min-width: 901px) {
+  .founder-home-inner {
+    max-width: 1280px;
+    grid-template-columns: minmax(390px, 1.04fr) minmax(0, .96fr);
+    gap: clamp(48px, 6vw, 88px);
+  }
+  .founder-home-photo-wrap {
+    max-width: 510px;
+    justify-self: stretch;
+  }
+  .founder-home-photo {
+    aspect-ratio: 4 / 5;
+    height: auto;
+    min-height: 500px;
+    max-height: 650px;
+  }
+}
+.founder-home-message {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(15px, 1.18vw, 17px);
+  line-height: 1.95;
+  letter-spacing: .005em;
+  color: #705b63;
+}
+@media (max-width: 900px) {
+  .founder-home-message {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
