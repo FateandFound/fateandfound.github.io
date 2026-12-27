@@ -3555,3 +3555,101 @@
   .site-shell .faq-list details,.site-shell .faq-list summary:after{transition:none!important}
   .site-shell .faq-list details:hover{transform:none}
 }
+
+
+/* FAQ layout refinement — balanced header and two-column question grid. */
+.site-shell .faq-section{
+  display:block;
+  width:min(100%,1440px);
+  margin:clamp(30px,5vw,68px) auto!important;
+  padding:clamp(42px,6vw,78px) clamp(22px,6vw,88px)!important;
+  border:1px solid rgba(231,205,215,.72);
+  border-radius:clamp(26px,3vw,38px);
+  box-shadow:0 18px 52px rgba(105,69,84,.055);
+}
+.site-shell .faq-heading{
+  position:relative;
+  top:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"eyebrow count" "title count" "intro count";
+  align-items:center;
+  column-gap:28px;
+  max-width:none;
+  padding:0;
+  margin:0 0 clamp(26px,3vw,38px);
+}
+.site-shell .faq-heading .eyebrow{grid-area:eyebrow;margin:0 0 10px}
+.site-shell .faq-heading h2{
+  grid-area:title;
+  max-width:700px;
+  margin:0 0 12px;
+  font-size:clamp(40px,4.6vw,62px);
+}
+.site-shell .faq-intro{
+  grid-area:intro;
+  max-width:590px;
+  margin:0;
+  font-size:13px;
+}
+.site-shell .faq-count{
+  grid-area:count;
+  justify-self:end;
+  align-self:center;
+  white-space:nowrap;
+}
+.site-shell .faq-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:12px;
+}
+.site-shell .faq-list details{
+  min-width:0;
+  border-radius:17px!important;
+}
+.site-shell .faq-list summary{
+  min-height:78px;
+  padding:17px 56px 17px 62px!important;
+  font-size:14px;
+  line-height:1.45;
+}
+.site-shell .faq-list summary:before{left:20px}
+.site-shell .faq-list summary:after{right:16px}
+.site-shell .faq-list details p{
+  max-width:none;
+  padding:2px 24px 22px 62px!important;
+  font-size:12px!important;
+}
+@media(max-width:760px){
+  .site-shell .faq-section{
+    width:calc(100% - 24px);
+    margin:22px auto!important;
+    padding:30px 17px 23px!important;
+    border-radius:24px;
+  }
+  .site-shell .faq-heading{
+    grid-template-columns:1fr;
+    grid-template-areas:"eyebrow" "title" "intro" "count";
+    gap:0;
+    margin-bottom:22px;
+  }
+  .site-shell .faq-heading .eyebrow{margin-bottom:9px}
+  .site-shell .faq-heading h2{font-size:clamp(38px,10vw,49px);margin-bottom:10px}
+  .site-shell .faq-intro{max-width:440px;margin:0 0 15px;font-size:12px;line-height:1.75}
+  .site-shell .faq-count{justify-self:start;padding:9px 12px;font-size:7px}
+  .site-shell .faq-list{grid-template-columns:1fr;gap:8px}
+  .site-shell .faq-list details{border-radius:15px!important}
+  .site-shell .faq-list summary{min-height:60px;padding:14px 49px 14px 54px!important;font-size:12px}
+  .site-shell .faq-list summary:before{left:16px;font-size:13px}
+  .site-shell .faq-list summary:after{right:13px;width:26px;height:26px}
+  .site-shell .faq-list details p{padding:0 18px 17px 54px!important;font-size:11px!important;line-height:1.8!important}
+}
+@media(min-width:761px) and (max-width:1050px){
+  .site-shell .faq-section{padding:42px 34px!important}
+  .site-shell .faq-heading h2{font-size:clamp(40px,5vw,54px)}
+  .site-shell .faq-list summary{font-size:13px;padding-right:48px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-shell .faq-list details,.site-shell .faq-list summary:after{transition:none!important}
+  .site-shell .faq-list details:hover{transform:none}
+}
