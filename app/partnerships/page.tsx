@@ -17,7 +17,7 @@ export default function PartnershipsPage() {
         <a className="partnership-wordmark" href="/">FATE &amp; FOUND</a>
         <nav aria-label="Partnership page navigation">
           <a href="/">Visit the shop</a>
-          <a href="/#contact">General enquiries</a>
+          <a href="/contact-us/">General enquiries</a>
         </nav>
       </header>
 

@@ -3724,3 +3724,85 @@
   .site-shell .ff-editorial-footer a{transition:none!important}
   .site-shell .ff-editorial-footer a:hover{transform:none}
 }
+
+
+/* Dedicated editorial contact page */
+.ff-contact-page{min-height:100vh;background:#fffafc;color:#51414a;font-family:'DM Sans',sans-serif;overflow:hidden}
+.ff-contact-header{min-height:92px;padding:14px clamp(22px,6vw,92px);display:flex;align-items:center;justify-content:space-between;gap:28px;background:#fffdfd;border-bottom:1px solid #f0e2e8}
+.ff-contact-brand{display:block;width:112px;flex:0 0 112px}
+.ff-contact-brand img{display:block;width:100%;height:auto}
+.ff-contact-header nav{display:flex;align-items:center;gap:clamp(18px,3vw,42px)}
+.ff-contact-header nav a,.ff-contact-header-link{color:#735c67;font-size:9px;letter-spacing:.13em;text-transform:uppercase;transition:color .2s ease}
+.ff-contact-header nav a:hover,.ff-contact-header-link:hover{color:#b47791}
+.ff-contact-header-link{padding:13px 17px;border:1px solid #e8d3de;border-radius:999px;background:#fff8fb}
+.ff-contact-header-link span{margin-left:10px}
+.ff-contact-hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:linear-gradient(116deg,#fff7fa 0%,#f7e6ed 53%,#f5e0d7 100%);position:relative;isolation:isolate}
+.ff-contact-hero-copy{align-self:center;padding:90px clamp(28px,8vw,125px) 90px clamp(28px,10vw,150px);max-width:760px}
+.ff-contact-eyebrow{margin:0 0 19px;color:#a7778d;font-size:8px;font-weight:700;letter-spacing:.2em;line-height:1.7}
+.ff-contact-hero h1,.ff-contact-message-aside h2{margin:0;color:#4d3c46;font:400 clamp(52px,6vw,82px)/.99 'Playfair Display',Georgia,serif;letter-spacing:-.055em}
+.ff-contact-hero h1 em,.ff-contact-section-heading h2 em,.ff-contact-message-aside h2 em,.ff-contact-form-heading h2 em,.ff-contact-faq h2 em{color:#b47d96;font-weight:400}
+.ff-contact-hero-copy>p:not(.ff-contact-eyebrow){max-width:470px;margin:25px 0 30px;color:#806f78;font:15px/1.9 'Playfair Display',Georgia,serif}
+.ff-contact-primary{display:inline-flex;align-items:center;gap:30px;min-height:48px;padding:0 22px;border-radius:999px;background:#55434d;color:#fff;font-size:8px;letter-spacing:.16em;transition:transform .25s ease,background .25s ease}
+.ff-contact-primary:hover{transform:translateY(-3px);background:#76596a}
+.ff-contact-hero-art{min-height:480px;position:relative;display:grid;place-items:center;overflow:hidden}
+.ff-contact-orbit{position:absolute;left:50%;top:50%;border:1px solid #fff9;border-radius:50%;transform:translate(-50%,-50%);width:min(39vw,470px);aspect-ratio:1}
+.ff-contact-orbit-two{width:min(48vw,570px);border-color:#fff7}
+.ff-contact-art-card{position:relative;z-index:1;width:min(58%,330px);aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;border:1px solid #fff;background:linear-gradient(150deg,#f9edf1,#f0d8e0 55%,#eacfc7);box-shadow:0 25px 65px #8b64751c;transform:rotate(3deg);animation:ff-contact-float 7s ease-in-out infinite}
+.ff-contact-art-card>span{font:400 clamp(54px,7vw,90px)/1 'Playfair Display',Georgia,serif;color:#765565;letter-spacing:-.08em}
+.ff-contact-art-card i{color:#fff;font-size:25px;font-style:normal}
+.ff-contact-art-card small{color:#896b78;font-size:7px;letter-spacing:.2em}
+.ff-contact-art-note{position:absolute;right:7%;bottom:12%;color:#947584;font-size:7px;letter-spacing:.17em}
+@keyframes ff-contact-float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.ff-contact-route-section{padding:clamp(68px,8vw,110px) clamp(22px,8vw,120px);background:#fffdfd}
+.ff-contact-section-heading{text-align:center;max-width:660px;margin:0 auto 42px}
+.ff-contact-section-heading h2,.ff-contact-form-heading h2,.ff-contact-faq h2{margin:0;color:#4d3c46;font:400 clamp(36px,4.5vw,55px)/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.04em}
+.ff-contact-section-heading>p:last-child,.ff-contact-form-heading>p:last-child{color:#8b7a82;font-size:12px;line-height:1.8}
+.ff-contact-route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1260px;margin:0 auto}
+.ff-contact-route-grid>a{min-height:235px;display:flex;flex-direction:column;align-items:flex-start;padding:25px 23px;border:1px solid #f0dfe7;border-radius:18px;background:linear-gradient(145deg,#fffafb,#fff5f7);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.ff-contact-route-grid>a:hover{transform:translateY(-5px);border-color:#dfbdcc;box-shadow:0 18px 42px #8b647510}
+.ff-contact-route-grid>a>span{color:#bd8ca1;font:italic 22px 'Playfair Display',Georgia,serif}
+.ff-contact-route-grid h3{margin:22px 0 8px;color:#57434f;font:400 21px 'Playfair Display',Georgia,serif}
+.ff-contact-route-grid p{margin:0 0 22px;color:#86757e;font-size:10px;line-height:1.8}
+.ff-contact-route-grid b{margin-top:auto;color:#9c6d82;font-size:7px;letter-spacing:.14em}
+.ff-contact-message-section{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:clamp(35px,7vw,100px);padding:clamp(68px,8vw,110px) clamp(22px,10vw,150px);background:linear-gradient(125deg,#f9eaf0 0%,#f7e7e5 60%,#f3ddd2 100%)}
+.ff-contact-message-aside{align-self:start;position:sticky;top:35px}
+.ff-contact-message-aside h2{font-size:clamp(42px,5vw,64px)}
+.ff-contact-message-aside>p:not(.ff-contact-eyebrow){max-width:380px;color:#806f78;font:14px/1.9 'Playfair Display',Georgia,serif;margin:23px 0 30px}
+.ff-contact-aside-detail{display:flex;align-items:center;gap:15px;padding:14px 0;border-top:1px solid #e7cfd9}
+.ff-contact-aside-detail span{color:#b57d94;font:italic 18px 'Playfair Display',Georgia,serif}
+.ff-contact-aside-detail p{margin:0;color:#786771;font-size:10px;line-height:1.6}
+.ff-contact-socials{display:flex;gap:10px;margin-top:25px}
+.ff-contact-socials a{padding:10px 14px;border:1px solid #dfc1cf;border-radius:999px;color:#735565;font-size:9px;transition:background .2s ease}
+.ff-contact-socials a:hover{background:#fff8fb}
+.ff-contact-form{display:grid;gap:19px;padding:clamp(25px,4vw,48px);border:1px solid #f0e0e7;border-radius:22px;background:#fffdfd;box-shadow:0 20px 55px #875e7010}
+.ff-contact-form-heading{margin-bottom:5px}
+.ff-contact-form-heading h2{font-size:clamp(34px,4vw,48px)}
+.ff-contact-form>label,.ff-contact-form-row label{display:grid;gap:9px;color:#927787;font-size:8px;font-weight:700;letter-spacing:.14em}
+.ff-contact-form input,.ff-contact-form select,.ff-contact-form textarea{width:100%;min-height:48px;padding:13px 14px;border:1px solid #eadde3;border-radius:10px;outline:none;background:#fffafd;color:#51414a;font-size:12px;letter-spacing:0;transition:border-color .2s ease,box-shadow .2s ease}
+.ff-contact-form textarea{resize:vertical;min-height:145px;line-height:1.7}
+.ff-contact-form input:focus,.ff-contact-form select:focus,.ff-contact-form textarea:focus{border-color:#c895aa;box-shadow:0 0 0 3px #f5e6ed}
+.ff-contact-form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.ff-contact-submit{justify-self:start;display:inline-flex;align-items:center;gap:30px;min-height:49px;padding:0 22px;border:0;border-radius:999px;background:#55434d;color:#fff;font-size:8px;letter-spacing:.15em;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.ff-contact-submit:hover{transform:translateY(-2px);background:#76596a}
+.ff-contact-submit:disabled{opacity:.6;cursor:wait}
+.ff-contact-success,.ff-contact-error{margin:0;padding:13px 15px;border-radius:10px;font-size:11px;line-height:1.7}
+.ff-contact-success{background:#edf6ee;color:#42654a}
+.ff-contact-error{background:#fff0f1;color:#99515c}
+.ff-contact-privacy{margin:0;color:#a08d96;font-size:9px;line-height:1.7}
+.ff-contact-faq{padding:clamp(65px,8vw,100px) clamp(22px,12vw,180px);background:#fffdfd}
+.ff-contact-faq>.ff-contact-eyebrow,.ff-contact-faq>h2{text-align:center}
+.ff-contact-faq>h2{max-width:650px;margin:0 auto 35px}
+.ff-contact-faq>div{max-width:850px;margin:0 auto;border-top:1px solid #efdee6}
+.ff-contact-faq details{padding:19px 4px;border-bottom:1px solid #efdee6}
+.ff-contact-faq summary{color:#57434f;font:400 18px 'Playfair Display',Georgia,serif;cursor:pointer;list-style:none}
+.ff-contact-faq summary::-webkit-details-marker{display:none}
+.ff-contact-faq details p{color:#85747d;font-size:11px;line-height:1.9}
+.ff-contact-faq details>a{color:#a66f88;font-size:10px}
+.ff-contact-footer{min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px clamp(22px,6vw,90px);background:linear-gradient(100deg,#f4e1e9,#f5e6e1);color:#806571}
+.ff-contact-footer>a:first-child{font:400 22px 'Playfair Display',Georgia,serif;letter-spacing:.05em}
+.ff-contact-footer>a:first-child i{color:#b47d96;font-style:normal}
+.ff-contact-footer>span,.ff-contact-footer>a:last-child{font-size:7px;letter-spacing:.15em}
+.ff-contact-footer>a:last-child:hover{color:#ae718d}
+@media(max-width:900px){.ff-contact-hero{min-height:500px}.ff-contact-route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ff-contact-message-section{padding-left:6%;padding-right:6%;gap:35px}}
+@media(max-width:650px){.ff-contact-header{min-height:75px;padding:12px 18px;gap:12px}.ff-contact-brand{width:86px;flex-basis:86px}.ff-contact-header nav{display:none}.ff-contact-header-link{font-size:7px;padding:11px 12px}.ff-contact-hero{grid-template-columns:1fr;min-height:0}.ff-contact-hero-copy{padding:70px 25px 25px}.ff-contact-hero h1{font-size:clamp(49px,13vw,70px)}.ff-contact-hero-art{min-height:300px}.ff-contact-art-card{width:180px}.ff-contact-orbit{width:270px}.ff-contact-orbit-two{width:330px}.ff-contact-art-note{bottom:7%;font-size:6px}.ff-contact-route-section{padding:65px 20px}.ff-contact-section-heading{margin-bottom:28px}.ff-contact-route-grid{gap:10px}.ff-contact-route-grid>a{min-height:220px;padding:19px 16px;border-radius:15px}.ff-contact-route-grid h3{font-size:18px;margin-top:17px}.ff-contact-route-grid p{font-size:9px}.ff-contact-message-section{grid-template-columns:1fr;padding:62px 19px;gap:30px}.ff-contact-message-aside{position:static}.ff-contact-message-aside h2{font-size:50px}.ff-contact-form{padding:23px 18px;border-radius:17px;gap:16px}.ff-contact-form-row{grid-template-columns:1fr;gap:16px}.ff-contact-faq{padding:62px 21px}.ff-contact-faq summary{font-size:16px}.ff-contact-footer{flex-wrap:wrap;min-height:100px;padding:22px 20px}.ff-contact-footer>span{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){.ff-contact-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
