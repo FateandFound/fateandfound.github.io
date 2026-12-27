@@ -160,3 +160,16 @@
     animation: none !important;
   }
 }
+
+/* The homepage reveal is the sole brand mark on the opening screen. */
+.ff-global-header.is-homepage {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ff-global-header.is-homepage .ff-global-nav {
+  justify-content: flex-start;
+}
+@media (max-width: 900px) {
+  .ff-global-header.is-homepage {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}
