@@ -70,7 +70,6 @@ export default function GlobalSiteHeader() {
           )}
         </div>
         <a href="/contact-us/" onClick={closeMenu}>Contact</a>
-        <a className="ff-global-mobile-account" href="/account/" onClick={closeMenu}>{signedIn ? "My account" : "Account"} <span>↗</span></a>
       </nav>
 
       <div className="ff-global-actions">
