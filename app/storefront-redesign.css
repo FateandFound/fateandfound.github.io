@@ -2471,3 +2471,215 @@
     background:linear-gradient(130deg,#fff5f5 0%,#fff0e7 100%)!important;
   }
 }
+
+
+/* Homepage guides, FAQ controls and compact animated newsletter finish. */
+.guides-section.section-wrap {
+  width: min( calc(100% - 48px), 1280px );
+  margin: 42px auto 30px;
+  padding: clamp(38px, 5vw, 66px);
+  border-radius: 28px;
+  background: linear-gradient(125deg, #f8e5eb 0%, #f9eee9 48%, #f7e1d4 100%) !important;
+  box-shadow: 0 18px 48px rgba(117, 76, 87, .07);
+}
+.guides-section .eyebrow { margin-bottom: 14px; }
+.guides-section h2 { margin-bottom: 14px; }
+.guides-section .guides-intro {
+  max-width: 620px;
+  margin: 0;
+  color: #806a70;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.guides-section .guide-link-grid {
+  gap: 16px;
+  margin-top: 25px;
+}
+.guides-section .guide-link-grid a {
+  min-height: 112px;
+  align-content: center;
+  gap: 10px;
+  padding: 22px 24px;
+  border: 1px solid rgba(190, 133, 151, .18);
+  border-radius: 17px;
+  background: rgba(255, 251, 249, .88);
+  box-shadow: 0 7px 22px rgba(117, 76, 87, .045);
+  transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.guides-section .guide-link-grid a:hover {
+  transform: translateY(-4px);
+  background: #fffdfb;
+  box-shadow: 0 14px 28px rgba(117, 76, 87, .10);
+}
+.guides-section .guide-link-grid strong { font-size: 21px; color: #58434b; }
+.guides-section .guide-link-grid span { font-size: 10px; line-height: 1.6; color: #8b727a; }
+
+/* Keep the FAQ area open and unboxed; each question is the rounded control. */
+.faq-section.section-wrap {
+  padding-top: clamp(54px, 6vw, 78px);
+  padding-bottom: clamp(48px, 5vw, 68px);
+}
+.faq-section h2 { margin-bottom: 25px; }
+.faq-section .faq-list {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+  margin-top: 0;
+}
+.faq-section .faq-list details,
+.faq-section .faq-list details:last-child {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.faq-section .faq-list summary {
+  position: relative;
+  display: block;
+  padding: 15px 52px 15px 20px;
+  border: 1px solid #efd9dc;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #fff8f8 0%, #fff8f1 100%);
+  color: #624b55;
+  font: 16px/1.35 'Playfair Display', serif;
+  transition: border-color .25s ease, background .25s ease, color .25s ease;
+}
+.faq-section .faq-list summary::-webkit-details-marker { display: none; }
+.faq-section .faq-list summary:after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 19px;
+  float: none;
+  transform: translateY(-50%);
+  color: #bd8297;
+  font: 20px/1 'DM Sans', sans-serif;
+}
+.faq-section .faq-list details[open] summary {
+  border-color: #dba9b8;
+  background: linear-gradient(105deg, #f8e4eb 0%, #fae9df 100%);
+  color: #513b45;
+}
+.faq-section .faq-list details[open] summary:after {
+  content: "−";
+  color: #ad7189;
+}
+.faq-section .faq-list details p {
+  max-width: 760px;
+  margin: 12px 20px 15px;
+  color: #79676d;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+/* Newsletter sits as the final compact homepage section, directly above footer. */
+.newsletter-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(42px, 5vw, 62px) 22px clamp(44px, 5vw, 64px) !important;
+  background: linear-gradient(115deg, #f5dce6, #f8e7e2, #f7dfd0, #f5dce6) !important;
+  background-size: 260% 260% !important;
+  animation: ffNewsletterOmbre 18s ease-in-out infinite;
+}
+.newsletter-section:before,
+.newsletter-section:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+}
+.newsletter-section:before {
+  top: -210px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(255,255,255,.62), transparent 70%);
+  animation: ffNewsletterFloat 13s ease-in-out infinite alternate;
+}
+.newsletter-section:after {
+  right: -100px;
+  bottom: -240px;
+  background: radial-gradient(circle, rgba(232,164,132,.32), transparent 70%);
+  animation: ffNewsletterFloat 16s ease-in-out infinite alternate-reverse;
+}
+.newsletter-section .eyebrow { margin-bottom: 10px; color: #966d7d; }
+.newsletter-section h2 {
+  font-size: clamp(38px, 4.5vw, 56px) !important;
+  line-height: 1.02;
+}
+.newsletter-section h2 em { color: #bd7894; }
+.newsletter-section > p:not(.eyebrow) {
+  max-width: 590px;
+  margin: 12px auto 17px !important;
+  color: #755e68;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.newsletter-signup-form {
+  width: min(100%, 510px);
+  margin: 17px auto 0 !important;
+  gap: 10px !important;
+}
+.newsletter-email-label { gap: 6px; font-size: 8px; letter-spacing: .14em; color: #876b75; }
+.newsletter-email-label input {
+  min-height: 43px;
+  padding: 10px 15px;
+  border: 1px solid rgba(174, 124, 143, .34);
+  border-radius: 999px;
+  background: rgba(255, 252, 250, .86);
+  font-size: 12px;
+}
+.newsletter-consent { gap: 8px; font-size: 10px; line-height: 1.5; color: #765f68; }
+.newsletter-signup-form .button {
+  justify-self: center;
+  min-height: 42px;
+  padding: 12px 22px;
+  border: 1px solid #b87d93;
+  border-radius: 999px;
+  background: #a96f86;
+  color: #fff;
+  transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.newsletter-signup-form .button:hover {
+  transform: translateY(-2px);
+  background: #8f6077;
+  box-shadow: 0 8px 20px rgba(123, 74, 96, .18);
+}
+.newsletter-form-message { margin: 2px 0 0; }
+
+@keyframes ffNewsletterOmbre {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes ffNewsletterFloat {
+  from { transform: translate3d(-12px, 0, 0) scale(.94); }
+  to { transform: translate3d(24px, 20px, 0) scale(1.08); }
+}
+@media (max-width: 700px) {
+  .guides-section.section-wrap {
+    width: calc(100% - 30px);
+    margin: 28px auto 20px;
+    padding: 30px 22px;
+    border-radius: 22px;
+  }
+  .guides-section .guide-link-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 19px; }
+  .guides-section .guide-link-grid a { min-height: 88px; padding: 18px 19px; border-radius: 15px; }
+  .faq-section.section-wrap { padding-top: 44px; padding-bottom: 42px; }
+  .faq-section .faq-list { gap: 9px; }
+  .faq-section .faq-list summary { padding: 14px 46px 14px 16px; font-size: 15px; }
+  .faq-section .faq-list summary:after { right: 16px; }
+  .faq-section .faq-list details p { margin: 10px 15px 14px; font-size: 11px; }
+  .newsletter-section { padding: 38px 16px 42px !important; }
+  .newsletter-section h2 { font-size: clamp(36px, 10vw, 45px) !important; }
+  .newsletter-section > p:not(.eyebrow) { max-width: 420px; font-size: 11px; }
+  .newsletter-signup-form { padding: 0 8px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-section,
+  .newsletter-section:before,
+  .newsletter-section:after { animation: none !important; }
+  .guides-section .guide-link-grid a,
+  .newsletter-signup-form .button { transition: none !important; }
+}
