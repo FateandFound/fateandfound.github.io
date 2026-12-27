@@ -13,7 +13,7 @@ export default function MeetTheFounderPage() {
           <span className="story-v2-eyebrow"><b /> THE PERSON &amp; PURPOSE BEHIND FATE &amp; FOUND</span>
           <p className="story-v2-overline">A MORE PERSONAL KIND OF FASHION STORY</p>
           <h1>Every piece<br />has a past.<br /><em>Every story</em><br /><span>has a person.</span></h1>
-          <p className="story-v2-lede">Get to know the person behind Fate &amp; Found, the thinking behind the brand and the story that continues with every new find.</p>
+          <p className="story-v2-lede">Meet Keiana, mum of two girls and the person behind Fate &amp; Found. Discover the personal story and purpose behind a locally sourced, community-minded approach to thrifting.</p>
           <a className="story-v2-hero-link" href="#our-story">READ OUR STORY <span>↓</span></a>
           <div className="story-v2-hero-meta"><span>PERSONAL STYLE</span><i>✳</i><span>SECOND CHANCES</span><i>✳</i><span>REAL STORIES</span></div>
         </div>
@@ -30,9 +30,9 @@ export default function MeetTheFounderPage() {
       <div className="story-v2-marquee" aria-hidden="true"><div>GOOD FINDS <i>✳</i> FRESH STARTS <i>✳</i> REAL STORIES <i>✳</i> FATE &amp; FOUND <i>✳</i> GOOD FINDS <i>✳</i> FRESH STARTS <i>✳</i> REAL STORIES <i>✳</i></div></div>
 
       <section className="story-v2-intro story-v2-reveal" id="our-story">
-        <span className="story-v2-eyebrow">A NOTE FROM THE BRAND</span>
-        <h2>Not just what we wear.<br /><em>It's the story we give it next.</em></h2>
-        <p>Fate &amp; Found is a place for pre-loved pieces to be discovered, enjoyed and given another chapter. This is where the story begins — with the person behind the idea and the purpose that brings it to life.</p>
+        <span className="story-v2-eyebrow">A PERSONAL INTRODUCTION</span>
+        <h2>More than a shop.<br /><em>A story with a person behind it.</em></h2>
+        <p>Hello! My name is Keiana. I am a mum of two beautiful girls and I want to teach them the importance of thrifting. As a woman, I have personally experienced how our bodies change after kids. I have been a size 8 and a size 16; sizes fluctuate, but no matter what size we are, we all have a right to feel our best in our bodies. 💗</p>
         <span className="story-v2-handwritten">Made with a little heart. <i>✳</i></span>
       </section>
 
