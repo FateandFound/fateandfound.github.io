@@ -339,6 +339,7 @@ export default function Home() {
       </nav>
       <div className="header-actions ff-header-actions">
         <a className="header-account-link ff-account-link" href="/account/">{customerSignedIn ? "My account" : "Log in"}</a>
+        <a className="ff-shop-cta" href="#shop">Shop now <span aria-hidden="true">↗</span></a>
         <button className="ff-saved-link" type="button" aria-label={`Open saved items, ${saved.length} saved`} onClick={() => setPanel("saved")}><svg className="ff-header-icon ff-heart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.8a5.4 5.4 0 0 0-7.6 0L12 6l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.4 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span className="ff-action-label">Saved</span><span className="ff-action-count">{saved.length}</span></button>
         <a className="header-bag-link ff-bag-link" href="/bag/" aria-label={`Shopping bag, ${bagCount} items`} aria-live="polite"><svg className="ff-header-icon ff-bag-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span className="ff-action-label">Bag</span><span className="ff-action-count">{bagCount}</span></a>
       </div>
