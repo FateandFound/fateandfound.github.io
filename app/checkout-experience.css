@@ -68,3 +68,39 @@
  .checkout-form-polished .checkout-pay-button {position:relative;min-height:54px}
 }
 @media(prefers-reduced-motion:reduce) {.checkout-progress-track span,.checkout-form-polished input,.checkout-form-polished textarea {transition:none!important}}
+
+/* Mobile product details use the full available viewport.
+   The desktop rail is hidden on phones, so do not reserve its old 86–100px lane. */
+@media (max-width: 760px) {
+  .site-shell.product-open .product-modal-backdrop {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)) !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+  }
+
+  .site-shell.product-open .product-modal {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    min-width: 0 !important;
+    max-height: calc(100dvh - max(16px, env(safe-area-inset-top) + env(safe-area-inset-bottom))) !important;
+    margin: 0 auto !important;
+    flex: 0 1 900px !important;
+    overflow-y: auto !important;
+  }
+
+  .site-shell.product-open .product-modal-gallery,
+  .site-shell.product-open .product-modal-copy {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .site-shell.product-open .product-modal-image {
+    width: 100% !important;
+    height: min(44dvh, 340px) !important;
+    min-height: 210px !important;
+  }
+}
