@@ -4491,3 +4491,26 @@
 @media(prefers-reduced-motion:reduce){
   .ff-account-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Product detail mode: transform the actual global capsule into a floating side rail. */
+.ff-global-header{transition:width .58s cubic-bezier(.22,.75,.25,1),min-height .58s cubic-bezier(.22,.75,.25,1),left .58s cubic-bezier(.22,.75,.25,1),top .58s cubic-bezier(.22,.75,.25,1),margin .58s cubic-bezier(.22,.75,.25,1),padding .58s cubic-bezier(.22,.75,.25,1),border-radius .58s cubic-bezier(.22,.75,.25,1),transform .58s cubic-bezier(.22,.75,.25,1),box-shadow .4s ease,background .4s ease}
+.ff-global-header.is-product-rail{position:fixed;left:18px;top:50%;z-index:10050;width:94px;min-height:0;height:auto;max-height:calc(100dvh - 28px);margin:0;padding:17px 9px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:13px;overflow-y:auto;overflow-x:hidden;transform:translateY(-50%);border:1px solid rgba(201,151,169,.38);border-radius:27px;background:rgba(255,250,248,.96);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:0 18px 55px rgba(76,48,63,.2)}
+.ff-global-header.is-product-rail:hover,.ff-global-header.is-product-rail:focus-within{background:rgba(255,250,248,.98)}
+.ff-global-header.is-product-rail .ff-global-brand{width:58px;flex:0 0 auto;justify-content:center}
+.ff-global-header.is-product-rail .ff-global-brand img{max-height:52px}
+.ff-global-header.is-product-rail .ff-global-nav{width:100%;min-width:0;display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:3px 0}
+.ff-global-header.is-product-rail .ff-global-nav>a,.ff-global-header.is-product-rail .ff-global-discover>button{width:100%;min-height:38px;padding:8px 3px;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;font-size:8px;line-height:1.4;letter-spacing:.055em}
+.ff-global-header.is-product-rail .ff-global-nav>a:after,.ff-global-header.is-product-rail .ff-global-discover>button:after{display:none}
+.ff-global-header.is-product-rail .ff-global-discover{width:100%}
+.ff-global-header.is-product-rail .ff-global-discover>button span{font-size:11px}
+.ff-global-header.is-product-rail .ff-global-dropdown{position:static;width:100%;padding:5px 3px;transform:none;border:0;border-radius:12px;background:#fff4f7;box-shadow:none;animation:none}
+.ff-global-header.is-product-rail .ff-global-dropdown p{display:none}
+.ff-global-header.is-product-rail .ff-global-dropdown a{padding:8px 4px;font-size:8px;line-height:1.35;overflow-wrap:anywhere}
+.ff-global-header.is-product-rail .ff-global-actions{width:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;white-space:normal}
+.ff-global-header.is-product-rail .ff-global-actions>*{width:100%;min-height:34px;padding:7px 3px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:12px;text-align:center;white-space:normal;font-size:7px;line-height:1.3}
+.ff-global-header.is-product-rail .ff-global-icon-link svg{width:15px;height:15px}
+.ff-global-header.is-product-rail .ff-global-icon-link span{min-width:14px;height:14px;font-size:7px}
+.ff-global-header.is-product-rail .ff-global-shop-link{gap:4px}
+.ff-global-header.is-product-rail .ff-global-menu-toggle{display:none}
+@media(max-width:760px){.ff-global-header.is-product-rail{left:6px;top:50%;width:72px;max-height:calc(100dvh - 16px);min-height:0;margin:0;padding:11px 5px;gap:8px;border-radius:21px}.ff-global-header.is-product-rail .ff-global-brand{width:45px}.ff-global-header.is-product-rail .ff-global-brand img{max-height:42px}.ff-global-header.is-product-rail .ff-global-nav{gap:2px}.ff-global-header.is-product-rail .ff-global-nav>a,.ff-global-header.is-product-rail .ff-global-discover>button{min-height:34px;padding:7px 2px;font-size:7px;letter-spacing:.025em}.ff-global-header.is-product-rail .ff-global-actions{gap:4px}.ff-global-header.is-product-rail .ff-global-actions>*{min-height:30px;padding:5px 2px;font-size:6px}}
+@media(prefers-reduced-motion:reduce){.ff-global-header{transition:none!important}}
