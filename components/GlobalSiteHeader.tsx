@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { supabase } from "@/lib/supabase";
 import { useShoppingBag } from "@/lib/use-shopping-bag";
 
 export default function GlobalSiteHeader() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [discoverOpen, setDiscoverOpen] = useState(false);
   const [savedCount, setSavedCount] = useState(0);
@@ -27,22 +30,20 @@ export default function GlobalSiteHeader() {
   }, []);
 
   useEffect(() => {
+    if (!supabase) return;
     let active = true;
-    const checkSession = async () => {
-      try {
-        const response = await fetch("/api/auth/session", { credentials: "same-origin" });
-        if (active && response.ok) {
-          const data = await response.json();
-          setSignedIn(Boolean(data?.user));
-        }
-      } catch { /* Account links remain available when session lookup is unavailable. */ }
-    };
-    void checkSession();
-    return () => { active = false; };
+    supabase.auth.getSession().then(({ data }) => {
+      if (active) setSignedIn(Boolean(data.session));
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (active) setSignedIn(Boolean(session));
+    });
+    return () => { active = false; listener.subscription.unsubscribe(); };
   }, []);
 
   const closeMenu = () => { setMenuOpen(false); setDiscoverOpen(false); };
   const bagCount = bagLoaded ? bag.length : 0;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) return null;
 
   return (
     <header className={`ff-global-header ${menuOpen ? "is-menu-open" : ""}`}>
