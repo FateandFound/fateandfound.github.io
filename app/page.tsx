@@ -319,7 +319,6 @@ export default function Home() {
 
   return <main className="site-shell" data-ff-theme={siteSettings.theme === "auto" ? automaticTheme : siteSettings.theme}>
     {siteSettings.sparkles_enabled && <div className="ff-sparkle-layer" aria-hidden="true"/>}
-    <div className="announcement">PRE-LOVED, RE-LOVED <span>✳</span> A MORE THOUGHTFUL WAY TO FIND YOUR NEXT FAVOURITE</div>
     <header className="site-header ff-site-header">
       <a className="logo-link ff-brand-link" href="/" aria-label="Fate and Found home">
         <img src="/logo.svg" alt="Fate & Found"/>
