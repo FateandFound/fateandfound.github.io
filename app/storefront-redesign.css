@@ -4807,3 +4807,12 @@
 .site-shell .product-zoom-controls button:hover:not(:disabled){transform:translateY(-2px);background:#fff}
 .site-shell .product-zoom-controls button:disabled{opacity:.42;cursor:default}
 @media(prefers-reduced-motion:reduce){.site-shell .product-modal-image .product-modal-photo{transition:none}}
+
+/* Compact social icon links in the Fate & Found blush palette. */
+.site-shell .ff-footer-social{align-items:center;gap:11px}
+.site-shell .ff-footer-social>a,.site-shell .ff-footer-social>.ff-social-coming-soon{position:relative;display:grid;place-items:center;width:42px;height:42px;min-height:42px;padding:0;border:1px solid rgba(170,119,143,.38);border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(250,224,231,.74));color:#a66f87;box-shadow:0 5px 16px rgba(136,87,111,.08);text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.site-shell .ff-footer-social>a:hover{transform:translateY(-3px);border-color:#c28da4;box-shadow:0 8px 20px rgba(136,87,111,.15);background:linear-gradient(145deg,#fff,#f8e0e8)}
+.site-shell .ff-footer-social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.site-shell .ff-footer-social svg .ff-social-dot{fill:currentColor;stroke:none}
+.site-shell .ff-footer-social>.ff-social-coming-soon{cursor:default;opacity:.72}
+.site-shell .ff-footer-social>.ff-social-coming-soon small{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#987181;font-size:6px;font-weight:700;letter-spacing:.1em}
