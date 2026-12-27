@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useShoppingBag } from "@/lib/use-shopping-bag";
@@ -9,6 +9,9 @@ export default function GlobalSiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [discoverOpen, setDiscoverOpen] = useState(false);
+  const [productRail, setProductRail] = useState(false);
+  const [productRailReturning, setProductRailReturning] = useState(false);
+  const railReturnTimer = useRef<number | null>(null);
   const [savedCount, setSavedCount] = useState(0);
   const [signedIn, setSignedIn] = useState(false);
   const { bag, bagLoaded } = useShoppingBag();
@@ -41,12 +44,46 @@ export default function GlobalSiteHeader() {
     return () => { active = false; listener.subscription.unsubscribe(); };
   }, []);
 
+  useEffect(() => {
+    const openRail = () => {
+      if (railReturnTimer.current !== null) window.clearTimeout(railReturnTimer.current);
+      railReturnTimer.current = null;
+      setMenuOpen(false);
+      setDiscoverOpen(false);
+      setProductRailReturning(false);
+      setProductRail(true);
+    };
+    const closeRail = () => {
+      setProductRail(false);
+      setProductRailReturning(true);
+      if (railReturnTimer.current !== null) window.clearTimeout(railReturnTimer.current);
+      railReturnTimer.current = window.setTimeout(() => {
+        setProductRailReturning(false);
+        railReturnTimer.current = null;
+      }, 620);
+    };
+    window.addEventListener("ff:product-view-open", openRail);
+    window.addEventListener("ff:product-view-close", closeRail);
+    return () => {
+      if (railReturnTimer.current !== null) window.clearTimeout(railReturnTimer.current);
+      window.removeEventListener("ff:product-view-open", openRail);
+      window.removeEventListener("ff:product-view-close", closeRail);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (railReturnTimer.current !== null) window.clearTimeout(railReturnTimer.current);
+    railReturnTimer.current = null;
+    setProductRail(false);
+    setProductRailReturning(false);
+  }, [pathname]);
+
   const closeMenu = () => { setMenuOpen(false); setDiscoverOpen(false); };
   const bagCount = bagLoaded ? bag.length : 0;
   if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/account")) return null;
 
   return (
-    <header className={`ff-global-header ${menuOpen ? "is-menu-open" : ""}`}>
+    <header className={`ff-global-header ${menuOpen ? "is-menu-open" : ""}${productRail ? " is-product-rail" : ""}${productRailReturning ? " is-product-rail-returning" : ""}`}>
       <a className="ff-global-brand" href="/" aria-label="Fate & Found home">
         <img src="/logo.svg" alt="Fate & Found" />
       </a>
