@@ -1,0 +1,93 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useShoppingBag } from "@/lib/use-shopping-bag";
+
+export default function GlobalSiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [discoverOpen, setDiscoverOpen] = useState(false);
+  const [savedCount, setSavedCount] = useState(0);
+  const [signedIn, setSignedIn] = useState(false);
+  const { bag, bagLoaded } = useShoppingBag();
+
+  useEffect(() => {
+    const refreshSaved = () => {
+      try {
+        const value: unknown = JSON.parse(localStorage.getItem("ff-saved") || "[]");
+        setSavedCount(Array.isArray(value) ? value.length : 0);
+      } catch { setSavedCount(0); }
+    };
+    refreshSaved();
+    window.addEventListener("storage", refreshSaved);
+    window.addEventListener("ff:saved-updated", refreshSaved);
+    return () => {
+      window.removeEventListener("storage", refreshSaved);
+      window.removeEventListener("ff:saved-updated", refreshSaved);
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const checkSession = async () => {
+      try {
+        const response = await fetch("/api/auth/session", { credentials: "same-origin" });
+        if (active && response.ok) {
+          const data = await response.json();
+          setSignedIn(Boolean(data?.user));
+        }
+      } catch { /* Account links remain available when session lookup is unavailable. */ }
+    };
+    void checkSession();
+    return () => { active = false; };
+  }, []);
+
+  const closeMenu = () => { setMenuOpen(false); setDiscoverOpen(false); };
+  const bagCount = bagLoaded ? bag.length : 0;
+
+  return (
+    <header className={`ff-global-header ${menuOpen ? "is-menu-open" : ""}`}>
+      <a className="ff-global-brand" href="/" aria-label="Fate & Found home">
+        <img src="/logo.svg" alt="Fate & Found" />
+      </a>
+
+      <nav className={`ff-global-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
+        <a href="/#shop" onClick={closeMenu}>The Shop</a>
+        <a href="/#swap" onClick={closeMenu}>Swap Shop</a>
+        <div className="ff-global-discover">
+          <button type="button" aria-expanded={discoverOpen} onClick={() => setDiscoverOpen(value => !value)}>
+            Discover <span aria-hidden="true">⌄</span>
+          </button>
+          {discoverOpen && (
+            <div className="ff-global-dropdown">
+              <p>THE WORLD OF FATE &amp; FOUND</p>
+              <a href="/style-archive/" onClick={closeMenu}>The Lookbook <span>↗</span></a>
+              <a href="/meet-the-founder/" onClick={closeMenu}>Meet the Founder <span>↗</span></a>
+              <a href="/partnerships/" onClick={closeMenu}>Partnerships <span>↗</span></a>
+              <a href="/guides/" onClick={closeMenu}>Shopping Guides <span>↗</span></a>
+              <a href="/policies/" onClick={closeMenu}>Store Policies <span>↗</span></a>
+            </div>
+          )}
+        </div>
+        <a href="/contact-us/" onClick={closeMenu}>Contact</a>
+        <a className="ff-global-mobile-account" href="/account/" onClick={closeMenu}>{signedIn ? "My account" : "Account"} <span>↗</span></a>
+      </nav>
+
+      <div className="ff-global-actions">
+        <a className="ff-global-account" href="/account/">{signedIn ? "My account" : "Account"}</a>
+        <a className="ff-global-icon-link" href="/account/?view=saved" aria-label={`Saved pieces: ${savedCount}`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.4 5.4 0 0 0-7.6 0L12 6l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.4 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg>
+          <span>{savedCount}</span>
+        </a>
+        <a className="ff-global-icon-link" href="/bag/" aria-label={`Shopping bag: ${bagCount} items`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span>{bagCount}</span>
+        </a>
+        <a className="ff-global-shop-link" href="/#shop">Shop now <span>↗</span></a>
+      </div>
+
+      <button className="ff-global-menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}>
+        <span /><span />
+      </button>
+    </header>
+  );
+}
