@@ -47,7 +47,7 @@ export default function BrandIntro() {
     const storageKey = "ff-brand-intro-seen";
     if (window.sessionStorage.getItem(storageKey) === "1") {
       setPhase("hidden");
-      window.dispatchEvent(new Event("ff-brand-intro-finished"));
+      window.setTimeout(() => window.dispatchEvent(new Event("ff-brand-intro-finished")), 0);
       return;
     }
 
@@ -70,7 +70,7 @@ export default function BrandIntro() {
       if (step.duration > 0) timeoutRef.current = window.setTimeout(advance, step.duration);
       else {
         document.body.style.overflow = previousOverflowRef.current;
-        window.dispatchEvent(new Event("ff-brand-intro-finished"));
+        window.setTimeout(() => window.dispatchEvent(new Event("ff-brand-intro-finished")), 0);
       }
     };
 
@@ -89,7 +89,7 @@ export default function BrandIntro() {
     timeoutRef.current = window.setTimeout(() => {
       setPhase("hidden");
       document.body.style.overflow = previousOverflowRef.current;
-      window.dispatchEvent(new Event("ff-brand-intro-finished"));
+      window.setTimeout(() => window.dispatchEvent(new Event("ff-brand-intro-finished")), 0);
     }, 250);
   };
 
