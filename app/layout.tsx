@@ -4,6 +4,7 @@ import "./globals.css";
 import "./storefront-redesign.css";
 import "./mobile-responsive.css";
 import CloudCompanion from "@/components/CloudCompanion";
+import GlobalSiteHeader from "@/components/GlobalSiteHeader";
 
 const siteUrl = "https://fateandfound.github.io";
 const socialProfiles = [
@@ -117,6 +118,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
+        <GlobalSiteHeader />
         {children}
         <CloudCompanion />
         <Script id="metricool-tracker" strategy="afterInteractive">
