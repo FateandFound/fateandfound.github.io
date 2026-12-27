@@ -45,7 +45,6 @@ export default function Home() {
   const [notice, setNotice] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [productModalClosing, setProductModalClosing] = useState(false);
-  const [productNavReturning, setProductNavReturning] = useState(false);
   const [zoomedImageUrl, setZoomedImageUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -302,23 +301,23 @@ export default function Home() {
     setProductModalClosing(false);
     setSelectedProduct(product);
     setGalleryIndex(0);
+    window.dispatchEvent(new Event("ff:product-view-open"));
   };
 
   const closeProductModal = () => {
     if (!selectedProduct || productModalClosing) return;
     setProductModalClosing(true);
-    setProductNavReturning(true);
+    window.dispatchEvent(new Event("ff:product-view-close"));
     window.setTimeout(() => {
       setSelectedProduct(null);
       setProductModalClosing(false);
-      window.setTimeout(() => setProductNavReturning(false), 560);
     }, 320);
   };
 
   const playlistId = siteSettings.youtube_playlist_url.match(/(?:list=)([A-Za-z0-9_-]+)/)?.[1] || "";
   const youtubeId = (url:string) => url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)?.[1] || "";
 
-  return <main className={`site-shell${selectedProduct && !productNavReturning ? " product-open" : ""}${productNavReturning ? " product-nav-returning" : ""}`} data-ff-theme={siteSettings.theme === "auto" ? automaticTheme : siteSettings.theme}>
+  return <main className={`site-shell${selectedProduct ? " product-open" : ""}`} data-ff-theme={siteSettings.theme === "auto" ? automaticTheme : siteSettings.theme}>
     {siteSettings.sparkles_enabled && <div className="ff-sparkle-layer" aria-hidden="true"/>}
     <header className="site-header ff-site-header">
       <a className="logo-link ff-brand-link" href="/" aria-label="Fate and Found home">
