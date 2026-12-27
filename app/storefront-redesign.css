@@ -2683,3 +2683,165 @@
   .guides-section .guide-link-grid a,
   .newsletter-signup-form .button { transition: none !important; }
 }
+
+
+/* Homepage-only founder introduction refresh. Deliberately scoped so the
+   separate Meet the Founder page and its layout remain unchanged. */
+.site-shell .founder-home-intro{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(38px,4.8vw,68px) clamp(24px,6vw,88px);
+  background:
+    radial-gradient(ellipse at 13% 20%,rgba(255,255,255,.72),transparent 38%),
+    linear-gradient(118deg,#f9e6ed 0%,#f6e3e9 52%,#f8e5d9 100%)!important;
+}
+.site-shell .founder-home-inner{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(280px,.82fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(42px,6.2vw,96px);
+  width:min(100%,1280px);
+  margin:0 auto;
+}
+.site-shell .founder-home-photo-wrap{
+  position:relative;
+  width:min(100%,440px);
+  justify-self:center;
+  padding:0 0 18px 18px;
+}
+.site-shell .founder-home-photo-wrap:before{
+  content:"";
+  position:absolute;
+  inset:18px 18px 0 0;
+  border:1px solid rgba(190,128,151,.3);
+  border-radius:3px;
+  transform:translate(-8px,8px);
+  pointer-events:none;
+}
+.site-shell .founder-home-photo{
+  position:relative;
+  width:100%;
+  height:clamp(360px,36vw,500px);
+  aspect-ratio:auto;
+  border-radius:3px!important;
+  overflow:hidden;
+  background:linear-gradient(145deg,#fffaf9,#efdce2);
+  box-shadow:0 22px 52px rgba(103,68,82,.13);
+}
+.site-shell .founder-home-photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 24%;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.site-shell .founder-home-photo-wrap:hover .founder-home-photo img{transform:scale(1.025)}
+.site-shell .founder-home-photo-caption{
+  position:absolute;
+  right:-8px;
+  bottom:0;
+  z-index:1;
+  padding:12px 17px;
+  background:rgba(255,251,249,.96);
+  color:#9b7180;
+  box-shadow:0 8px 24px rgba(103,68,82,.09);
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:.15em;
+}
+.site-shell .founder-home-copy{max-width:650px;min-width:0}
+.site-shell .founder-home-copy>.eyebrow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 17px;
+  color:#a7798b;
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:.19em;
+}
+.site-shell .founder-home-copy>.eyebrow span{color:#d69a7e;font-size:15px}
+.site-shell .founder-home-copy h2{
+  max-width:660px;
+  margin:0 0 18px;
+  color:#493840;
+  font:400 clamp(39px,4.2vw,62px)/1.02 'Playfair Display',Georgia,serif;
+  letter-spacing:-.045em;
+}
+.site-shell .founder-home-copy h2 em{color:#bd7894;font-weight:400}
+.site-shell .founder-home-rule{
+  width:48px;
+  height:1px;
+  margin:0 0 18px;
+  background:linear-gradient(90deg,#c98ca2,#e6b79e);
+}
+.site-shell .founder-home-copy h3{
+  margin:0 0 3px;
+  color:#513d47;
+  font:400 21px/1.25 'Playfair Display',Georgia,serif;
+}
+.site-shell .founder-home-role{
+  margin:0 0 16px;
+  color:#a17d89;
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.site-shell .founder-home-message{
+  max-width:610px;
+  margin:0 0 22px;
+  color:#715e67;
+  font:400 12px/1.85 'DM Sans',Arial,sans-serif;
+  white-space:pre-line;
+}
+.site-shell .founder-home-link{
+  display:inline-flex;
+  align-items:center;
+  gap:22px;
+  min-height:43px;
+  padding:0 17px;
+  border:1px solid rgba(190,128,151,.48);
+  border-radius:999px;
+  color:#93677b;
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.site-shell .founder-home-link span{font-size:16px;transition:transform .25s ease}
+.site-shell .founder-home-link:hover{
+  transform:translateY(-2px);
+  border-color:#c58ba1;
+  background:rgba(255,250,249,.72);
+}
+.site-shell .founder-home-link:hover span{transform:translate(3px,-3px)}
+.site-shell .founder-home-watermark{display:none}
+@media(max-width:850px){
+  .site-shell .founder-home-intro{padding:48px 6%}
+  .site-shell .founder-home-inner{grid-template-columns:minmax(220px,.8fr) minmax(0,1fr);gap:34px}
+  .site-shell .founder-home-photo{height:clamp(300px,48vw,420px)}
+  .site-shell .founder-home-copy h2{font-size:clamp(34px,5vw,46px)}
+}
+@media(max-width:650px){
+  .site-shell .founder-home-intro{padding:42px 7% 48px}
+  .site-shell .founder-home-inner{grid-template-columns:minmax(0,1fr);gap:30px}
+  .site-shell .founder-home-photo-wrap{width:min(82%,350px);padding:0 0 17px 12px}
+  .site-shell .founder-home-photo{height:auto;aspect-ratio:4/5}
+  .site-shell .founder-home-photo-caption{right:-7px;padding:10px 12px;font-size:7px}
+  .site-shell .founder-home-copy{max-width:100%}
+  .site-shell .founder-home-copy>.eyebrow{margin-bottom:13px}
+  .site-shell .founder-home-copy h2{font-size:clamp(38px,10vw,48px);margin-bottom:16px}
+  .site-shell .founder-home-rule{margin-bottom:16px}
+  .site-shell .founder-home-copy h3{font-size:20px}
+  .site-shell .founder-home-message{font-size:12px;line-height:1.8;margin-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-shell .founder-home-photo img,
+  .site-shell .founder-home-link,
+  .site-shell .founder-home-link span{transition:none!important}
+}
