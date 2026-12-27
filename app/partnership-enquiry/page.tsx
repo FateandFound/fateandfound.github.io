@@ -104,7 +104,7 @@ export default function PartnershipEnquiryPage() {
           <div className="enquiry-aside-note"><span>01</span><p>Share the idea. Tell us what you have in mind and who you hope to reach.</p></div>
           <div className="enquiry-aside-note"><span>02</span><p>We’ll review the details and consider whether it’s a good fit.</p></div>
           <div className="enquiry-aside-note"><span>03</span><p>We’ll contact you using the details you provide.</p></div>
-          <a className="enquiry-back-link" href="/#contact">Looking for general enquiries? Contact us ↗</a>
+          <a className="enquiry-back-link" href="/contact-us/">Looking for general enquiries? Contact us ↗</a>
         </aside>
 
         <form className="partnership-enquiry-form" onSubmit={submitEnquiry}>
