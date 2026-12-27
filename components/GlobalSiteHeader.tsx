@@ -11,7 +11,7 @@ export default function GlobalSiteHeader() {
   const [discoverOpen, setDiscoverOpen] = useState(false);
   const [productRail, setProductRail] = useState(false);
   const [productRailReturning, setProductRailReturning] = useState(false);
-  const railReturnTimer = useRef<ReturnType<typeof window.setTimeout> | null>(null);
+  const railReturnTimer = useRef<number | null>(null);
   const [savedCount, setSavedCount] = useState(0);
   const [signedIn, setSignedIn] = useState(false);
   const { bag, bagLoaded } = useShoppingBag();
