@@ -87,8 +87,11 @@
 .ff-home-brand-reveal {
   position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 24px);
   width: 100%;
   min-height: clamp(390px, 39vw, 590px);
   padding: 48px 24px;
@@ -99,7 +102,7 @@
   max-width: 1100px;
   margin: 0;
   font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-  font-size: clamp(3.6rem, 10.8vw, 9.4rem);
+  font-size: clamp(2.8rem, 8vw, 7.2rem);
   font-weight: 700;
   line-height: .94;
   letter-spacing: -.085em;
@@ -113,8 +116,8 @@
 }
 .ff-home-brand-reveal__logo {
   display: block;
-  width: min(54vw, 390px);
-  max-height: 430px;
+  width: clamp(104px, 14vw, 176px);
+  max-height: 176px;
   object-fit: contain;
 }
 .ff-home-brand-reveal__logo.is-fading-in {
@@ -146,12 +149,12 @@
     padding: 36px 18px;
   }
   .ff-home-brand-reveal__title {
-    font-size: clamp(3rem, 13.5vw, 5.5rem);
+    font-size: clamp(2.6rem, 11vw, 4.8rem);
     letter-spacing: -.075em;
   }
   .ff-home-brand-reveal__logo {
-    width: min(74vw, 330px);
-    max-height: 340px;
+    width: clamp(96px, 25vw, 132px);
+    max-height: 132px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
