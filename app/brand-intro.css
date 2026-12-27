@@ -10,8 +10,9 @@
   color: #fff;
   opacity: 1;
   visibility: visible;
-  transition: background-color 900ms cubic-bezier(.2,.7,.2,1), opacity 850ms ease, visibility 850ms ease;
+  transition: background-color 900ms cubic-bezier(.2,.7,.2,1), opacity 850ms cubic-bezier(.22,.61,.36,1), visibility 850ms ease;
   isolation: isolate;
+  will-change: opacity, background-color;
 }
 .ff-brand-intro.is-pink {
   background: #f2c7d3;
@@ -103,7 +104,9 @@
   line-height: .94;
   letter-spacing: -.085em;
   text-wrap: balance;
-  animation: ff-home-title-in 750ms cubic-bezier(.2,.75,.25,1) both;
+  opacity: 0;
+  animation: ff-home-title-in 850ms cubic-bezier(.22,.61,.36,1) both;
+  will-change: opacity, transform;
 }
 .ff-home-brand-reveal__title.is-returning {
   animation: ff-home-title-return 700ms cubic-bezier(.2,.75,.25,1) both;
@@ -115,26 +118,27 @@
   object-fit: contain;
 }
 .ff-home-brand-reveal__logo.is-fading-in {
-  animation: ff-home-logo-in 700ms cubic-bezier(.2,.7,.2,1) both;
+  animation: ff-home-logo-in 700ms cubic-bezier(.22,.61,.36,1) both;
+  will-change: opacity, transform;
 }
 .ff-home-brand-reveal__logo.is-fading-out {
   animation: ff-home-logo-out 700ms cubic-bezier(.4,0,.7,.3) both;
 }
 @keyframes ff-home-title-in {
-  from { opacity: 0; transform: translateY(28px) scale(.97); filter: blur(7px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes ff-home-title-return {
-  from { opacity: 0; transform: translateY(-12px) scale(.985); filter: blur(5px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes ff-home-logo-in {
-  from { opacity: 0; transform: scale(.92); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: translate3d(0, 0, 0) scale(.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes ff-home-logo-out {
-  from { opacity: 1; transform: scale(1); }
-  to { opacity: 0; transform: scale(1.045); }
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 0, 0) scale(1.02); }
 }
 @media (max-width: 600px) {
   .ff-home-brand-reveal {
