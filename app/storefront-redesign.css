@@ -4816,3 +4816,40 @@
 .site-shell .ff-footer-social svg .ff-social-dot{fill:currentColor;stroke:none}
 .site-shell .ff-footer-social>.ff-social-coming-soon{cursor:default;opacity:.72}
 .site-shell .ff-footer-social>.ff-social-coming-soon small{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#987181;font-size:6px;font-weight:700;letter-spacing:.1em}
+
+
+/* Navigation typography refinement: clearer, more confident editorial weight. */
+.ff-global-nav > a,
+.ff-global-discover > button {
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .075em !important;
+  color: #493641 !important;
+  text-shadow: 0 0 .01px currentColor;
+}
+.ff-global-dropdown a {
+  font-weight: 600;
+}
+.ff-global-account {
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+.ff-global-shop-link {
+  font-weight: 700;
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  .ff-global-nav > a,
+  .ff-global-discover > button {
+    font-size: 9px !important;
+    letter-spacing: .055em !important;
+  }
+}
+@media (max-width: 760px) {
+  .ff-global-nav > a,
+  .ff-global-discover > button {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .07em !important;
+  }
+}
