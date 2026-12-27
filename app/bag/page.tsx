@@ -261,26 +261,30 @@ export default function ShoppingBagPage() {
               ))}
             </section>
 
-            <aside className="bag-page-summary">
-              <h2>Order summary</h2>
+            <aside className="bag-page-summary checkout-summary">
+              <div className="checkout-summary-heading"><div><p className="eyebrow">A LITTLE CHECK BEFORE YOU GO</p><h2>Order summary</h2></div><span className="checkout-secure-pill">Secure checkout</span></div>
+              <div className="checkout-mini-items" aria-label="Your selected pieces">{bagProducts.map((product) => <div className="checkout-mini-item" key={product.id}>{product.images[0] ? <img src={product.images[0]} alt="" /> : <span className="checkout-mini-placeholder">F&amp;F</span>}<span><strong>{product.name}</strong><small>{product.category} · Size {product.size}</small></span><b>${product.price.toFixed(2)}</b></div>)}</div>
               <div className="bag-page-summary-row"><span>Subtotal</span><strong>${subtotal.toFixed(2)} NZD</strong></div>
               <div className="bag-page-summary-row"><span>Parcel weight</span><span>{parcelWeight.toLocaleString("en-NZ")}g</span></div><div className="bag-page-summary-row"><span>Shipping</span><strong>{form.fulfilment_method === "pickup" ? "Free · collection" : baseShipping === null ? "Please contact us" : shippingCost === 0 ? "FREE" : `${shippingCost.toFixed(2)} NZD`}</strong></div><div className="bag-page-summary-row"><span>Estimated total</span><strong>${orderTotal.toFixed(2)} NZD</strong></div>
-              <p className="bag-page-summary-note">Shipping is estimated from item weights plus a 150g packaging allowance. Free standard shipping applies to orders of $100 NZD or more. Rural delivery adds a $6.00 surcharge. Parcels over 5kg require a manual quote. Payment is completed securely through Stripe at checkout.</p>
+              <div className="checkout-shipping-progress" aria-live="polite">{subtotal >= shippingSettings.free_shipping_threshold ? <><strong>You've unlocked free standard shipping.</strong><span>Lovely find — delivery is on us.</span></> : <><strong>{Math.max(0, shippingSettings.free_shipping_threshold - subtotal).toFixed(2)} NZD away from free shipping</strong><span>Add another piece to reach the $100 NZD free-shipping threshold.</span><div className="checkout-progress-track"><span style={{width:`${Math.min(100, subtotal / Math.max(1, shippingSettings.free_shipping_threshold) * 100)}%`}} /></div></>}</div>
+              <p className="bag-page-summary-note">Shipping is calculated using item weight plus a 150g packaging allowance. Rural delivery adds $6.00. Parcels over 5kg need a manual quote. Your final payment is completed securely on Stripe.</p>
               {!checkoutOpen ? (
                 <button type="button" className="button dark-button" disabled={bagProducts.length === 0} onClick={() => { setCheckoutError(""); setCheckoutOpen(true); }}>Continue to checkout ↗</button>
               ) : (
-                <form className="bag-page-checkout" onSubmit={submitOrder}>
-                  <p className="eyebrow">YOUR DETAILS</p>
+                <form className="bag-page-checkout checkout-form-polished" onSubmit={submitOrder}>
+                  <div className="checkout-step-heading"><span>01</span><div><p className="eyebrow">CHECKOUT · YOUR DETAILS</p><h3>Let's make it yours.</h3><p>Just a few details, then you'll be taken to secure payment.</p></div></div>
                   <label>FULL NAME<input required minLength={2} maxLength={120} autoComplete="name" value={form.customer_name} onChange={(event) => setForm({ ...form, customer_name: event.target.value })} /></label>
                   <label>EMAIL ADDRESS<input type="email" required autoComplete="email" value={form.customer_email} onChange={(event) => setForm({ ...form, customer_email: event.target.value })} /></label>
                   <label>PHONE NUMBER <span>(OPTIONAL)</span><input type="tel" autoComplete="tel" value={form.customer_phone} onChange={(event) => setForm({ ...form, customer_phone: event.target.value })} /></label>
-                  <fieldset>
-                    <legend>HOW WOULD YOU LIKE TO RECEIVE YOUR ORDER?</legend>
+                  <fieldset className="checkout-fulfilment-fieldset">
+                    <legend>02 · HOW WOULD YOU LIKE TO RECEIVE YOUR ORDER?</legend>
                     <label className="bag-fulfilment-choice"><input type="radio" name="bag-fulfilment" checked={form.fulfilment_method === "pickup"} onChange={() => setForm({ ...form, fulfilment_method: "pickup" })} /> Click and collect</label>
                     <label className="bag-fulfilment-choice"><input type="radio" name="bag-fulfilment" checked={form.fulfilment_method === "shipping"} onChange={() => setForm({ ...form, fulfilment_method: "shipping" })} /> Shipping / mailed</label>
                   </fieldset>
+                  {form.fulfilment_method === "pickup" && <div className="checkout-pickup-card"><span className="checkout-option-icon" aria-hidden="true">⌂</span><div><strong>Click &amp; collect</strong><p>Whare Manaaki, 26 North Street, Palmerston North.</p><small>Road parking only — please do not use the driveway or residential parking.</small></div></div>}
                   {form.fulfilment_method === "shipping" && (
                     <>
+                      <div className="checkout-address-heading"><span>03</span><strong>Delivery address</strong><small>Enter the address where you'd like your order sent.</small></div>
                       <label>ADDRESS<input required autoComplete="address-line1" value={form.address_line1} onChange={(event) => setForm({ ...form, address_line1: event.target.value })} /></label>
                       <label>SUBURB<input required autoComplete="address-level3" value={form.suburb} onChange={(event) => setForm({ ...form, suburb: event.target.value })} /></label>
                       <label>CITY<input required autoComplete="address-level2" value={form.city} onChange={(event) => setForm({ ...form, city: event.target.value })} /></label>
@@ -290,8 +294,10 @@ export default function ShoppingBagPage() {
                     </>
                   )}
                   <label>ORDER NOTE <span>(OPTIONAL)</span><textarea rows={3} maxLength={1000} value={form.customer_note} onChange={(event) => setForm({ ...form, customer_note: event.target.value })} /></label>
+                  <div className="checkout-payment-assurance"><span aria-hidden="true">✧</span><div><strong>Secure payment, powered by Stripe</strong><p>Your card details are entered on Stripe's secure hosted checkout — not on this page.</p></div></div>
                   {checkoutError && <p className="bag-page-error" role="alert">{checkoutError}</p>}
-                  <button type="submit" className="button dark-button" disabled={checkoutBusy || (form.fulfilment_method === "shipping" && baseShipping === null)}>{checkoutBusy ? "Connecting to Stripe…" : "Pay securely with Stripe ↗"}</button>
+                  <button type="submit" className="button dark-button checkout-pay-button" disabled={checkoutBusy || (form.fulfilment_method === "shipping" && baseShipping === null)}>{checkoutBusy ? "Connecting to Stripe…" : "Continue to secure payment"} <span aria-hidden="true">↗</span></button>
+                  <p className="checkout-terms-note">By continuing, you'll be redirected to Stripe to complete your purchase. Your order is confirmed after successful payment.</p>
                   <button type="button" className="text-button" onClick={() => setCheckoutOpen(false)}>Back to order summary</button>
                 </form>
               )}
