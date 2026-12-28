@@ -5877,3 +5877,38 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
   .site-shell .faq-section .faq-list details p,
   .site-shell .faq-section .faq-list details::details-content{transition:none!important}
 }
+
+
+/* FAQ layout correction: keep question labels horizontal beside the number and icon */
+.site-shell .faq-section .faq-list details>summary{
+  display:flex!important;
+  width:100%;
+  box-sizing:border-box;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+}
+.site-shell .faq-section .faq-list details>summary::before{
+  flex:0 0 30px;
+  width:30px;
+}
+.site-shell .faq-section .faq-list details>summary>span{
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  width:auto;
+  max-width:none;
+  text-align:left;
+  white-space:normal;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.site-shell .faq-section .faq-list details>summary::after{
+  flex:0 0 32px;
+  margin-left:auto;
+}
+@media(max-width:760px){
+  .site-shell .faq-section .faq-list details>summary{gap:9px}
+  .site-shell .faq-section .faq-list details>summary::before{flex-basis:27px;width:27px}
+  .site-shell .faq-section .faq-list details>summary::after{flex-basis:32px}
+}
