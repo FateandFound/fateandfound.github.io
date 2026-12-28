@@ -5763,3 +5763,117 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
   .site-shell .ff-menu-toggle span,.site-shell .ff-discover-menu>summary span,.site-shell .ff-saved-link,.site-shell .ff-bag-link{transition:none}
 }
 
+
+
+/* FAQ accordion: single pill cards with smooth open/close motion */
+.site-shell .faq-section .faq-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  border:0;
+  counter-reset:ff-faq;
+}
+.site-shell .faq-section .faq-list details{
+  min-width:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #efd8e2;
+  border-radius:999px;
+  background:rgba(255,255,255,.82);
+  box-shadow:0 5px 18px rgba(112,66,86,.045);
+  transition:border-color .28s ease,background-color .28s ease,box-shadow .28s ease,border-radius .32s ease;
+}
+.site-shell .faq-section .faq-list details:hover{
+  border-color:#d9aabb;
+  box-shadow:0 8px 22px rgba(112,66,86,.075);
+}
+.site-shell .faq-section .faq-list details[open]{
+  border-color:#d7a6b8;
+  border-radius:24px;
+  background:#fff9fb;
+  box-shadow:0 10px 28px rgba(112,66,86,.075);
+}
+.site-shell .faq-section .faq-list summary{
+  position:relative;
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr) 34px;
+  align-items:center;
+  gap:12px;
+  min-height:58px;
+  padding:10px 13px 10px 18px;
+  list-style:none;
+  cursor:pointer;
+  font:600 15px/1.45 'DM Sans',sans-serif;
+  color:#5b4351;
+  border:0;
+  outline-offset:-4px;
+}
+.site-shell .faq-section .faq-list summary::-webkit-details-marker{display:none}
+.site-shell .faq-section .faq-list summary::before{
+  counter-increment:ff-faq;
+  content:counter(ff-faq,decimal-leading-zero);
+  color:#bd879b;
+  font:italic 11px 'Playfair Display',serif;
+  letter-spacing:.04em;
+}
+.site-shell .faq-section .faq-list summary::after{
+  content:"+";
+  float:none;
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border:1px solid #ebcfda;
+  border-radius:50%;
+  color:#a96f86;
+  font:400 17px/1 'DM Sans',sans-serif;
+  background:#fffdfd;
+  transition:transform .3s cubic-bezier(.2,.75,.25,1),background-color .25s ease,color .25s ease,border-color .25s ease;
+}
+.site-shell .faq-section .faq-list details[open] summary::after{
+  content:"−";
+  transform:rotate(180deg);
+  border-color:#c98da4;
+  background:#f8e9ef;
+  color:#80536a;
+}
+.site-shell .faq-section .faq-list details p{
+  max-width:none;
+  margin:0;
+  padding:0 64px 0 60px;
+  color:#806d78;
+  font-size:12px;
+  line-height:1.85;
+  opacity:0;
+  transform:translateY(-7px);
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .38s ease,opacity .28s ease,transform .38s ease,padding .38s ease;
+}
+.site-shell .faq-section .faq-list details[open] p{
+  max-height:240px;
+  padding:0 64px 20px 60px;
+  opacity:1;
+  transform:translateY(0);
+}
+@supports selector(details::details-content){
+  .site-shell .faq-section .faq-list details::details-content{
+    block-size:0;
+    overflow:clip;
+    transition:block-size .38s ease,content-visibility .38s allow-discrete;
+  }
+  .site-shell .faq-section .faq-list details[open]::details-content{block-size:auto}
+}
+@media(max-width:760px){
+  .site-shell .faq-section .faq-list{grid-template-columns:1fr;gap:9px}
+  .site-shell .faq-section .faq-list summary{min-height:56px;font-size:14px;grid-template-columns:27px minmax(0,1fr) 32px;gap:9px;padding-inline:14px}
+  .site-shell .faq-section .faq-list details p{padding-left:50px;padding-right:54px}
+  .site-shell .faq-section .faq-list details[open] p{padding:0 54px 18px 50px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-shell .faq-section .faq-list details,
+  .site-shell .faq-section .faq-list summary::after,
+  .site-shell .faq-section .faq-list details p,
+  .site-shell .faq-section .faq-list details::details-content{transition:none!important}
+}
