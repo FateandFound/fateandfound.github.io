@@ -7,6 +7,7 @@ import "./checkout-experience.css";
 import "./brand-intro.css";
 import CloudCompanion from "@/components/CloudCompanion";
 import GlobalSiteHeader from "@/components/GlobalSiteHeader";
+import BrandIntro from "@/components/BrandIntro";
 
 const siteUrl = "https://fateandfound.github.io";
 const socialProfiles = [
@@ -120,6 +121,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
+        <BrandIntro />
         <GlobalSiteHeader />
         {children}
         <CloudCompanion />
