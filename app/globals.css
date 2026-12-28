@@ -6039,3 +6039,28 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
  .policy-index a,.policy-faq-list summary span,.policy-contact .button{transition:none}
  .policy-index a:hover,.policy-contact .button:hover{transform:none}
 }
+
+
+/* Expanded store policies: navigation, long-form legal content and accessible anchors */
+.policy-frame .policy-index{grid-template-columns:repeat(3,minmax(0,1fr));}
+.policy-frame .policy-index a{min-width:0;}
+.policy-frame .policy-copy{min-width:0;}
+.policy-frame .policy-copy h4{scroll-margin-top:24px;}
+.policy-frame .policy-section{position:relative;}
+.policy-frame .policy-anchor{position:absolute;top:-24px;left:0;scroll-margin-top:30px;}
+.policy-frame .policy-copy p{overflow-wrap:anywhere;}
+.policy-frame .policy-resource-links{padding-top:2px;}
+.policy-frame .policy-copy ul{margin:0 0 18px;padding-left:20px;color:#796a75;font-size:12px;line-height:1.9;}
+.policy-frame .policy-copy li{padding-left:3px;margin:0 0 6px;}
+.policy-frame .policy-index a:focus-visible,
+.policy-frame .policy-copy a:focus-visible,
+.policy-frame .policy-contact a:focus-visible,
+.policy-frame .policy-faq summary:focus-visible{outline:2px solid #a96f86;outline-offset:4px;border-radius:8px;}
+@media(max-width:900px){
+  .policy-frame .policy-index{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:640px){
+  .policy-frame .policy-index{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .policy-frame .policy-index a{min-height:112px;}
+  .policy-frame .policy-copy ul{font-size:11px;}
+}
