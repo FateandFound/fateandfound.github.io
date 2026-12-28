@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 type IntroPhase =
   | "booting"
@@ -39,13 +40,14 @@ const words: Partial<Record<IntroPhase, string>> = {
 };
 
 export default function BrandIntro() {
-  const [phase, setPhase] = useState<IntroPhase>("booting");
+  const pathname = usePathname() || "/";
+  const isDashboard = pathname === "/admin" || pathname.startsWith("/admin/") || pathname === "/breezia" || pathname.startsWith("/breezia/");
+  const [phase, setPhase] = useState<IntroPhase>(() => isDashboard ? "hidden" : "booting");
   const timeoutRef = useRef<number | undefined>(undefined);
   const previousOverflowRef = useRef("");
 
   useEffect(() => {
-    const pathname = window.location.pathname;
-    if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) {
+    if (isDashboard) {
       setPhase("hidden");
       window.dispatchEvent(new Event("ff-brand-intro-finished"));
       return;
@@ -87,7 +89,7 @@ export default function BrandIntro() {
       if (timeoutRef.current !== undefined) window.clearTimeout(timeoutRef.current);
       document.body.style.overflow = previousOverflowRef.current;
     };
-  }, []);
+  }, [isDashboard]);
 
   const skip = () => {
     window.sessionStorage.setItem("ff-brand-intro-seen", "1");
