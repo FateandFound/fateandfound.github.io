@@ -29,6 +29,25 @@ function getImageMimeType(file:File):string|null {
 }
 
 export default function BreeziaPage() {
+  useEffect(() => {
+    const previous = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')).map(link => ({ rel: link.rel, type: link.type, href: link.href }));
+    document.querySelectorAll('link[rel~="icon"]').forEach(link => link.remove());
+    const icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.type = "image/svg+xml";
+    icon.href = "/brand-icons/breezia.svg";
+    document.head.appendChild(icon);
+    return () => {
+      icon.remove();
+      previous.forEach(item => {
+        const link = document.createElement("link");
+        link.rel = item.rel;
+        link.type = item.type;
+        link.href = item.href;
+        document.head.appendChild(link);
+      });
+    };
+  }, []);
   const [sessionReady,setSessionReady] = useState(false);
   const [signedIn,setSignedIn] = useState(false);
   const [email,setEmail] = useState("");
