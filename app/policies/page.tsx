@@ -102,7 +102,7 @@ export default function PoliciesPage() {
             <div className="policy-section-heading"><span className="policy-section-number">03</span><p className="eyebrow">GETTING IT TO YOU</p><h3>Delivery &amp;<br /><em>collection.</em></h3></div>
             <div className="policy-copy">
               <h4>Delivery areas and costs</h4>
-              <p>Delivery options and applicable charges are displayed during checkout. Shipping charges may depend on the parcel, items and destination. Any free-delivery offer is subject to the qualifying conditions displayed with that offer or at checkout. We will show known delivery charges before you place the order.</p>
+              <p>Standard shipping is calculated by parcel weight. Free standard shipping applies when the item subtotal is NZ$100 or more. A NZ$6 rural-delivery surcharge applies when a rural address is selected. Parcels over 5kg require a separate delivery arrangement. The final delivery charge and order total are shown in Stripe checkout before payment.</p>
               <h4>Processing and dispatch</h4>
               <p>We aim to prepare and dispatch paid orders within the timeframe stated on the website or communicated for the order. If no specific dispatch timeframe is stated, we will process the order within a reasonable time. Dispatch estimates are not the same as courier delivery estimates. If an unexpected delay materially affects fulfilment, we will provide an update and discuss the available options.</p>
               <h4>Delivery addresses and tracking</h4>
