@@ -208,9 +208,44 @@
 }
 
 
-/* Monogram accent in the restored full-screen opening introduction. */
-.ff-brand-intro__content { display: grid; justify-items: center; gap: 18px; }
-.ff-brand-intro__content.has-monogram { gap: 12px; }
-.ff-brand-intro__monogram { display: block; width: clamp(150px, 26vw, 290px); height: auto; max-height: 34vh; object-fit: contain; animation: ff-brand-word-in 650ms cubic-bezier(.2,.75,.25,1) both; }
-.ff-brand-intro__content.has-monogram .ff-brand-intro__word { font-size: clamp(2.8rem, 7vw, 5rem); }
-@media (max-width: 600px) { .ff-brand-intro__monogram { width: clamp(145px, 42vw, 220px); max-height: 29vh; } }
+/* Homepage opening hero — refined editorial lockup and clear shopping paths. */
+.ff-home-brand-static {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(24px, 3.4vw, 42px); min-height: clamp(520px, 58vw, 690px);
+  padding: clamp(54px, 7vw, 92px) 7% 38px; overflow: hidden; color: #49333b; text-align: center;
+  background: radial-gradient(ellipse at 12% 15%, rgba(255,255,255,.82), transparent 38%), radial-gradient(ellipse at 88% 82%, rgba(244,173,145,.25), transparent 38%), linear-gradient(125deg, #f9edef 0%, #f5e4e5 52%, #f9e9df 100%);
+}
+.ff-home-brand-lockup { display:flex; align-items:center; justify-content:center; gap:clamp(20px,4vw,54px); width:min(100%,1120px); }
+.ff-home-brand-lockup > img { display:block; width:clamp(100px,15vw,190px); max-height:190px; height:auto; object-fit:contain; flex:0 0 auto; }
+.ff-home-brand-heading { text-align:left; min-width:0; }
+.ff-home-brand-eyebrow { margin:0 0 17px; color:#98717a; font:600 9px/1.5 'DM Sans',Arial,sans-serif; letter-spacing:.2em; }
+.ff-home-brand-static h1 { max-width:800px; margin:0; color:#49333b; font:600 clamp(3.2rem,7.8vw,7.5rem)/.94 'DM Sans','Helvetica Neue',Arial,sans-serif; letter-spacing:-.085em; text-wrap:balance; }
+.ff-home-brand-static h1 span { color:#bd8290; }
+.ff-home-brand-intro-copy { max-width:670px; }
+.ff-home-brand-tagline { margin:0; font:400 clamp(2rem,4vw,3.6rem)/1.12 'Playfair Display',Georgia,serif; letter-spacing:-.035em; color:#5b4149; }
+.ff-home-brand-tagline em { color:#bd8290; font-weight:400; }
+.ff-home-brand-description { max-width:590px; margin:15px auto 0; color:#79666a; font:400 13px/1.9 'DM Sans',Arial,sans-serif; }
+.ff-home-brand-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:13px; margin-top:27px; }
+.ff-home-brand-actions a { display:inline-flex; align-items:center; justify-content:center; gap:18px; min-height:48px; padding:0 22px; border-radius:999px; font:600 10px/1 'DM Sans',Arial,sans-serif; letter-spacing:.08em; text-decoration:none; transition:transform .2s ease,background .2s ease,box-shadow .2s ease; }
+.ff-home-brand-actions a:hover { transform:translateY(-2px); }
+.ff-home-brand-primary { color:#fffaf8; background:#9e6876; box-shadow:0 9px 24px rgba(127,79,91,.16); }
+.ff-home-brand-primary:hover { background:#865664; }
+.ff-home-brand-secondary { color:#74545d; border:1px solid rgba(145,103,114,.38); background:rgba(255,255,255,.28); }
+.ff-home-brand-secondary:hover { background:rgba(255,255,255,.62); }
+.ff-home-brand-values { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:17px; width:min(100%,900px); padding-top:24px; border-top:1px solid rgba(143,105,113,.2); color:#98717a; font:600 8px/1.5 'DM Sans',Arial,sans-serif; letter-spacing:.16em; }
+.ff-home-brand-values i { width:3px; height:3px; border-radius:50%; background:#d69b9c; }
+@media (max-width:650px) {
+ .ff-home-brand-static { min-height:0; gap:27px; padding:52px 7% 27px; }
+ .ff-home-brand-lockup { flex-direction:column; gap:17px; }
+ .ff-home-brand-lockup > img { width:clamp(92px,27vw,132px); max-height:132px; }
+ .ff-home-brand-heading { text-align:center; }
+ .ff-home-brand-eyebrow { max-width:280px; margin:0 auto 12px; font-size:8px; letter-spacing:.16em; }
+ .ff-home-brand-static h1 { font-size:clamp(2.8rem,12.5vw,4.7rem); line-height:.98; }
+ .ff-home-brand-intro-copy { width:100%; }
+ .ff-home-brand-tagline { font-size:clamp(1.8rem,8vw,2.5rem); }
+ .ff-home-brand-description { margin-top:12px; font-size:12px; line-height:1.8; }
+ .ff-home-brand-actions { flex-direction:column; align-items:stretch; margin-top:22px; }
+ .ff-home-brand-actions a { width:100%; min-height:48px; }
+ .ff-home-brand-values { gap:9px 12px; padding-top:18px; font-size:7px; letter-spacing:.11em; }
+}
+@media (prefers-reduced-motion:reduce) { .ff-home-brand-actions a { transition:none; } }

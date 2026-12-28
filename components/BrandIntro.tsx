@@ -105,8 +105,7 @@ export default function BrandIntro() {
       aria-modal="true"
       aria-label="Fate and Found introduction"
     >
-      <div className={`ff-brand-intro__content${phase === "you" ? " has-monogram" : ""}`} key={phase} aria-live="polite">
-        {phase === "you" ? <img className="ff-brand-intro__monogram" src="/fate-found-monogram.svg" alt="Fate & Found monogram" /> : null}
+      <div className="ff-brand-intro__content" key={phase} aria-live="polite">
         <div className="ff-brand-intro__word">{words[phase] || ""}</div>
       </div>
       <button className="ff-brand-intro__skip" type="button" onClick={skip}>
