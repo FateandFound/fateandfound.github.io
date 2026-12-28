@@ -182,7 +182,7 @@ export default function PoliciesPage() {
               <h4>Privacy complaints and breaches</h4>
               <p>If you have a privacy concern, contact us through the Contact page and mark it "Privacy complaint". We will investigate and respond. If a privacy breach has caused or is likely to cause serious harm, the Privacy Act requires notification to the Privacy Commissioner and affected people as soon as practicable. We will follow the statutory notification requirements, including the applicable 72-hour expectation for reporting a notifiable breach.</p>
               <h4>Privacy officer</h4>
-              <p>Fate &amp; Found is responsible for handling privacy requests and concerns. Contact us through the <a href="/contact-us/">Contact page</a> and address the message to the Privacy Officer. We will direct it to the person responsible for privacy matters.</p>
+              <p>Fate &amp; Found is responsible for handling privacy requests and concerns. Contact our Privacy Officer at <a href="mailto:Fateandfound1@gmail.com">Fateandfound1@gmail.com</a> or through the <a href="/contact-us/">Contact page</a>. We will direct your message to the person responsible for privacy matters.</p>
               <p className="policy-resource-links">Privacy guidance: <a href="https://www.privacy.org.nz/" target="_blank" rel="noopener noreferrer">Office of the Privacy Commissioner</a> · <a href="https://www.privacy.org.nz/privacy-principles/3a/" target="_blank" rel="noopener noreferrer">Information Privacy Principle 3A</a>.</p>
             </div>
           </section>
@@ -284,7 +284,7 @@ export default function PoliciesPage() {
               <h4>Who operates the store</h4>
               <p>Fate &amp; Found is the trading name presented on this website for the New Zealand retail store. For customer service, order enquiries, privacy requests and complaints, use the <a href="/contact-us/">Contact page</a>. The legal operator's full legal name, registered office or service address, and any applicable business registration details should be confirmed and displayed in the appropriate public business disclosures before relying on this page as a complete legal identity notice.</p>
               <h4>Business contact and notices</h4>
-              <p>Customer notices should be sent through the published Contact page unless another contact method is provided for a particular matter. Please include your order number where relevant. We may contact you using the details supplied for an order or request.</p>
+              <p>For customer service, order enquiries, formal notices and general correspondence, email <a href="mailto:Fateandfound1@gmail.com">Fateandfound1@gmail.com</a> or use the published <a href="/contact-us/">Contact page</a>. Please include your order number where relevant. We may contact you using the details supplied for an order or request.</p>
               <h4>Tax and GST information</h4>
               <p>Fate &amp; Found is not currently registered for GST and does not separately charge GST. The business will monitor its taxable turnover and review its registration obligations if circumstances change. The general New Zealand GST registration threshold is based on taxable turnover of $60,000 in a 12-month period, or expected turnover reaching that amount, subject to the detailed rules and exceptions.</p>
               <h4>Business records</h4>
