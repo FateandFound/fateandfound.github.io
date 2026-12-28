@@ -25,7 +25,13 @@ export const metadata: Metadata = {
   description:
     "Discover pre-loved and second-hand clothing in New Zealand at Fate & Found. Shop one-off fashion finds, explore the Style Archive and learn about our community clothing swap shop.",
   applicationName: "Fate & Found",
-  icons: { icon: "/brand-icons/fate-found.svg", shortcut: "/brand-icons/fate-found.svg" },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/brand-icons/fate-found.svg",
+    shortcut: "/brand-icons/fate-found.svg",
+    apple: "/brand-icons/fate-found.svg",
+  },
+  appleWebApp: { capable: true, title: "Fate & Found", statusBarStyle: "default" },
   keywords: [
     "Fate & Found",
     "pre-loved clothing New Zealand",
@@ -39,9 +45,7 @@ export const metadata: Metadata = {
   verification: {
     google: "s5cn5mwcJuVo69F2FcGf-BPetMw947Artpldk4Ba4H4",
   },
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
