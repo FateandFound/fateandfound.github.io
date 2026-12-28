@@ -1,6 +1,6 @@
 "use client";
 
-import { OnlineProductInventory } from "../page";
+import { OnlineProductInventory } from "../InventoryClient";
 
 export default function NewProductPage() {
   return <OnlineProductInventory standaloneCreate />;
