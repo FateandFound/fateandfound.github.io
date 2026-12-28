@@ -3,10 +3,13 @@ import type { ReactNode } from "react";
 import AdminLayoutClient from "./AdminLayoutClient";
 
 export const metadata: Metadata = {
+  manifest: "/admin/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/brand-icons/main-dashboard.svg?v=3", type: "image/svg+xml" }],
-    shortcut: ["/brand-icons/main-dashboard.svg?v=3"],
+    icon: [{ url: "/brand-icons/main-dashboard.svg", type: "image/svg+xml" }],
+    shortcut: ["/brand-icons/main-dashboard.svg"],
+    apple: "/brand-icons/main-dashboard.svg",
   },
+  appleWebApp: { capable: true, title: "F&F Dashboard", statusBarStyle: "black-translucent" },
 };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
