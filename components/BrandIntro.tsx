@@ -44,6 +44,13 @@ export default function BrandIntro() {
   const previousOverflowRef = useRef("");
 
   useEffect(() => {
+    const pathname = window.location.pathname;
+    if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) {
+      setPhase("hidden");
+      window.dispatchEvent(new Event("ff-brand-intro-finished"));
+      return;
+    }
+
     const storageKey = "ff-brand-intro-seen";
     if (window.sessionStorage.getItem(storageKey) === "1") {
       setPhase("hidden");
