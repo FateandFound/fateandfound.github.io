@@ -81,6 +81,7 @@ Deno.serve(async (req) => {
     params.set("metadata[order_number]", order.order_number);
     params.set("payment_intent_data[metadata][order_id]", order.id);
     params.set("payment_intent_data[metadata][order_number]", order.order_number);
+    params.set("payment_intent_data[receipt_email]", String(body.customer_email).trim());
     params.set("line_items[0][quantity]", "1");
     params.set("line_items[0][price_data][currency]", "nzd");
     params.set("line_items[0][price_data][unit_amount]", String(amount));
