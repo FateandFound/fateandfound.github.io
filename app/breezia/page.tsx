@@ -13,7 +13,9 @@ type Product = {
 };
 const categories = ["Tops", "Bottoms", "Dresses", "Knitwear", "Outerwear", "Shoes", "Accessories"];
 const conditions = ["New", "Excellent", "Very Good", "Good", "Fair"];
-const emptyForm = { name:"", description:"", price:"", category:"Tops", brand:"", size:"", colour:"", material:"", pattern:"", weight_grams:"500", condition:"Good", stock_status:"available" as Product["stock_status"], is_published:false };
+const estimatedWeights:Record<string,number> = {Tops:300,Bottoms:450,Dresses:400,Knitwear:450,Outerwear:700,Shoes:900,Accessories:250};
+function estimateWeight(category:string){return estimatedWeights[category]||500;}
+const emptyForm = { name:"", description:"", price:"", category:"Tops", brand:"", size:"", colour:"", material:"", pattern:"", weight_grams:"", condition:"Good", stock_status:"available" as Product["stock_status"], is_published:false };
 
 function getImageMimeType(file:File):string|null {
   // Use the extension because Safari can report an empty MIME type for WebP.
@@ -21,7 +23,8 @@ function getImageMimeType(file:File):string|null {
   if (extension === "jpg" || extension === "jpeg") return "image/jpeg";
   if (extension === "png") return "image/png";
   if (extension === "webp") return "image/webp";
-  if (["image/jpeg","image/png","image/webp"].includes(file.type)) return file.type;
+  if (extension === "avif") return "image/avif";
+  if (["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)) return file.type;
   return null;
 }
 
@@ -175,17 +178,24 @@ export default function BreeziaPage() {
     event.preventDefault(); if (!supabase) return;
     setBusy(true); setMessage("");
     try {
+      if(!form.name.trim()) throw new Error("Enter a product name before saving.");
+      if(!form.price.trim()||!Number.isFinite(Number(form.price))||Number(form.price)<=0) throw new Error("Enter a selling price greater than $0.");
+      const wasPublished=editingId?products.find(product=>product.id===editingId)?.is_published===true:false;
+      if(form.is_published&&!wasPublished){
+        const missing=[!form.brand.trim()?"brand":"",!form.size.trim()?"size":"",!form.description.trim()?"description":"",existingImages.length+files.length===0?"at least one photo":""].filter(Boolean);
+        if(missing.length) throw new Error("Before publishing, complete: "+missing.join(", ")+".");
+      }
       const imageUrls = [...existingImages];
       for (const file of files) {
         const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,"-");
         const path = crypto.randomUUID() + "-" + safeName;
         const contentType = getImageMimeType(file);
-        if (!contentType) throw new Error("Unsupported image format. Use JPG, PNG or WebP.");
+        if (!contentType) throw new Error("Unsupported image format. Use JPG, PNG, WebP or AVIF.");
         const {error:uploadError} = await supabase.storage.from("product-images").upload(path,file,{contentType,upsert:false});
         if (uploadError) throw new Error("Photo upload failed (" + file.name + "): " + uploadError.message);
         imageUrls.push(supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl);
       }
-      const payload = {name:form.name.trim(),description:form.description.trim(),price:Number(form.price),category:form.category,brand:form.brand.trim() || null,size:form.size.trim() || null,colour:form.colour.trim() || null,material:form.material.trim() || null,pattern:form.pattern.trim() || null,weight_grams:Math.max(1,Math.round(Number(form.weight_grams)||500)),condition:form.condition,images:imageUrls,stock_status:form.stock_status,is_published:form.is_published};
+      const payload = {name:form.name.trim(),description:form.description.trim(),price:Number(form.price),category:form.category,brand:form.brand.trim() || null,size:form.size.trim() || null,colour:form.colour.trim() || null,material:form.material.trim() || null,pattern:form.pattern.trim() || null,weight_grams:Math.max(1,Math.round(Number(form.weight_grams)||estimateWeight(form.category))),condition:form.condition,images:imageUrls,stock_status:form.stock_status,is_published:form.is_published};
       const result = editingId ? await supabase.from("products").update(payload).eq("id",editingId) : await supabase.from("products").insert(payload);
       if (result.error) throw result.error;
       setMessage(editingId ? "Product updated." : "Product added.");
@@ -217,11 +227,11 @@ export default function BreeziaPage() {
         {message && <p className="admin-message" role="status">{message}</p>}
         <form className="admin-form" onSubmit={saveProduct}>
           <label>Product name<input required maxLength={120} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label>
-          <div className="admin-form-row"><label>Price (NZD)<input type="number" min="0" step="0.01" required value={form.price} onChange={e=>setForm({...form,price:e.target.value})}/></label><label>Category<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}>{categories.map(x=><option key={x}>{x}</option>)}</select></label></div>
-          <div className="admin-form-row"><label>Size<input value={form.size} onChange={e=>setForm({...form,size:e.target.value})} placeholder="e.g. 10 / M"/></label><label>Brand<input value={form.brand} onChange={e=>setForm({...form,brand:e.target.value})}/></label><label>Colour<input value={form.colour} onChange={e=>setForm({...form,colour:e.target.value})} placeholder="e.g. Black, navy, cream"/></label><label>Material<input value={form.material} onChange={e=>setForm({...form,material:e.target.value})} placeholder="e.g. Cotton, linen, wool"/></label><label>Pattern<input value={form.pattern} onChange={e=>setForm({...form,pattern:e.target.value})} placeholder="e.g. Floral, striped, plain"/></label></div><label>Shipping weight (grams)<input type="number" min="1" max="20000" step="1" required value={form.weight_grams} onChange={e=>setForm({...form,weight_grams:e.target.value})}/><small>Enter the approximate weight of this item. A 150g packaging allowance is added to each parcel.</small></label>
+          <div className="admin-form-row"><label>Price (NZD)<input type="number" min="0.01" step="0.01" required value={form.price} onChange={e=>setForm({...form,price:e.target.value})}/></label><label>Category<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}>{categories.map(x=><option key={x}>{x}</option>)}</select></label></div>
+          <div className="admin-form-row"><label>Size<input value={form.size} onChange={e=>setForm({...form,size:e.target.value})} placeholder="e.g. 10 / M"/></label><label>Brand<input value={form.brand} onChange={e=>setForm({...form,brand:e.target.value})}/></label><label>Colour<input value={form.colour} onChange={e=>setForm({...form,colour:e.target.value})} placeholder="e.g. Black, navy, cream"/></label><label>Material<input value={form.material} onChange={e=>setForm({...form,material:e.target.value})} placeholder="e.g. Cotton, linen, wool"/></label><label>Pattern<input value={form.pattern} onChange={e=>setForm({...form,pattern:e.target.value})} placeholder="e.g. Floral, striped, plain"/></label></div><label>Shipping weight (grams, optional)<input type="number" min="1" max="20000" step="1" value={form.weight_grams} onChange={e=>setForm({...form,weight_grams:e.target.value})}/><small>Leave blank to use a category-based estimate. A 150g packaging allowance is added to each parcel.</small></label>
           <div className="admin-form-row"><label>Condition<select value={form.condition} onChange={e=>setForm({...form,condition:e.target.value})}>{conditions.map(x=><option key={x}>{x}</option>)}</select></label><label>Stock status<select value={form.stock_status} onChange={e=>setForm({...form,stock_status:e.target.value as Product["stock_status"]})}><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></label></div>
           <label>Description<textarea rows={4} value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
-          <label>Product photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>{const selected=Array.from(e.target.files || []);if(selected.some(f=>!getImageMimeType(f)||f.size>10*1024*1024)){setMessage("Use JPG, PNG or WebP images, up to 10 MB each.");e.target.value="";return;}setFiles(selected);}}/><small>JPG, PNG or WebP · up to 10 MB each. Select multiple photos.</small></label>
+          <label>Product photos<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple onChange={e=>{const selected=Array.from(e.target.files || []);if(selected.some(f=>!getImageMimeType(f)||f.size>10*1024*1024)){setMessage("Use JPG, PNG, WebP or AVIF images, up to 10 MB each.");e.target.value="";return;}setFiles(selected);}}/><small>JPG, PNG, WebP or AVIF · up to 10 MB each. Select multiple photos.</small></label>
           {existingImages.length>0 && <div className="admin-thumbs">{existingImages.map((url,i)=><div key={url}><img src={url} alt={"Product photo "+(i+1)}/><button type="button" onClick={()=>setExistingImages(v=>v.filter(x=>x!==url))}>Remove</button></div>)}</div>}
           {(existingImages.length>0 || filePreviews.length>0) && <div className="breezia-photo-preview"><div className="breezia-photo-heading"><strong>Product photo preview</strong><span>{existingImages.length+filePreviews.length} photos</span></div><div className="breezia-photo-grid">{existingImages.map((url,i)=><button type="button" key={url} className="breezia-preview-tile" onClick={()=>setGallery({images:existingImages,index:i})}><img src={url} alt={"Saved product photo "+(i+1)}/><span>Saved photo {i+1}</span></button>)}{filePreviews.map((url,i)=><button type="button" key={url} className="breezia-preview-tile" onClick={()=>setGallery({images:filePreviews,index:i})}><img src={url} alt={"New product photo "+(i+1)}/><span>New photo {i+1}</span></button>)}</div></div>}
           <label className="admin-check"><input type="checkbox" checked={form.is_published} onChange={e=>setForm({...form,is_published:e.target.checked})}/> Publish this product on the public shop</label>
