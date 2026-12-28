@@ -353,8 +353,26 @@ export default function Home() {
 
     <section className="ff-home-hero ff-home-hero-editorial ff-home-hero-campaign ff-home-logo-hero" aria-labelledby="ff-home-hero-title">
       <div className="ff-home-brand-static">
-        <img src="/logo.svg" alt="Fate &amp; Found logo" />
-        <h1 id="ff-home-hero-title">Fate &amp; Found Online</h1>
+        <div className="ff-home-brand-lockup">
+          <img src="/logo.svg" alt="Fate &amp; Found logo" />
+          <div className="ff-home-brand-heading">
+            <p className="ff-home-brand-eyebrow">A MORE THOUGHTFUL WAY TO FIND YOUR NEXT FAVOURITE</p>
+            <h1 id="ff-home-hero-title">Fate &amp; Found <span>Online.</span></h1>
+          </div>
+        </div>
+        <div className="ff-home-brand-intro-copy">
+          <p className="ff-home-brand-tagline">Pre-loved pieces. <em>New stories.</em></p>
+          <p className="ff-home-brand-description">Discover thoughtfully chosen fashion, give beautiful clothes another chapter, and find pieces that feel like they were meant for you.</p>
+          <div className="ff-home-brand-actions">
+            <a className="ff-home-brand-primary" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a>
+            <a className="ff-home-brand-secondary" href="#swap">Discover clothing swaps <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div className="ff-home-brand-values" aria-label="What makes Fate and Found different">
+          <span>ONE-OF-A-KIND FINDS</span><i aria-hidden="true"></i>
+          <span>PRE-LOVED FASHION</span><i aria-hidden="true"></i>
+          <span>GIVE CLOTHES ANOTHER STORY</span>
+        </div>
       </div>
     </section>
 
