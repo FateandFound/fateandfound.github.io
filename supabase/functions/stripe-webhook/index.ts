@@ -135,6 +135,22 @@ Deno.serve(async (req) => {
     );
 
     if (paid) {
+      // A pre-loved piece is one-off: only mark it sold after Stripe confirms payment.
+      // Repeating this update is safe and lets webhook retries repair interrupted work.
+      const { data: orderItems, error: itemsError } = await client
+        .from("order_items")
+        .select("product_id")
+        .eq("order_id", orderId)
+        .not("product_id", "is", null);
+      if (itemsError) throw itemsError;
+      const soldProductIds = [...new Set((orderItems || []).map((item) => item.product_id).filter(Boolean))];
+      if (soldProductIds.length > 0) {
+        const { error: stockError } = await client
+          .from("products")
+          .update({ stock_status: "sold", is_published: false })
+          .in("id", soldProductIds);
+        if (stockError) throw stockError;
+      }
       if (order.payment_status !== "paid") {
         const paymentIntent = typeof session.payment_intent === "string"
           ? session.payment_intent

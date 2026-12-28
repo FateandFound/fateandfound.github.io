@@ -36,6 +36,11 @@ Deno.serve(async (req) => {
     const { data, error } = await client.auth.getUser(token);
     if (error || !data.user) return json({ error: "Your session is invalid. Sign in again." }, 401);
 
+    const { data: isAdmin, error: adminError } = await client.rpc("is_fate_found_admin");
+    if (adminError || isAdmin !== true) {
+      return json({ error: "Only authorised Fate & Found team members can use Khatter calls." }, 403);
+    }
+
     if (!turnixToken) {
       console.error("Khatter TURN: TURNIX_API_TOKEN secret is missing.");
       return json({ error: "The Khatter call relay is not configured yet. Contact an administrator." }, 503);

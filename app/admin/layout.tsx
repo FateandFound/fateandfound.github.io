@@ -80,12 +80,20 @@ export default function AdminLayout({children}:{children:ReactNode}){
  useEffect(()=>{
   const client=supabase;if(!client)return;
   let alive=true;
+  let verification=0;
   const syncSession=(session:{user?:{id:string;email?:string}|null}|null)=>{
-   if(alive)setHasSession(!!session?.user);
+   const current=++verification;
+   if(!session?.user){if(alive)setHasSession(false);return;}
+   // Defer the RPC until the auth-state callback has released Supabase's auth lock.
+   window.setTimeout(()=>{
+    void client.rpc("is_fate_found_admin").then(({data,error})=>{
+     if(alive&&current===verification)setHasSession(!error&&data===true);
+    });
+   },0);
   };
   const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>syncSession(session));
   void client.auth.getSession().then(({data})=>syncSession(data.session));
-  return()=>{alive=false;subscription.unsubscribe();};
+  return()=>{alive=false;verification++;subscription.unsubscribe();};
  },[]);
  return <>{hasSession?<div className="admin-shared-shell"><AdminSidebar/><div className="admin-shared-content" key={normalizedPath}>{children}</div></div>:children}{hasSession&&<><KhatterBubble /><MelissaAssistant /></>}</>;
 }
