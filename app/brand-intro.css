@@ -228,10 +228,10 @@
 .ff-home-brand-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:13px; margin-top:27px; }
 .ff-home-brand-actions a { display:inline-flex; align-items:center; justify-content:center; gap:18px; min-height:48px; padding:0 22px; border-radius:999px; font:600 10px/1 'DM Sans',Arial,sans-serif; letter-spacing:.08em; text-decoration:none; transition:transform .2s ease,background .2s ease,box-shadow .2s ease; }
 .ff-home-brand-actions a:hover { transform:translateY(-2px); }
-.ff-home-brand-primary { color:#fffaf8; background:#9e6876; box-shadow:0 9px 24px rgba(127,79,91,.16); }
-.ff-home-brand-primary:hover { background:#865664; }
-.ff-home-brand-secondary { color:#74545d; border:1px solid rgba(145,103,114,.38); background:rgba(255,255,255,.28); }
-.ff-home-brand-secondary:hover { background:rgba(255,255,255,.62); }
+.ff-home-brand-primary { color:#fffaf8; background:#653747; border:1px solid #653747; box-shadow:0 9px 24px rgba(79,41,55,.22); }
+.ff-home-brand-primary:hover { background:#4f2937; border-color:#4f2937; }
+.ff-home-brand-secondary { color:#342018; border:1px solid #c87850; background:#e8a078; box-shadow:0 8px 20px rgba(145,78,48,.14); }
+.ff-home-brand-secondary:hover { color:#fffaf8; border-color:#a95737; background:#a95737; }
 .ff-home-brand-values { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:17px; width:min(100%,900px); padding-top:24px; border-top:1px solid rgba(143,105,113,.2); color:#98717a; font:600 8px/1.5 'DM Sans',Arial,sans-serif; letter-spacing:.16em; }
 .ff-home-brand-values i { width:3px; height:3px; border-radius:50%; background:#d69b9c; }
 @media (max-width:650px) {
