@@ -21,7 +21,8 @@ function getImageMimeType(file:File):string|null {
   if (extension === "jpg" || extension === "jpeg") return "image/jpeg";
   if (extension === "png") return "image/png";
   if (extension === "webp") return "image/webp";
-  if (["image/jpeg","image/png","image/webp"].includes(file.type)) return file.type;
+  if (extension === "avif") return "image/avif";
+  if (["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)) return file.type;
   return null;
 }
 
@@ -180,7 +181,7 @@ export default function BreeziaPage() {
         const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,"-");
         const path = crypto.randomUUID() + "-" + safeName;
         const contentType = getImageMimeType(file);
-        if (!contentType) throw new Error("Unsupported image format. Use JPG, PNG or WebP.");
+        if (!contentType) throw new Error("Unsupported image format. Use JPG, PNG, WebP or AVIF.");
         const {error:uploadError} = await supabase.storage.from("product-images").upload(path,file,{contentType,upsert:false});
         if (uploadError) throw new Error("Photo upload failed (" + file.name + "): " + uploadError.message);
         imageUrls.push(supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl);
@@ -221,7 +222,7 @@ export default function BreeziaPage() {
           <div className="admin-form-row"><label>Size<input value={form.size} onChange={e=>setForm({...form,size:e.target.value})} placeholder="e.g. 10 / M"/></label><label>Brand<input value={form.brand} onChange={e=>setForm({...form,brand:e.target.value})}/></label><label>Colour<input value={form.colour} onChange={e=>setForm({...form,colour:e.target.value})} placeholder="e.g. Black, navy, cream"/></label><label>Material<input value={form.material} onChange={e=>setForm({...form,material:e.target.value})} placeholder="e.g. Cotton, linen, wool"/></label><label>Pattern<input value={form.pattern} onChange={e=>setForm({...form,pattern:e.target.value})} placeholder="e.g. Floral, striped, plain"/></label></div><label>Shipping weight (grams)<input type="number" min="1" max="20000" step="1" required value={form.weight_grams} onChange={e=>setForm({...form,weight_grams:e.target.value})}/><small>Enter the approximate weight of this item. A 150g packaging allowance is added to each parcel.</small></label>
           <div className="admin-form-row"><label>Condition<select value={form.condition} onChange={e=>setForm({...form,condition:e.target.value})}>{conditions.map(x=><option key={x}>{x}</option>)}</select></label><label>Stock status<select value={form.stock_status} onChange={e=>setForm({...form,stock_status:e.target.value as Product["stock_status"]})}><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></label></div>
           <label>Description<textarea rows={4} value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
-          <label>Product photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>{const selected=Array.from(e.target.files || []);if(selected.some(f=>!getImageMimeType(f)||f.size>10*1024*1024)){setMessage("Use JPG, PNG or WebP images, up to 10 MB each.");e.target.value="";return;}setFiles(selected);}}/><small>JPG, PNG or WebP · up to 10 MB each. Select multiple photos.</small></label>
+          <label>Product photos<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple onChange={e=>{const selected=Array.from(e.target.files || []);if(selected.some(f=>!getImageMimeType(f)||f.size>10*1024*1024)){setMessage("Use JPG, PNG, WebP or AVIF images, up to 10 MB each.");e.target.value="";return;}setFiles(selected);}}/><small>JPG, PNG, WebP or AVIF · up to 10 MB each. Select multiple photos.</small></label>
           {existingImages.length>0 && <div className="admin-thumbs">{existingImages.map((url,i)=><div key={url}><img src={url} alt={"Product photo "+(i+1)}/><button type="button" onClick={()=>setExistingImages(v=>v.filter(x=>x!==url))}>Remove</button></div>)}</div>}
           {(existingImages.length>0 || filePreviews.length>0) && <div className="breezia-photo-preview"><div className="breezia-photo-heading"><strong>Product photo preview</strong><span>{existingImages.length+filePreviews.length} photos</span></div><div className="breezia-photo-grid">{existingImages.map((url,i)=><button type="button" key={url} className="breezia-preview-tile" onClick={()=>setGallery({images:existingImages,index:i})}><img src={url} alt={"Saved product photo "+(i+1)}/><span>Saved photo {i+1}</span></button>)}{filePreviews.map((url,i)=><button type="button" key={url} className="breezia-preview-tile" onClick={()=>setGallery({images:filePreviews,index:i})}><img src={url} alt={"New product photo "+(i+1)}/><span>New photo {i+1}</span></button>)}</div></div>}
           <label className="admin-check"><input type="checkbox" checked={form.is_published} onChange={e=>setForm({...form,is_published:e.target.checked})}/> Publish this product on the public shop</label>
