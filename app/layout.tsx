@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   description:
     "Discover pre-loved and second-hand clothing in New Zealand at Fate & Found. Shop one-off fashion finds, explore the Style Archive and learn about our community clothing swap shop.",
   applicationName: "Fate & Found",
+  icons: { icon: "/brand-icons/fate-found.svg", shortcut: "/brand-icons/fate-found.svg" },
   keywords: [
     "Fate & Found",
     "pre-loved clothing New Zealand",
