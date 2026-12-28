@@ -206,3 +206,11 @@
     font-size: clamp(2.8rem, 12vw, 4.3rem);
   }
 }
+
+
+/* Monogram accent in the restored full-screen opening introduction. */
+.ff-brand-intro__content { display: grid; justify-items: center; gap: 18px; }
+.ff-brand-intro__content.has-monogram { gap: 12px; }
+.ff-brand-intro__monogram { display: block; width: clamp(150px, 26vw, 290px); height: auto; max-height: 34vh; object-fit: contain; animation: ff-brand-word-in 650ms cubic-bezier(.2,.75,.25,1) both; }
+.ff-brand-intro__content.has-monogram .ff-brand-intro__word { font-size: clamp(2.8rem, 7vw, 5rem); }
+@media (max-width: 600px) { .ff-brand-intro__monogram { width: clamp(145px, 42vw, 220px); max-height: 29vh; } }
