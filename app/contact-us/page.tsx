@@ -149,7 +149,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <footer className="ff-contact-footer"><a href="/">FATE <i>&amp;</i> FOUND</a><span>PRE-LOVED · RE-LOVED · RE-IMAGINED</span><a href="/">BACK TO THE SHOP ↑</a></footer>
+      
     </main>
   );
 }
