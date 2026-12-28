@@ -7,8 +7,9 @@ CREATE POLICY "Public can read published founder story"
   TO anon, authenticated
   USING (is_published = true);
 
--- Email reporting was moved to the EmailJS workflow. This old hourly job
--- calls a function that is no longer deployed and produces a NULL URL error.
+-- Pause the hourly EmailJS report job until its missing Vault and Edge Function
+-- secrets are configured and the daily-store-report function is deployed.
+-- Leaving it active currently produces repeated NULL URL errors.
 SELECT cron.unschedule(jobid)
 FROM cron.job
 WHERE jobname = 'fate-found-daily-email-report';
