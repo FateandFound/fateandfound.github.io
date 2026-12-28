@@ -85,7 +85,7 @@ export default function MeetTheFounderPage() {
         <p>Every visit, every purchase and every shared story helps shape what comes next.</p>
         <a href="/">FIND YOUR NEXT FAVOURITE <span>↗</span></a>
       </section>
-      <footer className="story-v2-footer"><a href="/">FATE <i>&amp;</i> FOUND</a><span>GOOD THINGS FIND THEIR WAY.</span><a href="/">SHOP THE COLLECTION ↗</a></footer>
+      
     </main>
   );
 }

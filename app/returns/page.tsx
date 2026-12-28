@@ -21,5 +21,5 @@ export default function ReturnsPage(){
  <label>REASON FOR REQUEST<select value={form.reason} onChange={e=>setForm({...form,reason:e.target.value})}><option value="not_as_described">Item not as described</option><option value="damaged">Item arrived damaged</option><option value="wrong_item">Wrong item received</option><option value="change_of_mind">Change of mind</option><option value="other">Other</option></select></label>
  <label>PLEASE EXPLAIN<textarea required minLength={10} maxLength={2000} rows={6} value={form.details} onChange={e=>setForm({...form,details:e.target.value})} placeholder="Tell us which item is involved and what has happened."/></label>
  <button className="button dark-button" disabled={busy}>{busy?"Submitting…":"Submit return request ↗"}</button>{message&&<p className="admin-message" role="status">{message}{requestNumber&&<strong className="returns-reference">Reference: {requestNumber}</strong>}</p>}</form></section>
- <footer className="site-footer"><div className="footer-main"><a href="/"><img src="/logo.svg" alt="Fate &amp; Found"/></a><p>Pre-loved pieces.<br/>New stories.</p><nav className="footer-nav"><a href="/">Shop</a><a href="/admin/">Admin</a></nav></div><div className="footer-legal"><span>FATE &amp; FOUND</span><span>THOUGHTFUL FINDS · COMMUNITY · STYLE WITH PURPOSE</span></div></footer></main>;
+ </main>;
 }

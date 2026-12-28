@@ -241,7 +241,7 @@ export default function CustomerAccountPage() {
           {error && <p className="ff-account-error" role="alert">{error}</p>}
         </div>
       </section>
-      <footer className="ff-account-auth-footer"><span>FATE &amp; FOUND · NEW ZEALAND</span><span>GOOD CLOTHES DESERVE ANOTHER LIFE.</span></footer>
+      
     </main>
   );
 
@@ -315,7 +315,7 @@ export default function CustomerAccountPage() {
           {error && <p className="ff-account-error" role="alert">{error}</p>}
         </section>
       </div>
-      <footer className="ff-account-dashboard-footer"><a href="/">← Back to Fate &amp; Found</a><span>PRE-LOVED · RE-LOVED · RE-IMAGINED</span><a href="/contact-us/">Need a hand? Contact us ↗</a></footer>
+      
     </main>
   );
 }
