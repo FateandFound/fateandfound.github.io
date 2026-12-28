@@ -75,11 +75,7 @@ export default function PartnershipsPage() {
         </section>
       </div>
 
-      <footer className="partnerships-footer">
-        <span>FATE &amp; FOUND</span>
-        <a href="/partnership-enquiry/">Make an enquiry ↗</a>
-        <a href="/">Back to Fate &amp; Found</a>
-      </footer>
+      
     </main>
   );
 }
