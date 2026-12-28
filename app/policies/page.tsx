@@ -16,6 +16,7 @@ const sections = [
 export default function PoliciesPage() {
   return (
     <main className="site-shell policy-page">
+      <div className="policy-frame">
       <section className="policy-hero">
         <p className="eyebrow">THE DETAILS, MADE CLEAR</p>
         <h1>Good to know.<br /><em>Before you shop.</em></h1>
@@ -85,6 +86,7 @@ export default function PoliciesPage() {
           <p>For an existing order issue, start with the returns request form. For anything else, send us an enquiry and include your order number if you have one.</p>
           <div><a className="button dark-button" href="/returns/">Returns &amp; refunds ↗</a><a className="button outline-button" href="/contact-us/">Contact us ↗</a></div>
         </section>
+      </div>
       </div>
     </main>
   );
