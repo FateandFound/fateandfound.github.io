@@ -15,7 +15,7 @@ type Event={id:string;product_sku:string|null;product_name:string;event_type:str
 type Tab="overview"|"all"|"drafts"|"published"|"sold"|"reserved"|"low-stock"|"archived"|"taxonomy";
 const categoriesFallback=["Tops","Bottoms","Dresses","Knitwear","Outerwear","Shoes","Accessories"];
 const conditions=["New","Excellent","Very Good","Good","Fair"];
-const blank={sku:"",barcode:"",name:"",description:"",price:"",sale_price:"",category:"Tops",brand:"",size:"",condition:"Good",weight_grams:"",stock_quantity:"1",low_stock_threshold:"0",stock_status:"available" as Product["stock_status"],colour:"",material:"",pattern:"",fit:"",style:"",acquisition_cost:"0",tags:"",search_keywords:"",seo_title:"",seo_description:"",is_featured:false,is_published:false,scheduled_publish_at:""};
+const blank={sku:"",barcode:"",name:"",description:"",price:"",sale_price:"",category:"",brand:"",size:"",condition:"Good",weight_grams:"",stock_quantity:"1",low_stock_threshold:"0",stock_status:"available" as Product["stock_status"],colour:"",material:"",pattern:"",fit:"",style:"",acquisition_cost:"0",tags:"",search_keywords:"",seo_title:"",seo_description:"",is_featured:false,is_published:false,scheduled_publish_at:""};
 function csvCell(v:unknown){const s=Array.isArray(v)?v.join("|"):String(v??"");return '"'+s.replace(/"/g,'""')+'"';}
 function parseCsv(text:string):string[][]{const rows:string[][]=[];let row:string[]=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++;}else if(ch==='"'){quoted=!quoted;}else if(ch===","&&!quoted){row.push(cell);cell="";}else if((ch==="\n"||ch==="\r")&&!quoted){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell="";}else cell+=ch;}row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;}
 const money=(n:number|null|undefined)=>n==null?"—":new Intl.NumberFormat("en-NZ",{style:"currency",currency:"NZD"}).format(Number(n));
@@ -86,7 +86,7 @@ export function OnlineProductInventory({standaloneCreate=false}:{standaloneCreat
   if(publishedFilter==="draft"&&p.is_published)return false;
   const hay=[p.name,p.sku,p.barcode,p.brand,p.category,p.size,p.colour,p.material,p.pattern,p.style,...(p.tags||[]),...(p.search_keywords||[])].join(" ").toLowerCase();
   return hay.includes(query.toLowerCase());
- });return rows.sort((a,b)=>{if(sortBy==="oldest")return new Date(a.created_at).getTime()-new Date(b.created_at).getTime();if(sortBy==="price-low")return Number(a.price)-Number(b.price);if(sortBy==="price-high")return Number(b.price)-Number(a.price);if(sortBy==="name")return a.name.localeCompare(b.name);return new Date(b.created_at).getTime()-new Date(a.created_at).getTime();});},[products,tab,categoryFilter,brandFilter,sizeFilter,conditionFilter,colourFilter,materialFilter,patternFilter,availabilityFilter,publishedFilter,query,sortBy]);
+ });return rows.sort((a,b)=>{if(sortBy==="oldest")return new Date(a.created_at).getTime()-new Date(b.created_at).getTime();if(sortBy==="price-low")return Number(a.sale_price??a.price)-Number(b.sale_price??b.price);if(sortBy==="price-high")return Number(b.sale_price??b.price)-Number(a.sale_price??a.price);if(sortBy==="name")return a.name.localeCompare(b.name);return new Date(b.created_at).getTime()-new Date(a.created_at).getTime();});},[products,tab,categoryFilter,brandFilter,sizeFilter,conditionFilter,colourFilter,materialFilter,patternFilter,availabilityFilter,publishedFilter,query,sortBy]);
  const categories=Array.from(new Set([...categoriesFallback,...taxonomy.filter(x=>x.taxonomy_type==="category"&&x.is_active).map(x=>x.label)]));
  const colours=Array.from(new Set(products.map(x=>x.colour||"").filter(Boolean))).sort();
  const materials=Array.from(new Set(products.map(x=>x.material||"").filter(Boolean))).sort();
@@ -95,7 +95,7 @@ export function OnlineProductInventory({standaloneCreate=false}:{standaloneCreat
  const sizes=Array.from(new Set(products.map(x=>x.size||"").filter(Boolean))).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
  const paidSales=salesRows.filter(x=>x.orders?.payment_status==="paid");const salesRevenue=paidSales.reduce((sum,x)=>sum+Number(x.line_total||0),0);const bestSellers=Object.values(paidSales.reduce((acc:any,x)=>{const key=x.product_name||"Product";acc[key]??={name:key,quantity:0,revenue:0};acc[key].quantity+=Number(x.quantity||0);acc[key].revenue+=Number(x.line_total||0);return acc;},{} as Record<string,{name:string;quantity:number;revenue:number}>)).sort((a:any,b:any)=>b.quantity-a.quantity).slice(0,5);
  const stats={total:activeProducts.length,available:activeProducts.filter(p=>p.stock_status==="available").length,reserved:activeProducts.filter(p=>p.stock_status==="reserved").length,sold:activeProducts.filter(p=>p.stock_status==="sold").length,drafts:activeProducts.filter(p=>!p.is_published).length,published:activeProducts.filter(p=>p.is_published).length,low:activeProducts.filter(p=>p.low_stock_threshold>0&&p.stock_quantity<=p.low_stock_threshold&&p.stock_status==="available").length,stockValue:activeProducts.filter(p=>p.stock_status==="available").reduce((s,p)=>s+Number(p.acquisition_cost||0),0),salesRevenue,retailValue:activeProducts.filter(p=>p.stock_status==="available").reduce((s,p)=>s+Number(p.sale_price??p.price),0)};
- function startNew(){setEditingId(null);setForm({...blank,category:categories[0]||"Tops"});setImages([]);setFiles([]);setShowForm(true);setMessage("");}
+ function startNew(){setEditingId(null);setForm({...blank});setImages([]);setFiles([]);setShowForm(true);setMessage("");}
  function edit(p:Product){window.location.assign("/admin/products/edit/?id="+encodeURIComponent(p.id));}
  function completeCurrentWithMelissa(){
   const suggestion=melissaSuggest({name:form.name,category:form.category||inferCategory(form.name,form.description),brand:form.brand,size:form.size,condition:form.condition,colour:form.colour,material:form.material,fit:form.fit,style:form.style,description:form.description,weight_grams:Number(form.weight_grams)});
@@ -161,7 +161,7 @@ export function OnlineProductInventory({standaloneCreate=false}:{standaloneCreat
          {field("Product name","name","text",true)}
          {field("Brand","brand")}
          {field("Size","size")}
-         <label className="ff-form-field">Category<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}>{categories.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
+         <label className="ff-form-field">Category (optional)<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}><option value="">Auto-detect from product name</option>{categories.map(x=><option key={x} value={x}>{x}</option>)}</select><small>Melissa will suggest a category from the product name if you leave this blank.</small></label>
          <label className="ff-form-field">Condition<select value={form.condition} onChange={e=>setForm({...form,condition:e.target.value})}>{conditions.map(x=><option key={x}>{x}</option>)}</select></label>
          {field("Colour","colour")}
          {field("Material","material")}
