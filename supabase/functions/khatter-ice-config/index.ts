@@ -26,7 +26,9 @@ Deno.serve(async (req) => {
       return json({ error: "Call authentication is not configured." }, 503);
     }
 
-    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "");
+    const authHeader = req.headers.get("Authorization") || "";
+    const tokenMatch = authHeader.match(/^Bearer\s+(.+)$/i);
+    const token = tokenMatch?.[1]?.trim() || "";
     if (!token) return json({ error: "Sign in is required." }, 401);
 
     const client = createClient(projectUrl, anonKey, {
