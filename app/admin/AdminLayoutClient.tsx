@@ -153,17 +153,15 @@ function AdminWorkspaceBar({ pathname }: { pathname: string }) {
   );
 }
 
-function AdminSidebar() {
+function AdminSidebar({ mobileOpen, onMobileOpenChange }: { mobileOpen: boolean; onMobileOpenChange: (open: boolean) => void }) {
   const pathname = usePathname() || "/admin/";
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => { setMobileOpen(false); }, [pathname]);
+  useEffect(() => { onMobileOpenChange(false); }, [pathname, onMobileOpenChange]);
   useEffect(() => {
     if (!mobileOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") onMobileOpenChange(false); };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [mobileOpen]);
+  }, [mobileOpen, onMobileOpenChange]);
 
   const currentPath = pathname.endsWith("/") ? pathname : pathname + "/";
   const allLinks = workspaceGroups.flatMap(group => group.items);
@@ -178,13 +176,13 @@ function AdminSidebar() {
           <span className="admin-brand-monogram">F&amp;F</span>
           <span className="admin-shared-brand-copy"><strong>Fate &amp; Found</strong><small>PRIVATE BUSINESS WORKSPACE</small></span>
         </a>
-        <button type="button" className="admin-mobile-menu-toggle" aria-expanded={mobileOpen} aria-controls="admin-mobile-navigation" onClick={() => setMobileOpen(value => !value)}>
+        <button type="button" className="admin-mobile-menu-toggle" aria-expanded={mobileOpen} aria-controls="admin-mobile-navigation" onClick={() => onMobileOpenChange(!mobileOpen)}>
           <AdminIcon name={mobileOpen ? "close" : "menu"} size={17}/>
           <span>{mobileOpen ? "Close" : "Menu"}</span>
         </button>
       </div>
 
-      <nav id="admin-mobile-navigation" className="admin-sidebar-navigation" aria-label="Dashboard workspace" onClick={event => { if ((event.target as HTMLElement).closest("a")) setMobileOpen(false); }}>
+      <nav id="admin-mobile-navigation" className="admin-sidebar-navigation" aria-label="Dashboard workspace" onClick={event => { if ((event.target as HTMLElement).closest("a")) onMobileOpenChange(false); }}>
         {workspaceGroups.map(group => {
           const activeGroup = group.items.some(link => activeHref === link.href);
           const links = (
@@ -270,17 +268,11 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     else if (mobileMenuIsOpen && onSidebar && dx < -78) setMobileMenuIsOpen(false);
   };
 
-  useEffect(() => {
-    const close = () => setMobileMenuIsOpen(false);
-    window.addEventListener("ff:close-admin-mobile-navigation", close);
-    return () => window.removeEventListener("ff:close-admin-mobile-navigation", close);
-  }, []);
-
   return (
     <>
       {hasSession ? (
         <div className="admin-shared-shell" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          <AdminSidebar/>
+          <AdminSidebar mobileOpen={mobileMenuIsOpen} onMobileOpenChange={setMobileMenuIsOpen}/>
           <div className="admin-shared-content" key={normalizedPath}>
             {!sectorRoutes.has(normalizedPath) && <AdminWorkspaceBar pathname={normalizedPath}/>}
             {children}
