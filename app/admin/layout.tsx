@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./admin-liquid-glass.css";
 import "./admin-overhaul.css";
+import "./product-inventory.css";
 import AdminLayoutClient from "./AdminLayoutClient";
 
 export const metadata: Metadata = {
