@@ -288,10 +288,10 @@ export default function MelissaAssistant({ fullPage = false }: { fullPage?: bool
 
       setAgentStage("Preparing your result");
       setMessages(old => [...old, { id: userId + 1, role: "assistant", text: response?.text || "I couldn't complete that request.", links: response?.links }]);
-      await logActivity("agent_request", "Melissa handled a workspace request.", pathname);
+      await logActivity("navigation_help", "Melissa handled a workspace request.", pathname);
     } catch (error) {
       setMessages(old => [...old, { id: userId + 1, role: "assistant", text: error instanceof Error ? error.message : "Melissa could not complete that operation. Please try again." }]);
-      await logActivity("agent_error", "A workspace request could not be completed.", pathname);
+      await logActivity("navigation_help", "A workspace request could not be completed.", pathname);
     } finally {
       setBusy(false);
       setAgentStage("");
@@ -313,7 +313,7 @@ export default function MelissaAssistant({ fullPage = false }: { fullPage?: bool
       if (error) throw error;
       setPendingTask(null);
       setMessages(old => [...old, { id: Date.now(), role: "assistant", text: "Task added to Daily Operations. It is saved as open and dated for today in New Zealand time." , links: [{ label: "View Daily Operations", href: "/admin/daily-operations/" }] }]);
-      await logActivity("task_created", "Created an approved Daily Operations task: " + pendingTask.title, "/admin/daily-operations/");
+      await logActivity("task_prepared", "Created an approved Daily Operations task: " + pendingTask.title, "/admin/daily-operations/");
     } catch (error) {
       setMessages(old => [...old, { id: Date.now(), role: "assistant", text: error instanceof Error ? error.message : "The task could not be saved." }]);
     } finally {
