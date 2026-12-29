@@ -981,7 +981,7 @@
     gap: 7px !important;
   }
 
-  .admin-shared-content .admin-shared-content :where(button, a.button, .button) {
+  .admin-shared-content :where(button, a.button, .button) {
     max-width: 100%;
   }
 
