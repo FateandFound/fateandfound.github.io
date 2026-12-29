@@ -69,7 +69,7 @@ const workspaceGroups = [
     { label: "Reports & Analytics", href: "/admin/reports-hub/", icon: "chart" as IconName },
   ]},
   { label: "ADMINISTRATION", icon: "shield" as IconName, items: [
-    { label: "Business Systems", href: "/admin/business-systems/", icon: "shield" as IconName },
+    { label: "Business Systems", href: "/admin/business-systems/", icon: "shield" as IconName },\n    { label: "Management Centre", href: "/admin/management-centre/", icon: "clipboard" as IconName },
     { label: "Team & Administration", href: "/admin/team-hub/", icon: "users" as IconName },
     { label: "Khatter · Team Chat", href: "/admin/team/?tab=messages", icon: "message" as IconName },
     { label: "Melissa · Agent", href: "/admin/melissa/", icon: "brain" as IconName },
@@ -96,7 +96,7 @@ const pageTitles: Array<[string, string]> = [
   ["/admin/finance/reconciliation/", "Finance reconciliation"],
   ["/admin/social-media-studio/", "Social Media Studio"],
   ["/admin/melissa-management/", "Melissa Management"],
-  ["/admin/daily-operations/", "Daily Operations"],
+  ["/admin/daily-operations/", "Daily Operations"],\n  ["/admin/management-centre/", "Management Centre"],
   ["/admin/persistence-audit/", "Storage & Persistence Audit"],
   ["/admin/style-archive/", "Style Archive"],
   ["/admin/founder-story/", "Founder & Our Story"],
