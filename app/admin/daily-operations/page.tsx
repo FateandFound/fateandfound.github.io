@@ -1,7 +1,7 @@
 "use client";
 import {FormEvent,useCallback,useEffect,useState} from "react";
 import {supabase} from "@/lib/supabase";
-type Task={id:string;task_type:"task"|"opening"|"closing";title:string;details:string|null;assigned_to:string|null;status:"open"|"in_progress"|"completed"};
+type Task={id:string;task_type:"task"|"opening"|"closing";title:string;details:string|null;assigned_to:string|null;status:"open"|"in_progress"|"completed";created_at:string;updated_at:string;completed_at:string|null;task_date:string};
 const dateKey=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Pacific/Auckland",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const nice=(s:string)=>s.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase());
 const when=(s:string)=>new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",dateStyle:"medium",timeStyle:"short"}).format(new Date(s));
