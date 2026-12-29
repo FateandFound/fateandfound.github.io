@@ -74,6 +74,7 @@ export default function KhatterCalls({ members, uid, request, compact = false }:
   const [statusText, setStatusText] = useState("");
   const [history, setHistory] = useState<CallRow[]>([]);
   const [speakerMuted, setSpeakerMuted] = useState(false);
+  const [audioPlaybackBlocked, setAudioPlaybackBlocked] = useState(false);
   const [micMuted, setMicMuted] = useState(false);
   const [cameraOff, setCameraOff] = useState(false);
   const [screenSharing, setScreenSharing] = useState(false);
@@ -131,6 +132,7 @@ export default function KhatterCalls({ members, uid, request, compact = false }:
     setMicMuted(false);
     setCameraOff(false);
     setSpeakerMuted(false);
+    setAudioPlaybackBlocked(false);
     setScreenSharing(false);
     setRelayAvailable(null);
   }, []);
@@ -289,8 +291,8 @@ export default function KhatterCalls({ members, uid, request, compact = false }:
     const play = async (element: HTMLMediaElement | null, stream: MediaStream | null) => {
       if (!element || !stream) return;
       element.srcObject = stream;
-      try { await element.play(); }
-      catch { if (live) setStatusText("Call connected · tap Enable audio if sound is muted by your browser."); }
+      try { await element.play(); if (live && element === audioRef.current) setAudioPlaybackBlocked(false); }
+      catch { if (live && element === audioRef.current) { setAudioPlaybackBlocked(true); setStatusText("Call connected · enable audio to hear the other participant."); } }
     };
     if (remoteStream) {
       void play(audioRef.current, remoteStream);
@@ -434,6 +436,21 @@ export default function KhatterCalls({ members, uid, request, compact = false }:
     setSpeakerMuted(next);
   };
 
+  const enableAudio = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.muted = false;
+    setSpeakerMuted(false);
+    try {
+      await audio.play();
+      setAudioPlaybackBlocked(false);
+      setStatusText("Audio enabled");
+    } catch {
+      setAudioPlaybackBlocked(true);
+      setStatusText("Audio is still blocked. Check your browser's site sound and media permissions.");
+    }
+  };
+
   const toggleScreenShare = async () => {
     if (!pc.current || !local.current || active?.call_type !== "video") return;
     if (screen.current) {
@@ -504,7 +521,7 @@ export default function KhatterCalls({ members, uid, request, compact = false }:
         <div className="khatter-call-video-stage">
           <video ref={videoRef} autoPlay playsInline muted className="khatter-remote-video"/>
           {!remoteStream && <div className="khatter-remote-placeholder"><span>{remoteName.split(/\s+/).map(part => part[0]).slice(0, 2).join("").toUpperCase()}</span><strong>Connecting to {remoteName}…</strong></div>}
-          <div className="khatter-local-video-tile"><video ref={localVideoRef} autoPlay muted playsInline/><span>You {screenSharing ? "· Screen" : ""}</span></div>
+          <div className="khatter-local-video-tile"><video ref={localVideoRef} autoPlay muted playsInline/><span>You</span></div>
         </div>
       ) : (
         <div className="khatter-voice-stage"><span className="khatter-voice-avatar"><CallIcon name="phone" size={28}/></span><strong>{remoteName}</strong><small>{statusText || "Secure voice call"}</small></div>
@@ -514,7 +531,8 @@ export default function KhatterCalls({ members, uid, request, compact = false }:
         <button type="button" className={micMuted ? "is-muted" : ""} onClick={toggleMic} aria-label={micMuted ? "Unmute microphone" : "Mute microphone"} title={micMuted ? "Unmute microphone" : "Mute microphone"}><CallIcon name={micMuted ? "micOff" : "mic"}/><span>{micMuted ? "Unmute" : "Mute"}</span></button>
         {isVideoCall && <button type="button" className={cameraOff ? "is-muted" : ""} onClick={toggleCamera} aria-label={cameraOff ? "Turn camera on" : "Turn camera off"} title={cameraOff ? "Turn camera on" : "Turn camera off"}><CallIcon name={cameraOff ? "cameraOff" : "camera"}/><span>{cameraOff ? "Camera on" : "Camera off"}</span></button>}
         {isVideoCall && <button type="button" className={screenSharing ? "is-selected" : ""} onClick={() => void toggleScreenShare()} aria-label={screenSharing ? "Stop sharing screen" : "Share screen"} title={screenSharing ? "Stop sharing screen" : "Share screen"}><CallIcon name="share"/><span>{screenSharing ? "Stop share" : "Share"}</span></button>}
-        <button type="button" className={speakerMuted ? "is-muted" : ""} onClick={toggleSpeaker} aria-label={speakerMuted ? "Unmute speaker" : "Mute speaker"} title={speakerMuted ? "Unmute speaker" : "Mute speaker"}><CallIcon name={speakerMuted ? "volumeOff" : "volume"}/><span>Speaker</span></button>
+        {audioPlaybackBlocked && <button type="button" onClick={() => void enableAudio()} aria-label="Enable audio" title="Enable audio"><CallIcon name="volume"/><span>Enable audio</span></button>}
+        <button type="button" className={speakerMuted ? "is-muted" : ""} onClick={toggleSpeaker} aria-label={speakerMuted ? "Unmute speaker" : "Mute speaker"} title={speakerMuted ? "Unmute speaker" : "Mute speaker"}><CallIcon name={speakerMuted ? "volumeOff" : "volume"}/><span>{speakerMuted ? "Unmute" : "Speaker"}</span></button>
         <button type="button" className="khatter-call-end" onClick={() => void endCall()} aria-label="End call" title="End call"><CallIcon name="end"/><span>End</span></button>
       </div>
       {relayAvailable === false && <p className="khatter-call-network-note">Direct network routing is in use. Calls on restrictive networks may need the secure relay.</p>}
