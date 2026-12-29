@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./admin-liquid-glass.css";
 import "./admin-overhaul.css";
 import "./product-inventory.css";
+import "./admin-responsive-spacing.css";
 import AdminLayoutClient from "./AdminLayoutClient";
 
 export const metadata: Metadata = {
