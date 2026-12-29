@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
 
 type TeamPerson = { auth_user_id: string | null; email: string; display_name: string; is_active: boolean };
@@ -14,7 +15,7 @@ type IconName = "phone" | "video" | "mic" | "micOff" | "camera" | "cameraOff" | 
 const FALLBACK_ICE_SERVERS: RTCIceServer[] = [{ urls: "stun:stun.l.google.com:19302" }];
 
 function CallIcon({ name, size = 17 }: { name: IconName; size?: number }) {
-  const paths: Record<IconName, React.ReactNode> = {
+  const paths: Record<IconName, ReactNode> = {
     phone: <><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2-2-5Z"/></>,
     video: <><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></>,
     mic: <><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></>,
@@ -48,9 +49,10 @@ async function getIceServers(): Promise<{ servers: RTCIceServer[]; relayAvailabl
   return { servers: FALLBACK_ICE_SERVERS, relayAvailable: false };
 }
 
-function formatDuration(startedAt: string | null) {
+function formatDuration(startedAt: string | null, endedAt: string | null = null) {
   if (!startedAt) return "00:00";
-  const seconds = Math.max(0, Math.floor((Date.now() - new Date(startedAt).getTime()) / 1000));
+  const finish = endedAt ? new Date(endedAt).getTime() : Date.now();
+  const seconds = Math.max(0, Math.floor((finish - new Date(startedAt).getTime()) / 1000));
   return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
 }
 
@@ -544,7 +546,7 @@ export default function KhatterCalls({ members, uid, request, compact = false }:
         <div className="khatter-call-history-list">
           {filteredHistory.length ? filteredHistory.map(call => {
             const other = personName(call.caller_id === uid ? call.callee_id : call.caller_id);
-            const duration = call.answered_at && call.ended_at ? formatDuration(call.answered_at) : call.answered_at ? "Connected" : "Not answered";
+            const duration = call.answered_at ? formatDuration(call.answered_at, call.ended_at) : "Not answered";
             return <article key={call.id}>
               <span className={"khatter-history-kind " + call.call_type}><CallIcon name={call.call_type === "video" ? "video" : "phone"} size={16}/></span>
               <div className="khatter-history-main"><strong>{other}</strong><span>{call.caller_id === uid ? "Outgoing" : "Incoming"} {call.call_type} call · {new Date(call.created_at).toLocaleString("en-NZ", { dateStyle: "medium", timeStyle: "short" })}</span></div>
