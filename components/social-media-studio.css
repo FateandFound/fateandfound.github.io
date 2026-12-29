@@ -1,76 +1,42 @@
-.sms-page{min-height:100vh;background:#fff9fc;color:#493342;font-family:Arial,sans-serif;padding-bottom:60px}.sms-top{padding:48px clamp(22px,6vw,90px);background:linear-gradient(115deg,#f4d1e1,#f9e7df 55%,#e6ddf5);display:flex;align-items:center;justify-content:space-between;gap:30px}.sms-top>div:first-child{max-width:760px}.sms-top span,.sms-top>div>span{font-size:10px;letter-spacing:.18em;color:#96617d}.sms-top h1{font:clamp(38px,5vw,62px)/1.1 Georgia,serif;margin:12px 0}.sms-top h1 em{color:#ad6d91;font-weight:400}.sms-top p{font-size:13px;line-height:1.8;color:#785f70;max-width:650px}.sms-top-mark{width:116px;height:116px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font:36px Georgia;color:#fff;box-shadow:0 0 0 15px #ffffff35,0 0 0 34px #ffffff20}.sms-top-mark span{font:inherit;color:#fff}.sms-wrap{max-width:1450px;margin:26px auto;padding:0 24px}.sms-tabs{display:flex;gap:6px;overflow:auto;border-bottom:1px solid #eadce5;margin-bottom:24px}.sms-tabs button{border:0;background:transparent;padding:14px 18px;color:#947b8a;font-size:11px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}.sms-tabs button.on{color:#8d4f72;border-color:#b86d91;font-weight:700}.sms-welcome{padding:28px;border-radius:22px;background:linear-gradient(120deg,#f9e8f0,#f2eafa);display:flex;align-items:center;justify-content:space-between;gap:20px}.sms-welcome>div:first-child{max-width:650px}.sms-welcome small,.sms-section-head small,.sms-generator>small,.sms-editor>small{font-size:9px;letter-spacing:.16em;color:#a16b89}.sms-welcome h2,.sms-section-head h2,.sms-generator h2,.sms-editor h2{font:30px Georgia,serif;margin:8px 0}.sms-welcome p,.sms-section-head p,.sms-generator p{font-size:11px;line-height:1.8;color:#826c7c}.sms-welcome button,.sms-section-head>button,.sms-idea-grid button,.sms-post-list button,.sms-pipeline button,.sms-editor-actions button{border:1px solid #e5cbd9;background:#fff;border-radius:30px;padding:11px 16px;color:#80516c;font-size:10px;cursor:pointer}.sms-platforms{display:flex;flex-wrap:wrap;gap:8px;max-width:270px;justify-content:flex-end}.sms-p{padding:12px 15px;border-radius:14px;background:#fff;font-size:10px;font-weight:700;box-shadow:0 8px 20px #75566c0d}.sms-p0{color:#26202a}.sms-p1{color:#b24e82}.sms-p2{color:#5275a5}.sms-p3{color:#bb4d4d}.sms-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0 32px}.sms-stats article{padding:18px;border:1px solid #efdee7;border-radius:15px;background:#fff}.sms-stats small{display:block;color:#977d8d;font-size:10px}.sms-stats strong{display:block;font:30px Georgia,serif;margin-top:8px;color:#8e5876}.sms-section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:28px 0 15px}.sms-section-head h2{margin-bottom:4px}.sms-idea-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.sms-idea-grid article{padding:18px;border:1px solid #efdee7;border-radius:17px;background:#fff;display:flex;flex-direction:column;min-height:220px}.sms-idea-grid article>span{font-size:9px;color:#a16b89}.sms-idea-grid article>small{font-size:8px;letter-spacing:.14em;color:#b2a0ab;margin-top:13px}.sms-idea-grid h3{font:19px Georgia,serif;margin:10px 0}.sms-idea-grid p{font-size:10px;line-height:1.7;color:#806c7b}.sms-idea-grid button{margin-top:auto;align-self:flex-start}.sms-pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sms-pipeline button{border-radius:14px;display:flex;justify-content:space-between;padding:16px}.sms-pipeline b{font-size:18px}.sms-filters{display:flex;gap:10px;margin:15px 0}.sms-filters input{flex:1}.sms-filters input,.sms-filters select,.sms-generator input,.sms-generator select,.sms-editor input,.sms-editor select,.sms-editor textarea{width:100%;border:1px solid #e7d5df;border-radius:10px;padding:11px;background:#fff;color:#513d4c;font:11px Arial;box-sizing:border-box}.sms-post-list{display:grid;gap:7px;margin-top:15px}.sms-post-list button{display:grid;grid-template-columns:100px 1fr 150px;text-align:left;border-radius:10px;align-items:center}.sms-post-list small{text-align:right;color:#a18c99}.sms-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.sms-calendar article{min-height:170px;padding:10px;border:1px solid #efdee7;background:#fff;border-radius:13px}.sms-calendar header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sms-calendar header small{font-size:9px;color:#a17d91}.sms-calendar header b{font:22px Georgia,serif}.sms-calendar article>button{width:100%;display:block;text-align:left;border:0;border-radius:8px;background:#f9edf3;padding:8px;margin:5px 0;font-size:9px;color:#694c60;cursor:pointer}.sms-calendar article>button strong,.sms-calendar article>button small{display:block;font-size:8px;color:#a36b89;margin-bottom:3px}.sms-calendar article>.sms-add-day{background:transparent;border:1px dashed #e4cbd8;text-align:center;color:#a17d91}.sms-planner{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);gap:16px;align-items:start}.sms-generator,.sms-editor{padding:22px;border:1px solid #efdee7;border-radius:18px;background:#fff}.sms-generator label,.sms-editor label{display:block;font-size:9px;color:#846b7b;margin:13px 0}.sms-generator label input,.sms-generator label select,.sms-editor label input,.sms-editor label select,.sms-editor label textarea{display:block;margin-top:6px}.sms-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sms-primary{border:0;border-radius:30px;background:#68465d;color:white;padding:14px 20px;font-size:10px;font-weight:700;cursor:pointer;margin-top:8px}.sms-editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.sms-editor-actions .sms-danger{color:#a44e60;border-color:#eccbd1}.sms-empty{padding:40px 15px;text-align:center;color:#9b8493;font-size:11px;background:#fbf6f9;border-radius:12px}.sms-library{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sms-library article{padding:22px;border:1px solid #efdee7;border-radius:16px;background:#fff}.sms-library small{font-size:9px;letter-spacing:.14em;color:#a16b89}.sms-library h3{font:23px Georgia,serif;margin:12px 0}.sms-library p{font-size:11px;line-height:1.8;color:#806c7b}.sms-note{margin-top:20px;padding:16px;border-radius:12px;background:#f6edf3;color:#8d7182;font-size:10px;line-height:1.7}@media(max-width:900px){.sms-idea-grid{grid-template-columns:repeat(2,1fr)}.sms-calendar{grid-template-columns:repeat(4,1fr)}.sms-planner{grid-template-columns:1fr}.sms-library{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.sms-top{padding:30px 20px}.sms-top-mark{width:68px;height:68px;font-size:22px;flex-shrink:0}.sms-wrap{padding:0 12px}.sms-welcome{padding:20px;display:block}.sms-platforms{justify-content:flex-start;margin-top:18px}.sms-stats{grid-template-columns:repeat(2,1fr)}.sms-section-head{align-items:flex-start}.sms-section-head h2,.sms-welcome h2{font-size:25px}.sms-idea-grid{grid-template-columns:1fr}.sms-pipeline{grid-template-columns:repeat(2,1fr)}.sms-filters{flex-wrap:wrap}.sms-filters input{flex-basis:100%}.sms-post-list button{grid-template-columns:70px 1fr}.sms-post-list small{grid-column:2;text-align:left}.sms-calendar{grid-template-columns:repeat(2,1fr)}.sms-library{grid-template-columns:1fr}.sms-two{grid-template-columns:1fr}.sms-editor,.sms-generator{padding:16px}}
 
-.sms-account-shortcut{flex-basis:100%;border:1px solid #ffffffb8;background:#ffffffb8;border-radius:30px;padding:11px 14px;color:#80516c;font-size:10px;cursor:pointer}
-.sms-setup-badge{font-size:9px;letter-spacing:.12em;color:#95617d;background:#f6e8ef;border:1px solid #ead2df;border-radius:30px;padding:9px 13px;white-space:nowrap}
-.sms-security-note{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid #e8d6e1;background:linear-gradient(110deg,#fff,#fbf3f7);border-radius:15px;margin:18px 0 20px}
-.sms-security-note strong{font:17px Georgia,serif;color:#80516c;min-width:130px}.sms-security-note span{font-size:11px;line-height:1.8;color:#806c7b}
-.sms-account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.sms-account-card{display:flex;flex-direction:column;min-height:220px;padding:20px;border:1px solid #eddee6;border-radius:18px;background:#fff;box-shadow:0 8px 28px #72526808}
-.sms-account-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;font-weight:700;background:#f8edf3;color:#96617d}
-.sms-account-copy{flex:1}.sms-account-copy>small{display:block;margin-top:16px;font-size:8px;letter-spacing:.15em;color:#b18a9e}.sms-account-copy h3{font:23px Georgia,serif;margin:6px 0}.sms-account-copy p{font-size:10px;line-height:1.75;color:#806c7b;max-width:460px}
-.sms-account-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #f1e7ed}.sms-disconnected{display:flex;align-items:center;gap:7px;font-size:9px;color:#987f8e}.sms-disconnected i{width:7px;height:7px;border-radius:50%;background:#c8b8c1}
-.sms-account-footer button{border:1px solid #e4cbd8;background:#fff;border-radius:30px;padding:10px 14px;color:#80516c;font-size:10px;cursor:pointer}.sms-account-footer button:hover,.sms-account-shortcut:hover{background:#f7eaf1}
-.sms-modal-backdrop{position:fixed;inset:0;z-index:1000;background:#38243370;display:grid;place-items:center;padding:18px}
-.sms-connect-modal{position:relative;width:min(100%,520px);padding:30px;border-radius:22px;background:#fffaff;box-shadow:0 24px 80px #2d182d35;color:#493342}
-.sms-connect-modal>small{font-size:9px;letter-spacing:.16em;color:#a16b89}.sms-connect-modal h2{font:29px Georgia,serif;margin:10px 0}.sms-connect-modal p,.sms-connect-modal li{font-size:11px;line-height:1.8;color:#806c7b}.sms-connect-modal ol{padding-left:20px}.sms-modal-close{position:absolute;right:16px;top:13px;border:0;background:transparent;font-size:25px;color:#987c8d;cursor:pointer}.sms-modal-note{padding:13px;border-radius:11px;background:#f7edf3;font-size:10px;line-height:1.7;color:#805d72;margin:16px 0}
-@media(max-width:650px){.sms-account-grid{grid-template-columns:1fr}.sms-security-note{display:block}.sms-security-note span{display:block;margin-top:8px}.sms-account-card{min-height:205px}.sms-account-footer{align-items:flex-start;flex-direction:column}.sms-connect-modal{padding:25px 20px}}
-
-
-/* Social Studio organisation pass — deliberately leaves the hero banner untouched. */
-.sms-navigation{display:flex;align-items:stretch;justify-content:space-between;gap:18px;padding:12px 16px;margin:0 0 26px;border:1px solid #eee0e8;border-radius:16px;background:#fff;box-shadow:0 8px 24px #69465a08}
-.sms-nav-group{display:flex;flex-direction:column;gap:7px;min-width:0}
-.sms-nav-group>span{padding-left:9px;font-size:8px;letter-spacing:.16em;font-weight:700;color:#ad8b9e}
-.sms-nav-channels{padding-left:18px;border-left:1px solid #eee2e9}
-.sms-tabs{display:flex;gap:4px;overflow-x:auto;border:0;margin:0;padding:0;scrollbar-width:thin}
-.sms-tabs button{padding:10px 14px;border:1px solid transparent;border-radius:9px;color:#806b7a;font-size:10px;transition:background .18s ease,border-color .18s ease,color .18s ease}
-.sms-tabs button:hover{background:#fbf3f7;color:#80516c}
-.sms-tabs button.on{background:#f8eaf1;border:1px solid #edd5e1;color:#804b69;border-bottom:1px solid #edd5e1}
-.sms-section-head{align-items:center;margin:30px 0 16px}
-.sms-section-head>div{min-width:0}
-.sms-section-head>button{flex-shrink:0}
-.sms-stats{gap:14px;margin:18px 0 34px}
-.sms-stats article,.sms-idea-grid article,.sms-library article,.sms-generator,.sms-editor{box-shadow:0 5px 22px #69465a07;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.sms-idea-grid article:hover,.sms-library article:hover{transform:translateY(-2px);border-color:#e5c6d7;box-shadow:0 12px 28px #69465a10}
-.sms-idea-grid article{min-height:230px;padding:20px}
-.sms-idea-grid article>span{font-weight:700}
-.sms-idea-grid h3{line-height:1.25}
-.sms-idea-grid p{margin:5px 0 9px}
-.sms-idea-grid button,.sms-section-head>button,.sms-editor-actions button,.sms-account-footer button{transition:background .18s ease,border-color .18s ease,transform .18s ease}
-.sms-idea-grid button:hover,.sms-section-head>button:hover,.sms-editor-actions button:hover,.sms-account-footer button:hover{background:#f8eaf1;border-color:#dfbfd0}
-.sms-filters{padding:12px;border:1px solid #efdee7;border-radius:13px;background:#fff}
-.sms-filters input,.sms-filters select{min-height:40px}
-.sms-post-list{gap:8px}
-.sms-post-list button{padding:13px 16px;border-color:#eee0e8;background:#fff}
-.sms-post-list button:hover{background:#fcf6f9;border-color:#e5cbd9}
-.sms-calendar article{padding:12px;border-color:#eee0e8;box-shadow:0 4px 14px #69465a06}
-.sms-calendar article>button:not(.sms-add-day){line-height:1.5}
-.sms-planner{gap:18px}
-.sms-generator,.sms-editor{padding:25px}
-.sms-generator label,.sms-editor label{font-size:10px}
-.sms-generator input,.sms-generator select,.sms-editor input,.sms-editor select,.sms-editor textarea{min-height:40px}
-.sms-generator textarea,.sms-editor textarea{line-height:1.65;resize:vertical}
-.sms-primary{min-height:42px;transition:filter .18s ease,transform .18s ease}
-.sms-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.sms-library{gap:14px}
-.sms-library article{min-height:175px}
-.sms-account-grid{gap:16px}
-.sms-account-card{min-height:230px;padding:22px}
-.sms-account-copy p{font-size:11px}
-.sms-security-note{align-items:center}
-.sms-note{border:1px solid #ecdee6}
-@media(max-width:760px){
- .sms-navigation{flex-direction:column;gap:12px;padding:12px}
- .sms-nav-channels{padding:12px 0 0;border-left:0;border-top:1px solid #eee2e9}
- .sms-tabs button{padding:10px 12px}
- .sms-stats{gap:9px}
- .sms-stats article{padding:15px}
- .sms-section-head{flex-direction:column;align-items:flex-start}
- .sms-generator,.sms-editor{padding:18px}
-}
-@media(max-width:600px){
- .sms-navigation{margin-bottom:20px}
- .sms-tabs{width:100%}
- .sms-tabs button{flex:0 0 auto}
- .sms-calendar article{min-height:150px}
- .sms-account-card{padding:18px}
-}
+/* Full studio workspace overhaul. Existing blush hero/banner intentionally retained. */
+.sms-page{background:#fff9fc;color:#493342}.sms-wrap{max-width:1500px}
+.sms-navigation{align-items:center;padding:14px 18px;border-radius:18px;gap:18px}
+.sms-nav-group{flex:1}.sms-create{flex-shrink:0;border:0;border-radius:30px;background:#704b63;color:#fff;padding:13px 20px;font-size:11px;cursor:pointer}
+.sms-create:hover{background:#8a5d79}.sms-toast{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;margin:0 0 18px;background:#f7eaf1;border:1px solid #ead3df;border-radius:12px;color:#80516c;font-size:11px}.sms-toast button{border:0;background:none;color:inherit;font-size:20px;cursor:pointer}
+.sms-welcome{padding:34px;box-shadow:0 12px 34px #704b6310}.sms-welcome-actions{display:flex;gap:10px;margin-top:20px}.sms-welcome-actions>button:not(.sms-primary){border:1px solid #e5cbd9;background:#fff;border-radius:30px;padding:12px 17px;color:#80516c;font-size:10px;cursor:pointer}
+.sms-platforms{max-width:300px}.sms-platforms>small{flex-basis:100%;text-align:right;color:#a17d91;font-size:8px;letter-spacing:.15em;margin-top:8px}
+.sms-stats article{padding:21px;border-radius:17px;box-shadow:0 5px 22px #69465a08}.sms-stats strong{font-size:34px}
+.sms-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+.sms-panel{padding:23px;border:1px solid #efdee7;border-radius:18px;background:#fff;box-shadow:0 5px 22px #69465a07}
+.sms-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.sms-panel-head small{font-size:9px;letter-spacing:.16em;color:#a16b89}.sms-panel-head h2{font:25px Georgia,serif;margin:7px 0}
+.sms-panel-head>button{border:0;background:transparent;color:#8d5876;font-size:10px;cursor:pointer}
+.sms-pipeline-row{width:100%;display:flex;align-items:center;gap:12px;padding:13px 4px;border:0;border-bottom:1px solid #f3e9ef;background:#fff;text-align:left;color:#715a6b;font-size:11px;cursor:pointer}
+.sms-pipeline-row b{margin-left:auto;color:#8d5876;font:20px Georgia,serif}.sms-pipeline-row i{font-style:normal;color:#b18a9e}
+.sms-status-dot{width:8px;height:8px;border-radius:50%;background:#c5a4b5}.sms-ready{background:#83aa91}.sms-scheduled{background:#8d9fc5}.sms-published{background:#8d9b85}.sms-draft{background:#d3ad76}
+.sms-upcoming{width:100%;display:grid;grid-template-columns:82px 1fr;gap:4px 12px;padding:12px 0;border:0;border-bottom:1px solid #f3e9ef;background:#fff;text-align:left;cursor:pointer}
+.sms-upcoming span{grid-row:span 2;font-size:10px;color:#a16b89}.sms-upcoming b{font:14px Georgia,serif;color:#61495a}.sms-upcoming small{font-size:9px;color:#a18b98}
+.sms-muted{color:#a18b98;font-size:10px}.sms-channel-mix{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sms-channel-mix article{display:flex;align-items:center;gap:10px;padding:15px;border:1px solid #efdee7;border-radius:14px;background:#fff}
+.sms-channel-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#f8edf3;font-weight:bold}
+.sms-channel-mix article div{display:grid;gap:4px;min-width:0}.sms-channel-mix b{font-size:10px}.sms-channel-mix small{font-size:8px;color:#a18b98}.sms-channel-mix button{margin-left:auto;border:0;background:none;color:#8d5876;font-size:9px;cursor:pointer}
+.sms-content-layout{display:grid;grid-template-columns:minmax(240px,.72fr) minmax(0,1.5fr);gap:15px;align-items:start}
+.sms-post-list{max-height:calc(100vh - 250px);overflow:auto;margin:0;padding:7px;border:1px solid #efdee7;border-radius:16px;background:#fff}
+.sms-post-list button{display:grid;gap:6px;width:100%;padding:14px;border:0;border-bottom:1px solid #f3e9ef;border-radius:9px;background:#fff;text-align:left;cursor:pointer}
+.sms-post-list button:hover,.sms-post-list button.selected{background:#fbf1f6}.sms-post-list button b{font:15px Georgia,serif;color:#60485a}.sms-post-list button small{font-size:9px;color:#a18b98}
+.sms-post-meta{font-size:8px;letter-spacing:.08em;color:#a16b89}.sms-editor{min-width:0}.sms-editor h2{font-size:26px}.sms-editor label,.sms-modal-backdrop label{display:block;margin:12px 0;color:#846b7b;font-size:10px}.sms-editor label input,.sms-editor label select,.sms-editor label textarea,.sms-modal-backdrop input{display:block;margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #e7d5df;border-radius:10px;padding:11px;background:#fff;color:#513d4c;font:11px Arial}.sms-editor textarea{line-height:1.6;resize:vertical}
+.sms-status-pill{padding:7px 10px;border-radius:30px;background:#f6edf3;color:#80516c;font-size:9px;white-space:nowrap}
+.sms-danger{color:#a44e60!important;border-color:#eccbd1!important}
+.sms-calendar-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:18px 0}.sms-calendar-toolbar h3{margin-right:auto;font:23px Georgia,serif}.sms-calendar-toolbar button{border:1px solid #ead8e2;background:#fff;border-radius:9px;padding:9px 13px;color:#80516c;cursor:pointer}
+.sms-month-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.sms-weekday{text-align:center;padding:8px;color:#a17d91;font-size:9px;letter-spacing:.1em}
+.sms-month-grid article{min-height:125px;padding:8px;border:1px solid #efdee7;border-radius:10px;background:#fff;overflow:hidden}
+.sms-month-grid article.muted-day{opacity:.42}.sms-month-grid article header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}.sms-month-grid article header b{font:17px Georgia,serif}.sms-month-grid article header button{border:0;background:transparent;color:#a16b89;cursor:pointer}
+.sms-calendar-item{display:block;width:100%;margin:4px 0;padding:6px;border:0;border-radius:6px;background:#f8edf3;color:#694c60;text-align:left;font-size:8px;line-height:1.35;cursor:pointer;overflow:hidden}.sms-calendar-item strong{display:block;font-size:7px;color:#a16b89}.sms-calendar-item.sms-published{background:#edf3ed}.sms-calendar-item.sms-scheduled{background:#eef0f8}
+.sms-campaign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.sms-campaign-grid article{padding:21px;border:1px solid #efdee7;border-radius:16px;background:#fff}.sms-campaign-grid article>small,.sms-library article>small{font-size:8px;letter-spacing:.14em;color:#a16b89}.sms-campaign-grid h3{font:22px Georgia,serif;margin:12px 0 6px}.sms-campaign-grid p{font-size:10px;color:#806c7b;line-height:1.6}.sms-campaign-grid article>span{font-size:9px;color:#a18b98}.sms-campaign-grid article>div{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.sms-campaign-grid select{border:1px solid #ead8e2;border-radius:8px;padding:8px;color:#80516c;font-size:9px}.sms-campaign-grid article>div button{border:0;background:none;color:#a44e60;font-size:9px;cursor:pointer}
+.sms-upload{display:inline-block;border:1px solid #e5cbd9;background:#fff;border-radius:30px;padding:10px 15px;color:#80516c;font-size:10px;cursor:pointer}.sms-upload input{display:none}
+.sms-assets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.sms-assets-grid article{overflow:hidden;border:1px solid #efdee7;border-radius:12px;background:#fff}.sms-assets-grid img{width:100%;height:150px;object-fit:cover;background:#f8edf3}.sms-assets-grid article div{display:grid;gap:7px;padding:10px}.sms-assets-grid b{font-size:9px;overflow-wrap:anywhere}.sms-assets-grid button{justify-self:start;border:0;background:none;color:#a44e60;font-size:9px;cursor:pointer}
+.sms-library{margin-top:18px}.sms-library article button{border:0;background:none;color:#8d5876;font-size:9px;cursor:pointer;padding:8px 0}
+.sms-performance-list{display:grid;gap:10px}.sms-performance-list article{display:grid;grid-template-columns:minmax(160px,1fr) repeat(5,minmax(65px,.4fr));gap:10px;align-items:center;padding:15px;border:1px solid #efdee7;border-radius:13px;background:#fff}.sms-performance-list h3{font:15px Georgia,serif;margin:6px 0}.sms-performance-list small{font-size:8px;color:#a16b89}.sms-performance-list label{font-size:8px;color:#a18b98}.sms-performance-list input{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1px solid #e7d5df;border-radius:7px;padding:8px}
+@media(max-width:950px){.sms-overview-grid{grid-template-columns:1fr}.sms-channel-mix{grid-template-columns:repeat(2,1fr)}.sms-campaign-grid{grid-template-columns:repeat(2,1fr)}.sms-content-layout{grid-template-columns:1fr}.sms-post-list{max-height:280px}.sms-performance-list article{grid-template-columns:repeat(5,1fr)}.sms-performance-list article>div{grid-column:1/-1}}
+@media(max-width:650px){.sms-navigation{align-items:stretch}.sms-create{width:100%}.sms-welcome{padding:22px}.sms-welcome-actions{flex-wrap:wrap}.sms-platforms>small{text-align:left}.sms-channel-mix,.sms-campaign-grid{grid-template-columns:1fr}.sms-month-grid{gap:3px}.sms-month-grid article{min-height:86px;padding:4px}.sms-month-grid article header b{font-size:13px}.sms-calendar-item{font-size:7px;padding:4px}.sms-weekday{font-size:7px;padding:5px 0}.sms-assets-grid{grid-template-columns:repeat(2,1fr)}.sms-assets-grid img{height:110px}.sms-performance-list article{grid-template-columns:repeat(2,1fr)}.sms-performance-list article>div{grid-column:1/-1}.sms-editor{padding:16px}.sms-panel{padding:17px}}
