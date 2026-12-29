@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "./admin-liquid-glass.css";
 import AdminLayoutClient from "./AdminLayoutClient";
 
 export const metadata: Metadata = {
