@@ -83,6 +83,7 @@ export default function GlobalSiteHeader() {
   if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/account")) return null;
 
   return (
+    <>
     <style>{`@media(max-width:900px){.ff-global-discover-desktop{display:none!important}.ff-global-discover-mobile{display:flex!important;align-items:center;min-height:49px;padding:14px 2px;border-bottom:1px solid rgba(190,143,161,.22);color:inherit;text-decoration:none;font-size:9px;letter-spacing:.15em;text-transform:uppercase}}@media(min-width:901px){.ff-global-discover-mobile{display:none!important}}`}</style>
     <header className={`ff-global-header ${menuOpen ? "is-menu-open" : ""}${productRail ? " is-product-rail" : ""}${productRailReturning ? " is-product-rail-returning" : ""}`}>
       <a className="ff-global-brand" href="/" aria-label="Fate & Found home">
@@ -129,5 +130,6 @@ export default function GlobalSiteHeader() {
         <span /><span />
       </button>
     </header>
+    </>
   );
 }
