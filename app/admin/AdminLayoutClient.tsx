@@ -72,7 +72,6 @@ const workspaceGroups = [
     { label: "Business Systems", href: "/admin/business-systems/", icon: "shield" as IconName },
     { label: "Management Centre", href: "/admin/management-centre/", icon: "clipboard" as IconName },
     { label: "Team & Administration", href: "/admin/team-hub/", icon: "users" as IconName },
-    { label: "Meet the Team · Website", href: "/admin/meet-the-team/", icon: "users" as IconName },
     { label: "Khatter · Team Chat", href: "/admin/team/?tab=messages", icon: "message" as IconName },
     { label: "Melissa · Agent", href: "/admin/melissa/", icon: "brain" as IconName },
     { label: "Melissa Management", href: "/admin/melissa-management/", icon: "settings" as IconName },
