@@ -1513,3 +1513,49 @@ body:has(.admin-sector-page) {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Remove legacy page headers and duplicate bars. The shared workspace command bar
+   is now the single header for every authenticated admin destination. */
+.admin-shared-content > .admin-page > .admin-top,
+.admin-shared-content > .admin-sector-page > .admin-sector-top,
+.admin-shared-content > .admin-dashboard-wide > .admin-dashboard-top,
+.admin-shared-content .admin-sector-redesign > .admin-sector-top {
+  display: none !important;
+}
+
+/* Retire the former solid/gradient page panels so the new glass canvas is the
+   actual surface, not a translucent layer sitting on top of the previous UI. */
+.admin-shared-content .admin-page,
+.admin-shared-content .admin-sector-page,
+.admin-shared-content .admin-dashboard-wide,
+.admin-shared-content .admin-sector-content {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.admin-shared-content :where(
+  .admin-page > header:not(.admin-command-bar),
+  .admin-page > .admin-top,
+  .admin-sector-top,
+  .admin-dashboard-top
+) {
+  display: none !important;
+}
+.admin-shared-content :where(
+  .admin-page > .admin-card,
+  .admin-page > .admin-panel,
+  .admin-page > .admin-section,
+  .admin-page > .admin-widget,
+  .admin-sector-content > section,
+  .admin-sector-content > .admin-sector-group
+) {
+  border-color: rgba(255,255,255,.9) !important;
+  border-radius: 22px !important;
+  background: rgba(255,252,253,.72) !important;
+  box-shadow: 0 10px 28px rgba(111,70,91,.055), inset 0 1px 0 rgba(255,255,255,.96) !important;
+  -webkit-backdrop-filter: blur(19px) saturate(150%) !important;
+  backdrop-filter: blur(19px) saturate(150%) !important;
+}
+.admin-shared-content :where(.admin-page, .admin-sector-content) > :first-child {
+  margin-top: 0 !important;
+}
