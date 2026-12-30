@@ -92,6 +92,15 @@ const routeGroups: Record<string, string[]> = {
 };
 
 const pageTitles: Array<[string, string]> = [
+  ["/admin/website-management/", "Website Management"],
+  ["/admin/in-store-management/", "In-store Management"],
+  ["/admin/finance-tax/", "Finance & Tax"],
+  ["/admin/business-systems/", "Business Systems"],
+  ["/admin/shipping-fulfilment/", "Shipping & Fulfilment"],
+  ["/admin/sellers-swaps-hub/", "Sellers & Swaps"],
+  ["/admin/reports-hub/", "Reports & Analytics"],
+  ["/admin/team-hub/", "Team & Administration"],
+  ["/admin/support-hub/", "Enquiries & Support"],
   ["/admin/products/edit/", "Product editor"],
   ["/admin/products/new/", "Add product"],
   ["/admin/finance/reconciliation/", "Finance reconciliation"],
@@ -276,7 +285,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         <div className="admin-shared-shell" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <AdminSidebar mobileOpen={mobileMenuIsOpen} onMobileOpenChange={setMobileMenuIsOpen}/>
           <div className="admin-shared-content" key={normalizedPath}>
-            {!sectorRoutes.has(normalizedPath) && <AdminWorkspaceBar pathname={normalizedPath}/>}
+            <AdminWorkspaceBar pathname={normalizedPath}/>
             {children}
           </div>
         </div>
