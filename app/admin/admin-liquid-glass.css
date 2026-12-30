@@ -1261,3 +1261,255 @@ body:has(.admin-sector-page) {
     background-color: #fffafd;
   }
 }
+
+
+/* GLOBAL ADMIN GLASS SYSTEM — applied across every authenticated admin route.
+   Keep each page's existing content structure and functionality; unify its surfaces. */
+.admin-shared-shell {
+  position: relative !important;
+  isolation: isolate;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  gap: 16px !important;
+  padding: 8px !important;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(246,205,221,.64), transparent 38%),
+    radial-gradient(ellipse at 94% 9%, rgba(255,255,255,.9), transparent 34%),
+    radial-gradient(ellipse at 70% 100%, rgba(239,213,225,.55), transparent 40%),
+    linear-gradient(135deg, #f8e7ee 0%, #fff8fa 48%, #f5e3eb 100%) !important;
+}
+.admin-shared-shell::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255,255,255,.42), transparent 27%),
+    radial-gradient(circle at 82% 72%, rgba(255,255,255,.3), transparent 30%);
+}
+.admin-shared-sidebar {
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 27px !important;
+  background: rgba(255,249,252,.7) !important;
+  box-shadow: 0 18px 48px rgba(121,76,98,.09), inset 0 1px 0 rgba(255,255,255,.96) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(155%) !important;
+  backdrop-filter: blur(26px) saturate(155%) !important;
+}
+.admin-shared-content {
+  min-width: 0 !important;
+  min-height: calc(100svh - 16px);
+  border-radius: 27px !important;
+  background: rgba(255,249,252,.2) !important;
+}
+.admin-command-bar {
+  position: sticky !important;
+  top: 8px !important;
+  z-index: 30 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 60px !important;
+  margin: 0 0 18px !important;
+  padding: 10px 16px !important;
+  border: 1px solid rgba(255,255,255,.94) !important;
+  border-radius: 22px !important;
+  background: rgba(255,250,252,.76) !important;
+  box-shadow: 0 10px 30px rgba(121,76,98,.07), inset 0 1px 0 #fff !important;
+  -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+  backdrop-filter: blur(26px) saturate(165%) !important;
+}
+.admin-command-breadcrumb,
+.admin-command-actions,
+.admin-command-breadcrumb a,
+.admin-command-home,
+.admin-command-store {
+  color: #805d70 !important;
+}
+.admin-command-home,
+.admin-command-store {
+  min-height: 39px !important;
+  padding: 0 14px !important;
+  border: 1px solid rgba(185,139,158,.2) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.admin-command-home:hover,
+.admin-command-store:hover {
+  background: rgba(255,255,255,.98) !important;
+  transform: translateY(-1px);
+}
+.admin-workspace-secure {
+  color: #907b87 !important;
+}
+
+/* All page-level wrappers share one quiet canvas, rather than competing page backgrounds. */
+.admin-shared-content > .admin-page,
+.admin-shared-content > .admin-sector-page,
+.admin-shared-content > .admin-dashboard-wide,
+.admin-shared-content > main,
+.admin-shared-content > section,
+.admin-shared-content .admin-page,
+.admin-shared-content .admin-sector-page {
+  color: var(--ff-admin-ink) !important;
+  background: transparent !important;
+}
+.admin-shared-content > .admin-page,
+.admin-shared-content > .admin-sector-page {
+  min-height: calc(100svh - 92px);
+  padding: clamp(20px, 2.6vw, 40px) !important;
+}
+.admin-shared-content .admin-page-intro,
+.admin-shared-content .admin-heading,
+.admin-shared-content .admin-sector-top,
+.admin-shared-content .admin-dashboard-top {
+  color: #795b6b !important;
+}
+.admin-shared-content .admin-sector-top {
+  border: 1px solid rgba(255,255,255,.84) !important;
+  border-radius: 20px !important;
+  background: rgba(255,250,252,.66) !important;
+  box-shadow: 0 8px 24px rgba(121,76,98,.045) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+}
+
+/* Reusable glass surfaces across inventory, finance, fulfilment, team, reports and editors. */
+.admin-shared-content :where(
+  .admin-card, .admin-panel, .admin-section, .admin-widget, .admin-stat,
+  .admin-stat-card, .admin-metric, .admin-metric-card, .admin-chart-card,
+  .admin-analytics-panel, .admin-overview-panel, .admin-order-card,
+  .admin-product, .admin-inventory, .admin-editor, .admin-workspace,
+  .admin-account-panel, .admin-settings-panel, .admin-form-panel,
+  .admin-table-wrap, .admin-table-container, .admin-list-panel,
+  .admin-notification-list article, .admin-login-day article,
+  .daily-panel, .daily-stat-card, .daily-subsection, .returns-form,
+  .archive-admin-panel, .founder-editor-panel, .admin-sector-card,
+  .admin-sector-hero, .admin-shortcut-grid > a, .admin-home-grid > a,
+  .admin-active-now
+) {
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 21px !important;
+  background: rgba(255,252,253,.72) !important;
+  box-shadow: 0 10px 28px rgba(111,70,91,.055), inset 0 1px 0 rgba(255,255,255,.96) !important;
+  -webkit-backdrop-filter: blur(19px) saturate(150%) !important;
+  backdrop-filter: blur(19px) saturate(150%) !important;
+}
+.admin-shared-content :where(
+  .admin-card, .admin-panel, .admin-section, .admin-widget, .admin-stat-card,
+  .admin-metric-card, .admin-chart-card, .admin-analytics-panel,
+  .admin-overview-panel, .admin-order-card, .admin-product, .admin-inventory,
+  .admin-editor, .admin-workspace, .admin-account-panel, .admin-settings-panel,
+  .admin-form-panel, .admin-table-wrap, .admin-table-container,
+  .admin-list-panel, .daily-panel, .daily-stat-card, .daily-subsection,
+  .returns-form, .archive-admin-panel, .founder-editor-panel
+) {
+  padding: clamp(15px, 2vw, 25px);
+}
+.admin-shared-content :where(
+  .admin-card, .admin-panel, .admin-widget, .admin-stat-card,
+  .admin-metric-card, .admin-chart-card, .admin-analytics-panel,
+  .admin-overview-panel, .admin-order-card, .admin-product,
+  .admin-sector-card, .admin-shortcut-grid > a, .admin-home-grid > a
+):hover {
+  border-color: rgba(190,139,161,.42) !important;
+  box-shadow: 0 15px 34px rgba(111,70,91,.085), inset 0 1px 0 #fff !important;
+}
+.admin-shared-content :where(h1, h2, h3, h4) {
+  color: #503b48;
+}
+.admin-shared-content :where(p, small, .muted, .hint, .admin-hint) {
+  color: #806f7a;
+}
+.admin-shared-content :where(input:not([type=checkbox]):not([type=radio]), select, textarea) {
+  min-height: 42px;
+  border: 1px solid rgba(183,132,153,.25) !important;
+  border-radius: 13px !important;
+  background: rgba(255,255,255,.8) !important;
+  color: #503d49 !important;
+  box-shadow: inset 0 1px 2px rgba(112,75,92,.025) !important;
+}
+.admin-shared-content :where(input, select, textarea):focus {
+  outline: none !important;
+  border-color: rgba(169,110,134,.65) !important;
+  box-shadow: 0 0 0 3px rgba(201,151,173,.14) !important;
+}
+.admin-shared-content :where(button, a.button, .button, [role=button]) {
+  border-radius: 999px;
+}
+.admin-shared-content :where(table, .admin-table) {
+  border: 1px solid rgba(255,255,255,.92) !important;
+  border-radius: 17px !important;
+  background: rgba(255,252,253,.7) !important;
+  box-shadow: 0 8px 22px rgba(111,70,91,.04) !important;
+}
+.admin-shared-content :where(th, .admin-table th) {
+  background: rgba(246,226,235,.7) !important;
+  color: #805d70 !important;
+}
+.admin-shared-content :where(td, .admin-table td) {
+  border-color: rgba(183,132,153,.14) !important;
+}
+.admin-shared-content :where(a) {
+  text-underline-offset: 3px;
+}
+.admin-shared-content :where(.admin-page-intro, .admin-heading, .admin-section-heading) {
+  margin-bottom: 20px;
+}
+.admin-shared-content :where(.admin-content, .admin-overview-panels, .daily-subsections, .daily-two-panels) {
+  gap: 16px;
+}
+.admin-shared-content :where(.admin-buttons, .admin-actions, .admin-toolbar) {
+  gap: 9px;
+}
+@media (max-width: 900px) {
+  .admin-shared-shell { gap: 11px !important; padding: 7px !important; }
+  .admin-shared-content { border-radius: 21px !important; }
+  .admin-command-bar { top: 7px !important; min-height: 54px !important; margin-bottom: 13px !important; }
+  .admin-shared-content > .admin-page,
+  .admin-shared-content > .admin-sector-page { padding: 22px 18px 34px !important; }
+}
+@media (max-width: 760px) {
+  .admin-shared-shell {
+    gap: 0 !important;
+    padding: 0 0 env(safe-area-inset-bottom) !important;
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(246,205,221,.55), transparent 42%),
+      linear-gradient(145deg, #f8e7ee, #fff8fa 55%, #f5e3eb) !important;
+  }
+  .admin-shared-content {
+    border-radius: 0 !important;
+    padding: 0 10px 18px !important;
+  }
+  .admin-command-bar {
+    position: relative !important;
+    top: auto !important;
+    min-height: 48px !important;
+    margin: 9px 0 12px !important;
+    padding: 8px 11px !important;
+    border-radius: 17px !important;
+  }
+  .admin-shared-content > .admin-page,
+  .admin-shared-content > .admin-sector-page {
+    min-height: 0;
+    padding: 16px 4px 32px !important;
+  }
+  .admin-shared-content :where(
+    .admin-card, .admin-panel, .admin-section, .admin-widget, .admin-stat-card,
+    .admin-metric-card, .admin-chart-card, .admin-analytics-panel,
+    .admin-overview-panel, .admin-order-card, .admin-product, .admin-inventory,
+    .admin-editor, .admin-workspace, .admin-account-panel, .admin-settings-panel,
+    .admin-form-panel, .admin-table-wrap, .admin-table-container,
+    .admin-list-panel, .daily-panel, .daily-stat-card, .daily-subsection,
+    .returns-form, .archive-admin-panel, .founder-editor-panel
+  ) {
+    padding: 14px !important;
+    border-radius: 17px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-shared-content :where(a, button, input, select, textarea, article, section) {
+    transition-duration: .01ms !important;
+  }
+}
