@@ -9,6 +9,7 @@ import CloudCompanion from "@/components/CloudCompanion";
 import GlobalSiteHeader from "@/components/GlobalSiteHeader";
 import GlobalSiteFooter from "@/components/GlobalSiteFooter";
 import BrandIntro from "@/components/BrandIntro";
+import RouteFavicon from "@/components/RouteFavicon";
 
 const siteUrl = "https://fateandfound.github.io";
 const socialProfiles = [
@@ -127,6 +128,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
+        <RouteFavicon />
         <BrandIntro />
         <GlobalSiteHeader />
         {children}
