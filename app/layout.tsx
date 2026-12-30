@@ -5,6 +5,7 @@ import "./storefront-redesign.css";
 import "./mobile-responsive.css";
 import "./checkout-experience.css";
 import "./brand-intro.css";
+import "./discover-team.css";
 import CloudCompanion from "@/components/CloudCompanion";
 import GlobalSiteHeader from "@/components/GlobalSiteHeader";
 import GlobalSiteFooter from "@/components/GlobalSiteFooter";
