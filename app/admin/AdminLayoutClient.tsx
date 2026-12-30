@@ -168,6 +168,8 @@ function AdminWorkspaceBar({ pathname }: { pathname: string }) {
 
 function AdminSidebar({ mobileOpen, onMobileOpenChange }: { mobileOpen: boolean; onMobileOpenChange: (open: boolean) => void }) {
   const pathname = usePathname() || "/admin/";
+  const [currentEmail, setCurrentEmail] = useState("");
+  useEffect(() => { let active = true; void supabase?.auth.getSession().then(({ data }) => { if (active) setCurrentEmail((data.session?.user.email || "").toLowerCase()); }); const { data } = supabase?.auth.onAuthStateChange((_event, session) => { if (active) setCurrentEmail((session?.user.email || "").toLowerCase()); }) || { data: { subscription: { unsubscribe() {} } } }; return () => { active = false; data.subscription.unsubscribe(); }; }, []);
   useEffect(() => { onMobileOpenChange(false); }, [pathname, onMobileOpenChange]);
   useEffect(() => {
     if (!mobileOpen) return;
@@ -236,6 +238,11 @@ function AdminSidebar({ mobileOpen, onMobileOpenChange }: { mobileOpen: boolean;
               <span className="admin-sidebar-link-label">Account Management</span>
               {currentPath.startsWith("/admin/account/") && <span className="admin-sidebar-current-dot" aria-hidden="true"/>}
             </a>
+            {currentEmail === "fateandfound1@gmail.com" && <a href="/admin/founder-story/" className={currentPath.startsWith("/admin/founder-story/") ? "active" : ""} aria-current={currentPath.startsWith("/admin/founder-story/") ? "page" : undefined}>
+              <span className="admin-sidebar-icon"><AdminIcon name="users" size={16}/></span>
+              <span className="admin-sidebar-link-label">Meet the Founder · Our Story</span>
+              {currentPath.startsWith("/admin/founder-story/") && <span className="admin-sidebar-current-dot" aria-hidden="true"/>}
+            </a>}
           </div>
         </section>
       </nav>
