@@ -77,7 +77,14 @@ export default function Home() {
     const client = supabase;
     const loadProducts = async () => {
       try {
-        const { data, error } = await client.from("products").select("id,name,category,price,sale_price,size,brand,condition,description,images,stock_status,tags,search_keywords,is_featured,colour,material,pattern").eq("is_published", true).order("created_at", { ascending: false }).abortSignal(AbortSignal.timeout(12000));
+        const productRequest = client.from("products").select("id,name,category,price,sale_price,size,brand,condition,description,images,stock_status,tags,search_keywords,is_featured,colour,material,pattern").eq("is_published", true).order("created_at", { ascending: false });
+        // Safari on older iPads does not implement AbortSignal.timeout().
+        // Only attach the timeout where the browser supports it; otherwise
+        // allow the Supabase request to complete normally.
+        const request = typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+          ? productRequest.abortSignal(AbortSignal.timeout(12000))
+          : productRequest;
+        const { data, error } = await request;
         if (error) { setProductsLoadError(true); return; }
         if (data) setProducts(data.map((item) => ({ id: item.id, name: item.name, category: item.category, price: Number(item.sale_price ?? item.price), size: item.size || "One size", brand: item.brand || "", colour: item.colour || "", material: item.material || "", pattern: item.pattern || "", condition: item.condition, description: item.description || "", images: item.images || [], image: item.images?.[0], tags: item.tags || [], search_keywords: item.search_keywords || [], is_featured: item.is_featured === true, status: item.stock_status })));
       } catch {
