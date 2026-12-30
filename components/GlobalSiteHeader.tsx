@@ -83,6 +83,7 @@ export default function GlobalSiteHeader() {
   if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/account")) return null;
 
   return (
+    <style>{`@media(max-width:900px){.ff-global-discover-desktop{display:none!important}.ff-global-discover-mobile{display:flex!important;align-items:center;min-height:49px;padding:14px 2px;border-bottom:1px solid rgba(190,143,161,.22);color:inherit;text-decoration:none;font-size:9px;letter-spacing:.15em;text-transform:uppercase}}@media(min-width:901px){.ff-global-discover-mobile{display:none!important}}`}</style>
     <header className={`ff-global-header ${menuOpen ? "is-menu-open" : ""}${productRail ? " is-product-rail" : ""}${productRailReturning ? " is-product-rail-returning" : ""}`}>
       <a className="ff-global-brand" href="/" aria-label="Fate & Found home">
         <img src="/logo.svg" alt="Fate & Found" />
@@ -91,7 +92,8 @@ export default function GlobalSiteHeader() {
       <nav className={`ff-global-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
         <a href="/#shop" onClick={closeMenu}>The Shop</a>
         <a href="/#swap" onClick={closeMenu}>Swap Shop</a>
-        <div className="ff-global-discover" onMouseEnter={() => setDiscoverOpen(true)} onMouseLeave={() => setDiscoverOpen(false)} onFocus={() => setDiscoverOpen(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDiscoverOpen(false); }}>
+        <a className="ff-global-discover-mobile" href="/discover/" onClick={closeMenu}>Discover</a>
+        <div className="ff-global-discover ff-global-discover-desktop" onMouseEnter={() => setDiscoverOpen(true)} onMouseLeave={() => setDiscoverOpen(false)} onFocus={() => setDiscoverOpen(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDiscoverOpen(false); }}>
           <button type="button" aria-expanded={discoverOpen} onClick={() => setDiscoverOpen(value => !value)}>
             Discover <span aria-hidden="true">⌄</span>
           </button>
@@ -100,6 +102,7 @@ export default function GlobalSiteHeader() {
               <p>THE WORLD OF FATE &amp; FOUND</p>
               <a href="/style-archive/" onClick={closeMenu}>The Lookbook <span>↗</span></a>
               <a href="/meet-the-founder/" onClick={closeMenu}>Meet the Founder <span>↗</span></a>
+              <a href="/meet-the-team/" onClick={closeMenu}>Meet the Team <span>↗</span></a>
               <a href="/partnerships/" onClick={closeMenu}>Partnerships <span>↗</span></a>
               <a href="/guides/" onClick={closeMenu}>Shopping Guides <span>↗</span></a>
               <a href="/policies/" onClick={closeMenu}>Store Policies <span>↗</span></a>
