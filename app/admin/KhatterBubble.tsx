@@ -12,7 +12,8 @@ type TeamPerson={auth_user_id:string|null;email:string;display_name:string;is_ac
 
 export default function KhatterBubble(){
  const [uid,setUid]=useState("");
- const [chats,setChats]=useState<Chat[]>([]);\n const [previews,setPreviews]=useState<Record<string,string>>({});
+ const [chats,setChats]=useState<Chat[]>([]);
+ const [previews,setPreviews]=useState<Record<string,string>>({});
  const [members,setMembers]=useState<TeamPerson[]>([]);
  const [callTargets,setCallTargets]=useState<TeamPerson[]>([]);
  const [callTarget,setCallTarget]=useState("");
