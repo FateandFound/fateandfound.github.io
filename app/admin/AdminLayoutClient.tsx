@@ -136,8 +136,8 @@ function getPageTitle(path: string) {
 }
 
 function AdminWorkspaceBar({ pathname }: { pathname: string }) {
-  const title = getPageTitle(pathname);
-  if (!title || pathname === "/admin/") return null;
+  const title = pathname === "/admin/" ? "Quick Access" : getPageTitle(pathname);
+  if (!title) return null;
 
   return (
     <header className="admin-command-bar">
