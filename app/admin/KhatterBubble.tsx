@@ -43,7 +43,15 @@ export default function KhatterBubble(){
   const ids=(memberships.data||[]).map(x=>x.conversation_id);
   if(!ids.length){setChats([]);return;}
   const rows=await supabase.from("team_conversations").select("id,title,is_group").in("id",ids).order("created_at",{ascending:false});
-  if(!rows.error){\n   const conversations=(rows.data||[]) as Chat[];\n   setChats(conversations);\n   setSelected(current=>current||conversations[0]?.id||"");\n   if(conversations.length){\n    const recent=await supabase.from("team_messages").select("conversation_id,body,created_at").in("conversation_id",ids).is("deleted_at",null).order("created_at",{ascending:false}).limit(80);\n    if(!recent.error){const next:Record<string,string>={};for(const row of recent.data||[])if(!next[row.conversation_id])next[row.conversation_id]=row.body;setPreviews(next);}\n   }\n  }
+  if(!rows.error){
+   const conversations=(rows.data||[]) as Chat[];
+   setChats(conversations);
+   setSelected(current=>current||conversations[0]?.id||"");
+   if(conversations.length){
+    const recent=await supabase.from("team_messages").select("conversation_id,body,created_at").in("conversation_id",ids).is("deleted_at",null).order("created_at",{ascending:false}).limit(80);
+    if(!recent.error){const next:Record<string,string>={};for(const row of recent.data||[])if(!next[row.conversation_id])next[row.conversation_id]=row.body;setPreviews(next);}
+   }
+  }
  },[uid]);
  useEffect(()=>{void loadChats();if(!uid)return;const timer=window.setInterval(()=>void loadChats(),20000);return()=>window.clearInterval(timer);},[uid,loadChats]);
  const refreshMessages=useCallback(async(id:string)=>{
