@@ -72,6 +72,7 @@ const workspaceGroups = [
     { label: "Business Systems", href: "/admin/business-systems/", icon: "shield" as IconName },
     { label: "Management Centre", href: "/admin/management-centre/", icon: "clipboard" as IconName },
     { label: "Team & Administration", href: "/admin/team-hub/", icon: "users" as IconName },
+    { label: "Meet the Team · Website", href: "/admin/meet-the-team/", icon: "users" as IconName },
     { label: "Khatter · Team Chat", href: "/admin/team/?tab=messages", icon: "message" as IconName },
     { label: "Melissa · Agent", href: "/admin/melissa/", icon: "brain" as IconName },
     { label: "Melissa Management", href: "/admin/melissa-management/", icon: "settings" as IconName },
@@ -111,6 +112,7 @@ const pageTitles: Array<[string, string]> = [
   ["/admin/persistence-audit/", "Storage & Persistence Audit"],
   ["/admin/style-archive/", "Style Archive"],
   ["/admin/founder-story/", "Founder & Our Story"],
+  ["/admin/meet-the-team/", "Meet the Team editor"],
   ["/admin/swap-shop-inventory/", "Swap Shop inventory"],
   ["/admin/sellers-swaps/", "Seller & swap management"],
   ["/admin/newsletter/", "Newsletter studio"],
@@ -226,6 +228,16 @@ function AdminSidebar({ mobileOpen, onMobileOpenChange }: { mobileOpen: boolean;
             </details>
           );
         })}
+        <section className="admin-sidebar-group admin-sidebar-account">
+          <p className="admin-shared-label">PRIVATE ACCESS</p>
+          <div className="admin-sidebar-group-links">
+            <a href="/admin/account/" className={currentPath.startsWith("/admin/account/") ? "active" : ""} aria-current={currentPath.startsWith("/admin/account/") ? "page" : undefined}>
+              <span className="admin-sidebar-icon"><AdminIcon name="lock" size={16}/></span>
+              <span className="admin-sidebar-link-label">Account Management</span>
+              {currentPath.startsWith("/admin/account/") && <span className="admin-sidebar-current-dot" aria-hidden="true"/>}
+            </a>
+          </div>
+        </section>
       </nav>
 
       <div className="admin-sidebar-footer">

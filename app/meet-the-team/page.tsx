@@ -1,0 +1,9 @@
+"use client";
+import { useEffect,useState } from "react";
+import { supabase } from "@/lib/supabase";
+type Member={id:string;name:string;role:string;bio:string;photo:string};
+type Story={intro:string;members:Member[]};
+const empty:Story={intro:"Meet the people behind Fate & Found.",members:[]};
+export default function MeetTheTeamPage(){const [story,setStory]=useState<Story>(empty),[published,setPublished]=useState(false),[ready,setReady]=useState(false);
+useEffect(()=>{let live=true;(async()=>{if(!supabase){setReady(true);return;}const {data,error}=await supabase.from("founder_story").select("content").eq("id",1).maybeSingle();if(!error&&data?.content?.team_story){if(live){setStory({...empty,...data.content.team_story,members:Array.isArray(data.content.team_story.members)?data.content.team_story.members:[]});setPublished(data.content.team_story_published===true);}}if(live)setReady(true);})();return()=>{live=false;};},[]);
+return <main className="ff-team-page"><header className="ff-team-hero"><p className="eyebrow">THE PEOPLE BEHIND THE BRAND</p><h1>Meet the <em>team.</em></h1><p>{story.intro||empty.intro}</p></header><section className="ff-team-grid">{!ready?<p>Loading the team…</p>:!published||story.members.length===0?<div className="ff-team-empty"><p>THE FATE &amp; FOUND TEAM</p><h2>Our people, our story.</h2><p>Our team introduction is being prepared. Check back soon.</p></div>:story.members.map((m,i)=><article className="ff-team-card" key={m.id||i}><div className="ff-team-photo">{m.photo?<img src={m.photo} alt={m.name}/>:<span>F&amp;F</span>}</div><div className="ff-team-card-copy"><h2>{m.name}</h2><p className="ff-team-role">{m.role}</p><p>{m.bio}</p></div></article>)}</section><footer className="ff-team-footer"><a href="/meet-the-founder/">Read the founder’s story ↗</a></footer></main>}
