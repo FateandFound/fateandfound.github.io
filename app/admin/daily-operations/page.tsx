@@ -1,11 +1,54 @@
 "use client";
 import {FormEvent,useCallback,useEffect,useState} from "react";
 import {supabase} from "@/lib/supabase";
-type Task={id:string;task_type:"task"|"opening"|"closing";title:string;details:string|null;assigned_to:string|null;status:"open"|"in_progress"|"completed"};
+type Task={id:string;task_type:"task"|"opening"|"closing";title:string;details:string|null;assigned_to:string|null;status:"open"|"in_progress"|"completed";created_at:string;updated_at:string;completed_at:string|null;task_date:string};
 const dateKey=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Pacific/Auckland",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const nice=(s:string)=>s.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase());
 const when=(s:string)=>new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",dateStyle:"medium",timeStyle:"short"}).format(new Date(s));
 const money=(n:number)=>"NZ$"+Number(n||0).toFixed(2);
+
+type TaskGroupProps={
+ type:Task["task_type"];
+ label:string;
+ tasks:Task[];
+ busy:string;
+ onStatus:(task:Task,value:Task["status"])=>void;
+ onRemove:(task:Task)=>void;
+};
+
+function DailyTaskGroup({type,label,tasks,busy,onStatus,onRemove}:TaskGroupProps){
+ const groupTasks=tasks.filter(task=>task.task_type===type);
+ return <section className={`daily-task-group daily-task-group-${type}`}>
+  <h3>{label}</h3>
+  {groupTasks.length?groupTasks.map(task=><article className="daily-task-row" key={task.id}>
+   <label>
+    <input
+     type="checkbox"
+     aria-label={task.status==="completed"?`Reopen ${task.title}`:`Complete ${task.title}`}
+     checked={task.status==="completed"}
+     disabled={busy===task.id}
+     onChange={event=>onStatus(task,event.target.checked?"completed":"open")}
+    />
+    <span className="daily-task-copy">
+     <strong>{task.title}</strong>
+     {task.details&&<small>{task.details}</small>}
+     {task.assigned_to&&<small>Assigned to {task.assigned_to}</small>}
+    </span>
+   </label>
+   <select
+    aria-label={`Status for ${task.title}`}
+    value={task.status}
+    disabled={busy===task.id}
+    onChange={event=>onStatus(task,event.target.value as Task["status"])}
+   >
+    <option value="open">Open</option>
+    <option value="in_progress">In progress</option>
+    <option value="completed">Completed</option>
+   </select>
+   <button className="text-button" type="button" aria-label={`Delete ${task.title}`} disabled={busy===task.id} onClick={()=>onRemove(task)}>×</button>
+  </article>):<p className="daily-muted">No items recorded today.</p>}
+ </section>;
+}
 export default function DailyOperationsPage(){
  const [ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[message,setMessage]=useState("");
  const [orders,setOrders]=useState<any[]>([]),[intake,setIntake]=useState<any[]>([]),[enquiries,setEnquiries]=useState<any[]>([]),[returns,setReturns]=useState<any[]>([]),[tasks,setTasks]=useState<Task[]>([]);
@@ -21,11 +64,69 @@ export default function DailyOperationsPage(){
  useEffect(()=>{let live=true;(async()=>{if(!supabase){setMessage("Supabase is not configured.");setReady(true);return;}try{const {data}=await supabase.auth.getSession();if(data.session){const {data:ok,error}=await supabase.rpc("is_fate_found_admin");if(error)throw error;if(ok===true){setAllowed(true);await load();}}}catch(e){setMessage(e instanceof Error?e.message:"Could not verify admin access.");}finally{if(live)setReady(true);}})();return()=>{live=false;};},[load]);
  const todayOrders=orders.filter(o=>dateKeyFor(o.created_at)===date),action=orders.filter(o=>!["completed","cancelled","dispatched","ready_for_collection"].includes(o.order_status)),shipping=orders.filter(o=>o.fulfilment_method==="shipping"&&!["dispatched","completed","cancelled"].includes(o.order_status)),pickup=orders.filter(o=>o.fulfilment_method==="pickup"&&o.order_status==="ready_for_collection"),stock=intake.filter(i=>!["listed","rejected"].includes(i.intake_status)),prep=intake.filter(i=>i.cleaning_required||i.repair_required||["cleaning","repair","assessing"].includes(i.intake_status));
  function dateKeyFor(v:string){return new Intl.DateTimeFormat("en-CA",{timeZone:"Pacific/Auckland",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(v));}
- async function add(e:FormEvent){e.preventDefault();if(!supabase)return;setSaving(true);const {error}=await supabase.from("daily_operations_tasks").insert({task_type:kind,title:title.trim(),details:details.trim()||null,assigned_to:assignee.trim()||null,task_date:date});setMessage(error?.message||"Task added.");if(!error){setTitle("");setDetails("");setAssignee("");await load();}setSaving(false);}
- async function status(task:Task,value:Task["status"]){if(!supabase)return;setBusy(task.id);const {error}=await supabase.from("daily_operations_tasks").update({status:value,completed_at:value==="completed"?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",task.id);setMessage(error?.message||"Task updated.");if(!error)await load();setBusy("");}
- async function remove(task:Task){if(!supabase||!confirm("Delete this task?"))return;const {error}=await supabase.from("daily_operations_tasks").delete().eq("id",task.id);setMessage(error?.message||"Task deleted.");if(!error)await load();}
- const group=(type:Task["task_type"])=>tasks.filter(t=>t.task_type===type);
- const TaskGroup=({type,label}:{type:Task["task_type"];label:string})=><section><h3>{label}</h3>{group(type).length?group(type).map(t=><article className="daily-task-row" key={t.id}><label><input type="checkbox" checked={t.status==="completed"} disabled={busy===t.id} onChange={e=>void status(t,e.target.checked?"completed":"open")}/><span><strong>{t.title}</strong>{t.details&&<small>{t.details}</small>}{t.assigned_to&&<small>Assigned to {t.assigned_to}</small>}</span></label><select value={t.status} disabled={busy===t.id} onChange={e=>void status(t,e.target.value as Task["status"])}><option value="open">Open</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select><button className="text-button" onClick={()=>void remove(t)}>×</button></article>):<p className="daily-muted">No items recorded today.</p>}</section>;
+ async function add(e:FormEvent){
+  e.preventDefault();
+  if(!supabase||saving)return;
+  const cleanTitle=title.trim();
+  if(cleanTitle.length<2){setMessage("Enter a task name with at least two characters.");return;}
+  setSaving(true);
+  setMessage("");
+  try{
+   const {data,error}=await supabase.from("daily_operations_tasks").insert({
+    task_type:kind,
+    title:cleanTitle,
+    details:details.trim()||null,
+    assigned_to:assignee.trim()||null,
+    task_date:date,
+    status:"open",
+   }).select("*").single();
+   if(error)throw error;
+   if(!data)throw new Error("The task was saved but no task record was returned.");
+   setTasks(current=>[...current,data as Task].sort((a,b)=>a.created_at.localeCompare(b.created_at)));
+   setTitle("");
+   setDetails("");
+   setAssignee("");
+   setMessage("Task added.");
+  }catch(error){
+   setMessage(error instanceof Error?error.message:"Could not add the task. Please try again.");
+  }finally{
+   setSaving(false);
+  }
+ }
+ async function status(task:Task,value:Task["status"]){
+  if(!supabase||busy===task.id)return;
+  setBusy(task.id);
+  const timestamp=new Date().toISOString();
+  try{
+   const {data,error}=await supabase.from("daily_operations_tasks")
+    .update({status:value,completed_at:value==="completed"?timestamp:null,updated_at:timestamp})
+    .eq("id",task.id)
+    .select("*")
+    .single();
+   if(error)throw error;
+   if(!data)throw new Error("The task status was not returned by the database.");
+   setTasks(current=>current.map(item=>item.id===task.id?data as Task:item));
+   setMessage("Task updated.");
+  }catch(error){
+   setMessage(error instanceof Error?error.message:"Could not update the task. Please try again.");
+  }finally{
+   setBusy("");
+  }
+ }
+ async function remove(task:Task){
+  if(!supabase||busy===task.id||!window.confirm("Delete this task?"))return;
+  setBusy(task.id);
+  try{
+   const {error}=await supabase.from("daily_operations_tasks").delete().eq("id",task.id);
+   if(error)throw error;
+   setTasks(current=>current.filter(item=>item.id!==task.id));
+   setMessage("Task deleted.");
+  }catch(error){
+   setMessage(error instanceof Error?error.message:"Could not delete the task. Please try again.");
+  }finally{
+   setBusy("");
+  }
+ }
  if(!ready)return <main className="admin-page"><p>Loading Daily Operations…</p></main>;
  if(!allowed)return <main className="admin-page"><section className="admin-login"><h1>Daily Operations</h1><p>{message||"Sign in through the main admin dashboard first."}</p><a className="button dark-button" href="/admin/">Go to admin dashboard</a></section></main>;
  const done=tasks.filter(t=>t.status==="completed").length,open=tasks.length-done;
@@ -41,7 +142,7 @@ export default function DailyOperationsPage(){
  <a className="daily-stat-card" href="/admin/returns/"><small>RETURNS TO REVIEW</small><strong>{returns.length}</strong><span>Customer requests in progress</span></a></section>
  <section className="daily-panel"><header className="daily-panel-heading"><div><p className="eyebrow">TEAM WORKFLOW</p><h2>Today's responsibilities</h2></div><span>{done} completed · {open} outstanding</span></header>
  <form className="daily-task-form" onSubmit={add}><label>Type<select value={kind} onChange={e=>setKind(e.target.value as Task["task_type"])}><option value="task">Daily task</option><option value="opening">Opening checklist</option><option value="closing">Closing checklist</option></select></label><label>Task<input required minLength={2} maxLength={180} value={title} onChange={e=>setTitle(e.target.value)} placeholder="What needs to be done?"/></label><label>Assigned to<input maxLength={120} value={assignee} onChange={e=>setAssignee(e.target.value)} placeholder="Team member (optional)"/></label><label>Details<input maxLength={2000} value={details} onChange={e=>setDetails(e.target.value)} placeholder="Notes or instructions"/></label><button className="button dark-button" disabled={saving}>{saving?"Adding…":"Add task"}</button></form>
- <div className="daily-task-columns"><TaskGroup type="task" label="Daily tasks"/><TaskGroup type="opening" label="Opening checklist"/><TaskGroup type="closing" label="Closing checklist"/></div></section>
+ <div className="daily-task-columns"><DailyTaskGroup type="task" label="Daily tasks" tasks={tasks} busy={busy} onStatus={status} onRemove={remove}/><DailyTaskGroup type="opening" label="Opening checklist" tasks={tasks} busy={busy} onStatus={status} onRemove={remove}/><DailyTaskGroup type="closing" label="Closing checklist" tasks={tasks} busy={busy} onStatus={status} onRemove={remove}/></div></section>
  <section className="daily-panel"><header className="daily-panel-heading"><div><p className="eyebrow">ORDERS &amp; FULFILMENT</p><h2>Orders requiring attention</h2></div><a href="/admin/orders/">Manage orders ↗</a></header>{action.length?action.slice(0,8).map(o=><article className="daily-activity-row" key={o.id}><div><strong>{o.order_number} · {o.customer_name}</strong><small>{when(o.created_at)} · {nice(o.fulfilment_method)} · {nice(o.order_status)}</small></div><strong>{money(o.total)}</strong></article>):<p className="daily-muted">No orders waiting for processing or fulfilment.</p>}<div className="daily-subsections"><section><h3>Click &amp; collect ready</h3>{pickup.length?pickup.slice(0,5).map(o=><p key={o.id}>{o.order_number} · {o.customer_name}</p>):<p className="daily-muted">No collections ready.</p>}</section><section><h3>Mail orders to dispatch</h3>{shipping.length?shipping.slice(0,5).map(o=><p key={o.id}>{o.order_number} · {o.customer_name}</p>):<p className="daily-muted">No mail orders waiting.</p>}</section></div></section>
  <section className="daily-panel"><header className="daily-panel-heading"><div><p className="eyebrow">STOCK PREPARATION</p><h2>Clothing intake &amp; preparation</h2></div><a href="/admin/intake/">Open clothing intake ↗</a></header>{stock.length?stock.slice(0,10).map(i=><article className="daily-activity-row" key={i.id}><div><strong>{i.item_name}</strong><small>{nice(i.intake_status)}{i.cleaning_required?" · Cleaning required":""}{i.repair_required?" · Repair required":""}</small></div><span>{when(i.created_at)}</span></article>):<p className="daily-muted">No clothing intake awaiting preparation.</p>}</section>
  <section className="daily-two-panels"><section className="daily-panel"><header className="daily-panel-heading"><div><p className="eyebrow">CUSTOMER CARE</p><h2>Enquiries</h2></div><a href="/admin/enquiries/">View all ↗</a></header>{enquiries.length?enquiries.slice(0,6).map(e=><article className="daily-activity-row" key={e.id}><div><strong>{e.customer_name}</strong><small>{e.enquiry_type} · {nice(e.status)}</small></div><span>{when(e.created_at)}</span></article>):<p className="daily-muted">No outstanding enquiries.</p>}</section><section className="daily-panel"><header className="daily-panel-heading"><div><p className="eyebrow">RETURNS &amp; EXCHANGES</p><h2>Customer requests</h2></div><a href="/admin/returns/">View returns ↗</a></header>{returns.length?returns.slice(0,6).map(r=><article className="daily-activity-row" key={r.id}><div><strong>{r.request_number} · {r.customer_name}</strong><small>{nice(r.status)}</small></div><span>{when(r.created_at)}</span></article>):<p className="daily-muted">No open return requests.</p>}</section></section>
