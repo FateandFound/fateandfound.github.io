@@ -239,6 +239,40 @@ export default function MelissaAssistant({ fullPage = false }: { fullPage?: bool
     };
   }, []);
 
+  const answerEnquiries = useCallback(async () => {
+    if (!supabase) throw new Error("The dashboard database connection is unavailable.");
+    setAgentStage("Reviewing customer enquiries");
+    const result = await supabase.from("customer_enquiries")
+      .select("enquiry_type,customer_name,status,created_at")
+      .in("status", ["new", "in_progress"])
+      .order("created_at", { ascending: true }).limit(12);
+    if (result.error) throw result.error;
+    if (!result.data?.length) return { text: "There are no customer enquiries currently marked new or in progress.", links: [{ label: "Enquiries & Support", href: "/admin/support-hub/" }] };
+    return { text: "Customer enquiries needing attention (" + result.data.length + " shown):\n" + result.data.map(row => "• " + (row.customer_name || "Customer") + " — " + (row.enquiry_type || "General enquiry") + " · " + row.status.replaceAll("_", " ") + " · " + new Intl.DateTimeFormat("en-NZ", { timeZone: "Pacific/Auckland", dateStyle: "medium" }).format(new Date(row.created_at))).join("\n"), links: [{ label: "Open Enquiries & Support", href: "/admin/support-hub/" }] };
+  }, []);
+
+  const answerRevenue = useCallback(async () => {
+    if (!supabase) throw new Error("The dashboard database connection is unavailable.");
+    setAgentStage("Calculating recorded paid-order revenue");
+    const result = await supabase.from("orders").select("total,created_at").eq("payment_status", "paid").order("created_at", { ascending: false }).limit(1000);
+    if (result.error) throw result.error;
+    const total = (result.data || []).reduce((sum, row) => sum + Number(row.total || 0), 0);
+    const count = result.data?.length || 0;
+    return { text: "Recorded paid orders in the latest 1,000 matching records: " + count + "\nGross paid-order total: " + money(total) + "\nThis is a database total, not a bank balance or net profit. Refunds, fees and external bank movements are not deducted here.", links: [{ label: "Finance & Tax", href: "/admin/finance-tax/" }, { label: "Reports & Analytics", href: "/admin/reports-hub/" }] };
+  }, []);
+
+  const answerProductSearch = useCallback(async (question: string) => {
+    if (!supabase) throw new Error("The dashboard database connection is unavailable.");
+    setAgentStage("Searching online product listings");
+    const terms = question.toLowerCase().replace(/\b(find|search|show|look for|which|what|product|products|listing|listings|inventory|stock|about|details|for|me|please)\b/g, " ").replace(/[^a-z0-9 -]/g, " ").trim().split(/\s+/).filter(term => term.length > 1).slice(0, 5);
+    let query = supabase.from("products").select("name,brand,size,price,sku,stock_quantity,stock_status,is_published").is("archived_at", null).order("created_at", { ascending: false }).limit(20);
+    if (terms.length) query = query.or(terms.map(term => "name.ilike.%" + term.replace(/[%_,]/g, "") + "%,brand.ilike.%" + term.replace(/[%_,]/g, "") + "%,sku.ilike.%" + term.replace(/[%_,]/g, "") + "%").join(","));
+    const result = await query;
+    if (result.error) throw result.error;
+    if (!result.data?.length) return { text: "I couldn't find a matching active online listing. Try the product name, brand or SKU.", links: [{ label: "Product inventory", href: "/admin/products/" }] };
+    return { text: "Matching online listings:\n" + result.data.slice(0, 10).map(row => "• " + row.name + (row.brand ? " · " + row.brand : "") + (row.size ? " · size " + row.size : "") + " · " + money(Number(row.price)) + " · " + row.stock_quantity + " in stock · " + (row.is_published ? "published" : "draft") + (row.sku ? " · " + row.sku : "")).join("\n"), links: [{ label: "Open product inventory", href: "/admin/products/" }] };
+  }, []);
+
   const send = async (raw = draft) => {
     const value = raw.trim();
     if (!value || busy) return;
@@ -264,6 +298,12 @@ export default function MelissaAssistant({ fullPage = false }: { fullPage?: bool
           setPendingTask({ title: cleaned.slice(0, 180) });
           response = { text: "I've prepared a task for your Daily Operations list. It has not been saved. Review the title and confirm below to add it." };
         }
+      } else if (settings.customer_support_assistance && /(enquir|customer message|support queue|unanswered|awaiting reply)/.test(q)) {
+        response = await answerEnquiries();
+      } else if (settings.live_data_insights && /(revenue|paid sales|paid orders|gross sales|how much.*sold)/.test(q)) {
+        response = await answerRevenue();
+      } else if (settings.product_assistance && /(find|search|show|look for|details|information).*(product|listing|sku|brand)|(?:product|listing)\s+(?:named|called)/.test(q)) {
+        response = await answerProductSearch(value);
       } else if (settings.live_data_insights && /(low stock|out of stock|stock alert|stock level|inventory alert)/.test(q)) {
         response = await answerLowStock();
       } else if (settings.live_data_insights && /(orders?|purchases?|fulfilment queue|fulfillment queue)/.test(q) && /(attention|open|active|pending|outstanding|need|status|show|list|what)/.test(q)) {
@@ -282,7 +322,7 @@ export default function MelissaAssistant({ fullPage = false }: { fullPage?: bool
           response.links = [{ label: "Product inventory", href: "/admin/products/" }, { label: "Melissa Management", href: "/admin/melissa-management/" }];
         }
         if (!/where|find|open|go to|take me|navigate|which page|swap shop|product|inventory|stock|order|checkout|payment|shipping|postage|dispatch|delivery|finance|tax|expense|receipt|income|payout|customer|enquir|support|newsletter|marketing|team|staff|permission|login|account|khatter|message|report|analytics|sales|performance|task|checklist|daily operations|to do|todo|reminder/.test(q)) {
-          response = { text: "I can run workspace tools for live stock alerts, open orders, outstanding tasks and business summaries, and I can prepare a Daily Operations task for your approval. General model-based AI chat is not connected in the current backend yet. Try one of the actions below.", links: [{ label: "Check low stock", href: "/admin/products/" }, { label: "Review open orders", href: "/admin/orders/" }, { label: "Daily Operations", href: "/admin/daily-operations/" }] };
+          response = { text: "I can run workspace tools for live stock alerts, open orders, outstanding tasks and business summaries, and I can prepare a Daily Operations task for your approval. I can use the connected workspace tools, but a general-purpose language model is not configured. Try one of the available actions below.", links: [{ label: "Check low stock", href: "/admin/products/" }, { label: "Review open orders", href: "/admin/orders/" }, { label: "Daily Operations", href: "/admin/daily-operations/" }] };
         }
       }
 
@@ -378,7 +418,7 @@ export default function MelissaAssistant({ fullPage = false }: { fullPage?: bool
         <input ref={inputRef} value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void send(); } }} placeholder="Ask Melissa to check, find or prepare something…" aria-label="Ask Melissa" disabled={busy}/>
         <button type="submit" disabled={!draft.trim() || busy} aria-label="Send to Melissa"><Icon name="arrow" size={18}/></button>
       </form>
-      <footer className="melissa-agent-footer"><span><i/> Live tools available</span><span>General AI model connection not configured</span></footer>
+      <footer className="melissa-agent-footer"><span><i/> Workspace tools connected</span><span>AI model connection not configured</span></footer>
     </section>
   );
 
