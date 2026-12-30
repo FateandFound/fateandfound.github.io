@@ -182,8 +182,13 @@ export default function Home() {
     const media = window.matchMedia("(max-width: 600px)");
     const updateViewport = () => setIsMobileViewport(media.matches);
     updateViewport();
-    media.addEventListener("change", updateViewport);
-    return () => media.removeEventListener("change", updateViewport);
+    // Older Safari releases expose the legacy MediaQueryList listener API.
+    if (typeof media.addEventListener === "function") {
+      media.addEventListener("change", updateViewport);
+      return () => media.removeEventListener("change", updateViewport);
+    }
+    media.addListener(updateViewport);
+    return () => media.removeListener(updateViewport);
   }, []);
 
   useEffect(() => {
