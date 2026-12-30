@@ -1227,3 +1227,184 @@
     padding-inline: 11px !important;
   }
 }
+
+
+/* Homepage experience controls — balanced editor and media-management workspace. */
+.admin-shared-content .archive-admin-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr) !important;
+  align-items: start;
+  gap: 20px !important;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+}
+.admin-shared-content .archive-admin-content > .admin-editor,
+.admin-shared-content .archive-admin-content > .admin-inventory {
+  min-width: 0;
+  padding: clamp(17px, 2vw, 26px) !important;
+  border: 1px solid rgba(255,255,255,.92) !important;
+  border-radius: 23px !important;
+  background: rgba(255,252,253,.76) !important;
+  box-shadow: 0 12px 32px rgba(111,70,91,.06), inset 0 1px 0 #fff !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.admin-shared-content .archive-admin-title {
+  margin: 0 0 20px;
+  color: #503b49;
+  font: 400 clamp(30px, 3.5vw, 42px)/1.12 'Playfair Display', Georgia, serif;
+}
+.admin-shared-content .archive-admin-content .admin-form {
+  display: grid;
+  gap: 15px;
+  padding: 19px;
+  margin: 18px 0 0;
+  border: 1px solid rgba(183,132,153,.16);
+  border-radius: 18px;
+  background: rgba(255,255,255,.55);
+}
+.admin-shared-content .archive-admin-content .admin-form h2 {
+  margin: 0;
+  color: #684d5e;
+  font: 400 22px/1.2 'Playfair Display', Georgia, serif;
+}
+.admin-shared-content .archive-admin-content .admin-form label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: #806879;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .035em;
+}
+.admin-shared-content .archive-admin-content .admin-form label small,
+.admin-shared-content .archive-admin-content .admin-hint {
+  color: #897783;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+.admin-shared-content .archive-admin-content .admin-check {
+  display: flex !important;
+  align-items: center;
+  gap: 9px !important;
+  line-height: 1.5;
+}
+.admin-shared-content .archive-admin-content .admin-check input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  accent-color: #a66e88;
+}
+.admin-shared-content .seasonal-theme-preview {
+  display: grid;
+  gap: 12px;
+  min-height: 145px;
+  align-content: center;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 17px;
+  background: linear-gradient(135deg, #f4dfe7, #fff9fb 58%, #e9cbd6);
+  color: #694c5b;
+  text-align: center;
+}
+.admin-shared-content .seasonal-theme-preview span,
+.admin-shared-content .seasonal-theme-preview small {
+  font-size: 8px;
+  letter-spacing: .19em;
+}
+.admin-shared-content .seasonal-theme-preview strong {
+  font: 400 27px/1.15 'Playfair Display', Georgia, serif;
+}
+.admin-shared-content .archive-admin-content .admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.admin-shared-content .archive-admin-content .admin-heading h2 {
+  margin: 0;
+  color: #503b49;
+  font: 400 25px/1.2 'Playfair Display', Georgia, serif;
+}
+.admin-shared-content .model-film-admin-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  padding: 13px !important;
+  margin: 0 0 13px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 17px;
+  background: rgba(255,255,255,.76);
+}
+.admin-shared-content .model-film-preview {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f2e8ed;
+}
+.admin-shared-content .model-film-preview iframe,
+.admin-shared-content .model-film-preview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+.admin-shared-content .model-film-admin-card .admin-product-info {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.admin-shared-content .model-film-admin-card .admin-product-info strong {
+  color: #5b4352;
+  font-size: 12px;
+}
+.admin-shared-content .model-film-admin-card .admin-product-info small {
+  overflow-wrap: anywhere;
+  color: #897783;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.admin-shared-content .model-film-admin-card > button {
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid rgba(176,129,150,.24);
+  border-radius: 999px;
+  background: rgba(255,255,255,.88);
+  color: #805970;
+  font-size: 9px;
+  cursor: pointer;
+}
+.admin-shared-content .model-film-admin-card > button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+@media(max-width:1050px) {
+  .admin-shared-content .archive-admin-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .admin-shared-content .archive-admin-content > .admin-inventory {
+    grid-column: 1;
+  }
+}
+@media(max-width:760px) {
+  .admin-shared-content .archive-admin-content {
+    gap: 13px !important;
+  }
+  .admin-shared-content .archive-admin-content > .admin-editor,
+  .admin-shared-content .archive-admin-content > .admin-inventory {
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+  .admin-shared-content .archive-admin-content .admin-form {
+    padding: 14px;
+  }
+  .admin-shared-content .model-film-admin-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
