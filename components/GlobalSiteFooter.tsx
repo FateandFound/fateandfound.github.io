@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 export default function GlobalSiteFooter() {
   const pathname = usePathname();
-  if (pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/breezia")) return null;
+  if (pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/businesscardbonds")) return null;
 
   return (
     <div className="site-shell ff-global-footer-shell">

@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/returns/", priority: 0.5 },
     { path: "/partnerships/", priority: 0.6 },
     { path: "/partnership-enquiry/", priority: 0.5 },
+    { path: "/businesscardbonds/", priority: 0.4 },
   ];
 
   return pages.map(({ path, priority }) => ({

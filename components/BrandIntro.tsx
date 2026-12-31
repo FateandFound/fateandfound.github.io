@@ -41,7 +41,7 @@ const words: Partial<Record<IntroPhase, string>> = {
 
 export default function BrandIntro() {
   const pathname = usePathname() || "/";
-  const isDashboard = pathname === "/admin" || pathname.startsWith("/admin/") || pathname === "/breezia" || pathname.startsWith("/breezia/");
+  const isDashboard = pathname === "/admin" || pathname.startsWith("/admin/") || pathname === "/breezia" || pathname.startsWith("/breezia/") || pathname.startsWith("/businesscardbonds/");
   const [phase, setPhase] = useState<IntroPhase>(() => isDashboard ? "hidden" : "booting");
   const timeoutRef = useRef<number | undefined>(undefined);
   const previousOverflowRef = useRef("");
