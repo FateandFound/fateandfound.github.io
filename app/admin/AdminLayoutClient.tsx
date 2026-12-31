@@ -66,6 +66,7 @@ const workspaceGroups = [
   ]},
   { label: "GROWTH & INSIGHTS", icon: "chart" as IconName, items: [
     { label: "Social Media Studio", href: "/admin/social-media-studio/", icon: "sparkles" as IconName },
+    { label: "Business Card Links", href: "/admin/business-card-links/", icon: "external" as IconName },
     { label: "Reports & Analytics", href: "/admin/reports-hub/", icon: "chart" as IconName },
   ]},
   { label: "ADMINISTRATION", icon: "shield" as IconName, items: [
@@ -105,6 +106,7 @@ const pageTitles: Array<[string, string]> = [
   ["/admin/products/new/", "Add product"],
   ["/admin/finance/reconciliation/", "Finance reconciliation"],
   ["/admin/social-media-studio/", "Social Media Studio"],
+  ["/admin/business-card-links/", "Business Card Links"],
   ["/admin/melissa-management/", "Melissa Management"],
   ["/admin/daily-operations/", "Daily Operations"],
   ["/admin/management-centre/", "Management Centre"],
