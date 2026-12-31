@@ -31,6 +31,7 @@ export default function AdminDashboard(){
       <a href="/admin/website-management/"><span>02 / ONLINE STORE</span><strong>Website Management <b>↗</b></strong><small>Manage your storefront, customers and website settings.</small></a>
       <a href="/admin/social-media-studio/"><span>03 / CONTENT</span><strong>Social Media Studio <b>↗</b></strong><small>Plan, organise and prepare content for your social channels.</small></a>
       <a href="/admin/daily-operations/"><span>04 / DAILY WORK</span><strong>Daily Operations <b>↗</b></strong><small>Open your daily operations overview and work through key tasks.</small></a>
+      <a href="/admin/business-card-links/"><span>05 / BRAND &amp; MARKETING</span><strong>Business Card Links <b>↗</b></strong><small>Manage the links shown on your public business-card QR page.</small></a>
       <a href="/admin/management-centre/"><span>05 / BUSINESS CONTROL</span><strong>Management Centre <b>↗</b></strong><small>Manage suppliers, planning, people, physical Swap Shop activity and executive priorities.</small></a>
      </div>
     </section>
