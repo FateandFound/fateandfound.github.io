@@ -80,7 +80,7 @@ export default function GlobalSiteHeader() {
 
   const closeMenu = () => { setMenuOpen(false); setDiscoverOpen(false); };
   const bagCount = bagLoaded ? bag.length : 0;
-  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/account")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/account") || pathname.startsWith("/businesscardbonds")) return null;
 
   return (
     <>
