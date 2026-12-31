@@ -113,7 +113,8 @@ export default function BusinessCardLinksManager() {
   }
 
   async function moveRow(row: LinkRow, direction: -1 | 1) {
-    if (!supabase) return;
+    const client = supabase;
+    if (!client) return;
     const ordered = [...rows].sort((a, b) => a.sort_order - b.sort_order);
     const index = ordered.findIndex(item => item.id === row.id);
     const otherIndex = index + direction;
@@ -121,7 +122,7 @@ export default function BusinessCardLinksManager() {
     [ordered[index], ordered[otherIndex]] = [ordered[otherIndex], ordered[index]];
     setBusyId(row.id);
     const results = await Promise.all(ordered.map((item, position) =>
-      supabase.from("business_card_links").update({ sort_order: (position + 1) * 10, updated_at: new Date().toISOString() }).eq("id", item.id)
+      client.from("business_card_links").update({ sort_order: (position + 1) * 10, updated_at: new Date().toISOString() }).eq("id", item.id)
     ));
     const failure = results.find(result => result.error);
     if (failure?.error) setMessage(failure.error.message);
