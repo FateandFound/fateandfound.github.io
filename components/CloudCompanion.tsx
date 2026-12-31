@@ -20,7 +20,7 @@ export default function CloudCompanion() {
     return () => window.removeEventListener("ff:cloud-message", handleCloudMessage);
   }, []);
 
-  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/businesscardbonds")) return null;
 
   return (
     <div className="ff-cloud-companion">
