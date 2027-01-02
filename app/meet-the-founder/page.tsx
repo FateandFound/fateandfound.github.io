@@ -53,8 +53,8 @@ export default function MeetTheFounderPage() {
     if (!client) return;
     let active = true;
 
-    async function loadPublishedStory() {
-      const { data, error } = await client
+    async function loadPublishedStory(database: NonNullable<typeof supabase>) {
+      const { data, error } = await database
         .from("founder_story")
         .select("content,is_published")
         .eq("id", 1)
@@ -95,7 +95,7 @@ export default function MeetTheFounderPage() {
       });
     }
 
-    void loadPublishedStory().catch(() => {
+    void loadPublishedStory(client).catch(() => {
       // Keep the last published fallback visible if the network is unavailable.
     });
 
