@@ -49,11 +49,12 @@ export default function MeetTheFounderPage() {
   const [story, setStory] = useState<OwnerStory>(fallbackStory);
 
   useEffect(() => {
-    if (!supabase) return;
+    const client = supabase;
+    if (!client) return;
     let active = true;
 
     async function loadPublishedStory() {
-      const { data, error } = await supabase
+      const { data, error } = await client
         .from("founder_story")
         .select("content,is_published")
         .eq("id", 1)
