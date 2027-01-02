@@ -179,3 +179,31 @@
   .ff-inventory-products-panel .product-view-controls{max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 5px}
   .ff-inventory-products-panel>div:first-child>label{margin-left:auto}
 }
+
+
+/* Prominent Add product action on the inventory page, matching the main dashboard shortcut. */
+.ff-inventory-header-actions .ff-inventory-add-product {
+  min-height: 46px !important;
+  padding: 0 20px !important;
+  border: 1px solid rgba(255,255,255,.92) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(115deg, #86566f 0%, #70445e 100%) !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .035em !important;
+  box-shadow: 0 9px 22px rgba(112,68,94,.2), inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+.ff-inventory-header-actions .ff-inventory-add-product:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(115deg, #98647f 0%, #7a4c68 100%) !important;
+  box-shadow: 0 13px 27px rgba(112,68,94,.25), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+@media (max-width: 640px) {
+  .ff-inventory-header-actions .ff-inventory-add-product {
+    min-height: 46px !important;
+    flex-basis: 100% !important;
+    justify-content: center;
+    font-size: 11px !important;
+  }
+}
