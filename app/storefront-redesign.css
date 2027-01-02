@@ -851,7 +851,7 @@
   pointer-events:none;
 }
 .site-shell .ff-home-hero:after{
-  content:"FATE  ✳  FOUND";
+  content:"FATE  ✦  FOUND";
   position:absolute;
   left:50%;bottom:22px;
   transform:translateX(-50%);
