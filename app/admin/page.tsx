@@ -21,7 +21,7 @@ export default function AdminDashboard(){
  return <main className="admin-page admin-dashboard-page admin-dashboard-wide">
   <section className="admin-dashboard-main">
    <div className="admin-dashboard-content">
-    <section className="admin-welcome"><div><p className="eyebrow">FATE &amp; FOUND / ADMIN WORKSPACE</p><h1>{greeting}.<br/><em>Let’s get things done.</em></h1><p>Your store at a glance. Choose a workspace below or use the sidebar to navigate.</p></div><div className="admin-welcome-mark">F&amp;F</div></section>
+    <section className="admin-welcome"><div><p className="eyebrow">FATE &amp; FOUND / ADMIN WORKSPACE</p><h1>{greeting}.<br/><em>Let’s get things done.</em></h1><p>Your store at a glance. Choose a workspace below or use the sidebar to navigate.</p><a href="/admin/products/new/" className="admin-add-product-shortcut"><span aria-hidden="true">＋</span> Add product <b aria-hidden="true">↗</b></a></div><div className="admin-welcome-mark">F&amp;F</div></section>
     {message&&<p className="admin-message" role="status">{message}</p>}
     <DailyAffirmation />
     <section className="admin-dashboard-shortcuts">
