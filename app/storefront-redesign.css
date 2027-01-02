@@ -4853,3 +4853,22 @@
     letter-spacing: .07em !important;
   }
 }
+
+
+/* Mobile footer refinements: keep the top line readable and prevent floating brand UI from overlapping footer links. */
+@media (max-width: 760px) {
+  .site-shell .ff-footer-topline {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 9px 14px;
+  }
+  .site-shell .ff-footer-topline > span {
+    flex: 1 1 65%;
+    max-width: none;
+    line-height: 1.7;
+  }
+  .site-shell .ff-footer-topline > a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
