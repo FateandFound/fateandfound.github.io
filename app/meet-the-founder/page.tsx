@@ -123,25 +123,25 @@ export default function MeetTheFounderPage() {
           <h1>Every piece<br />has a past.<br /><em>Every story</em><br /><span>has a person.</span></h1>
           <p className="story-v2-lede">Meet {story.name}, {story.title}. Discover the personal story and purpose behind Fate &amp; Found.</p>
           <a className="story-v2-hero-link" href="#our-story">READ OUR STORY <span>↓</span></a>
-          <div className="story-v2-hero-meta"><span>PERSONAL STYLE</span><i>✳</i><span>SECOND CHANCES</span><i>✳</i><span>REAL STORIES</span></div>
+          <div className="story-v2-hero-meta"><span>PERSONAL STYLE</span><i>✦</i><span>SECOND CHANCES</span><i>✦</i><span>REAL STORIES</span></div>
         </div>
         <div className="story-v2-portrait-wrap">
           <div className="story-v2-portrait-frame">
             <img src={story.photo} alt={"Portrait of " + story.name + ", founder of Fate & Found"} />
           </div>
-          <span className="story-v2-photo-caption">THE FACE BEHIND THE LABEL <i>✳</i></span>
+          <span className="story-v2-photo-caption">THE FACE BEHIND THE LABEL <i>✦</i></span>
           <span className="story-v2-side-note">A LITTLE MORE PERSONAL</span>
         </div>
         <div className="story-v2-hero-number">01 — {String(story.sections.length).padStart(2, "0")}</div>
       </section>
 
-      <div className="story-v2-marquee" aria-hidden="true"><div>GOOD FINDS <i>✳</i> FRESH STARTS <i>✳</i> REAL STORIES <i>✳</i> FATE &amp; FOUND <i>✳</i> GOOD FINDS <i>✳</i> FRESH STARTS <i>✳</i> REAL STORIES <i>✳</i></div></div>
+      <div className="story-v2-marquee" aria-hidden="true"><div>GOOD FINDS <i>✦</i> FRESH STARTS <i>✦</i> REAL STORIES <i>✦</i> FATE &amp; FOUND <i>✦</i> GOOD FINDS <i>✦</i> FRESH STARTS <i>✦</i> REAL STORIES <i>✦</i></div></div>
 
       <section className="story-v2-intro story-v2-reveal" id="our-story">
         <span className="story-v2-eyebrow">A PERSONAL INTRODUCTION</span>
         <h2>More than a shop.<br /><em>A story with a person behind it.</em></h2>
         <p style={{ whiteSpace: "pre-line" }}>{introText}</p>
-        <span className="story-v2-handwritten">Made with a little heart. <i>✳</i></span>
+        <span className="story-v2-handwritten">Made with a little heart. <i>✦</i></span>
       </section>
 
       <nav className="story-v2-index" aria-label="Story sections">
@@ -164,7 +164,7 @@ export default function MeetTheFounderPage() {
             >
               <div className="story-v2-chapter-aside">
                 <span className="story-v2-chapter-count">{String(index + 1).padStart(2, "0")}</span>
-                <span className="story-v2-chapter-symbol">✳</span>
+                <span className="story-v2-chapter-symbol">✦</span>
                 <span className="story-v2-chapter-label">FATE &amp; FOUND<br />THE STORY</span>
               </div>
               <div className="story-v2-chapter-content">
@@ -179,7 +179,7 @@ export default function MeetTheFounderPage() {
       </div>
 
       <section className="story-v2-end story-v2-reveal">
-        <span className="story-v2-end-spark">✳</span>
+        <span className="story-v2-end-spark">✦</span>
         <span className="story-v2-eyebrow">THANK YOU FOR BEING HERE</span>
         <h2>The next chapter<br />is still being <em>found.</em></h2>
         <p>Every visit, every purchase and every shared story helps shape what comes next.</p>
