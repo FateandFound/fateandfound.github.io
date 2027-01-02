@@ -4854,7 +4854,7 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .site-shell .contact-form input:focus,.site-shell .contact-form select:focus,.site-shell .contact-form textarea:focus{border-color:#d98395;box-shadow:0 1px 0 #d98395}
 .site-shell .newsletter-section{background:linear-gradient(120deg,#fff8f1,#fbe9e8)}
 .site-shell .site-footer{background:linear-gradient(120deg,#3b2930,#61404a);position:relative;overflow:hidden}
-.site-shell .site-footer:before{content:"✳";position:absolute;right:7%;top:-55px;font-size:230px;color:#fff1e50a;pointer-events:none;animation:ffOrbit 65s linear infinite}
+.site-shell .site-footer:before{content:"✦";position:absolute;right:7%;top:-55px;font-size:230px;color:#fff1e50a;pointer-events:none;animation:ffOrbit 65s linear infinite}
 .site-shell .drawer,.site-shell .product-modal{border:1px solid #f0d9d9;box-shadow:0 24px 80px #56343a30}
 .site-shell .drawer-backdrop,.site-shell .product-modal-backdrop{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .site-shell .toast{background:linear-gradient(110deg,#493039,#815260);border:1px solid #ffffff22;border-radius:3px}
@@ -6150,3 +6150,13 @@ body:has(.site-shell),body:has(.guides-page),body:has(.style-archive-page),body:
 .theme-preview-footer{display:grid;gap:5px;padding:15px;background:var(--tp-accent);color:var(--tp-accent-ink)}.theme-preview-footer>strong{font:15px Georgia,serif;letter-spacing:.05em}.theme-preview-footer>span{font-size:5px;letter-spacing:.12em}
 .seasonal-theme-preview>.theme-preview-note{display:block;padding:9px 12px;background:var(--tp-surface);color:var(--tp-muted);font-size:6px;letter-spacing:.12em;text-align:center}
 @media(max-width:560px){.theme-preview-header nav{gap:7px}.theme-preview-header nav span{font-size:5px}.theme-preview-hero{min-height:155px;padding:19px 15px}.theme-preview-products{gap:7px}}
+
+
+/* iOS mobile footer: suppress the oversized decorative pseudo-element. */
+@media (max-width: 760px) {
+  .site-shell .site-footer::before,
+  .site-shell .ff-editorial-footer::before {
+    content: none !important;
+    display: none !important;
+  }
+}
