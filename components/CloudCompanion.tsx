@@ -20,19 +20,9 @@ export default function CloudCompanion() {
       setFooterVisible(bounds.top < window.innerHeight && bounds.bottom > 0);
     };
 
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
-      observer.observe(footer);
-      return () => observer.disconnect();
-    }
-
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility);
-    return () => {
-      window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
-    };
+    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
   }, [pathname]);
 
   useEffect(() => {
