@@ -207,3 +207,52 @@
     font-size: 11px !important;
   }
 }
+
+
+/* Keep the inventory Add product action separate from secondary toolbar controls. */
+.ff-inventory-primary-action {
+  display: flex !important;
+  width: 100%;
+  justify-content: flex-start;
+  margin: -3px 0 22px;
+}
+.ff-inventory-primary-add {
+  display: inline-flex !important;
+  min-width: 190px;
+  min-height: 48px !important;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 22px !important;
+  border: 1px solid rgba(255,255,255,.94) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(115deg, #86566f 0%, #70445e 100%) !important;
+  color: #fff !important;
+  font: 700 12px 'DM Sans', Arial, sans-serif !important;
+  letter-spacing: .035em;
+  text-decoration: none !important;
+  box-shadow: 0 10px 24px rgba(112,68,94,.22), inset 0 1px 0 rgba(255,255,255,.2) !important;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.ff-inventory-primary-add span {
+  font-size: 15px;
+  line-height: 1;
+}
+.ff-inventory-primary-add:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(115deg, #98647f 0%, #7a4c68 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 14px 29px rgba(112,68,94,.27), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+@media (max-width: 640px) {
+  .ff-inventory-primary-action {
+    margin: 0 0 18px;
+  }
+  .ff-inventory-primary-add {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px !important;
+    justify-content: center;
+    font-size: 12px !important;
+  }
+}
