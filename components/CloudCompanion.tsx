@@ -6,9 +6,34 @@ import CloudMascot from "@/components/CloudMascot";
 
 export default function CloudCompanion() {
   const [open, setOpen] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
   const [message, setMessage] = useState("I’m your little cloud guide. I’m here to help you find something lovely.");
   const pathname = usePathname();
   const shopHref = pathname === "/" ? "#shop" : "/#shop";
+
+  useEffect(() => {
+    const footer = document.querySelector(".ff-global-footer-shell");
+    if (!footer) { setFooterVisible(false); return; }
+
+    const updateVisibility = () => {
+      const bounds = footer.getBoundingClientRect();
+      setFooterVisible(bounds.top < window.innerHeight && bounds.bottom > 0);
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+      observer.observe(footer);
+      return () => observer.disconnect();
+    }
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const handleCloudMessage = (event: Event) => {
@@ -20,7 +45,7 @@ export default function CloudCompanion() {
     return () => window.removeEventListener("ff:cloud-message", handleCloudMessage);
   }, []);
 
-  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/businesscardbonds")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/breezia") || pathname.startsWith("/businesscardbonds") || footerVisible) return null;
 
   return (
     <div className="ff-cloud-companion">
